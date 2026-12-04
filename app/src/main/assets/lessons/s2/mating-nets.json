@@ -1,0 +1,369 @@
+{
+  "id": "mating-nets",
+  "stage": 2,
+  "title": "Mating nets",
+  "summary": "Recognise the patterns that end the game.",
+  "drillThemes": [
+    "backRankMate",
+    "smotheredMate",
+    "anastasiaMate",
+    "arabianMate",
+    "mateIn2"
+  ],
+  "lessons": [
+    {
+      "id": "mating-nets-back-rank",
+      "title": "Back-rank mate",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A back-rank mate happens when the king is stuck on its first rank behind its own pawns. A rook or queen arriving on that rank gives check, and the king has no flight squares. It is one of the most common ways games end."
+        },
+        {
+          "type": "demo",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+          "moves": [
+            "a1a8"
+          ],
+          "arrows": [
+            [
+              "a1",
+              "a8"
+            ]
+          ],
+          "highlights": [
+            "g8",
+            "f7",
+            "g7",
+            "h7"
+          ],
+          "text": "The black king is boxed in by its own pawns on f7, g7 and h7. The rook slides to a8, and nothing can block or capture it. Checkmate."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+          "line": [
+            "a1a8"
+          ],
+          "hint": "Put the rook on the back rank.",
+          "success": "Checkmate! The pawns were the king's own jailers.",
+          "text": "Your turn. Deliver the mate."
+        },
+        {
+          "type": "move",
+          "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "line": [
+            "d1d8"
+          ],
+          "hint": "Capture the black rook.",
+          "success": "Checkmate! Taking the only defender gives mate.",
+          "text": "A rook guards the back rank here, but it can be captured. Find the mate."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/5n2/8/8/8/5PPP/1Q2R1K1 w - - 0 1",
+          "line": [
+            "b1b8",
+            "f6e8",
+            "e1e8"
+          ],
+          "hint": "Check with the queen on b8. The knight can only block on e8.",
+          "success": "Checkmate! The blocker was captured, and the rook delivered mate.",
+          "text": "Now Black has a knight that can block. Use the queen first, and then the rook."
+        },
+        {
+          "type": "quiz",
+          "question": "Which move helps a king avoid a back-rank mate?",
+          "options": [
+            "Making luft with h3 or g3",
+            "Moving the queen forward",
+            "Trading all the pawns",
+            "Castling long"
+          ],
+          "answer": 0,
+          "explain": "Pushing a pawn gives the king a flight square, called luft, so a back-rank check isn't mate."
+        }
+      ]
+    },
+    {
+      "id": "mating-nets-smothered",
+      "title": "Smothered mate",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A smothered mate is a knight check where the king cannot move, because its own pieces fill every square around it. Only a knight can do it, since a knight check cannot be blocked or avoided by stepping aside."
+        },
+        {
+          "type": "demo",
+          "fen": "6rk/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1",
+          "moves": [
+            "e5f7"
+          ],
+          "arrows": [
+            [
+              "e5",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "h8",
+            "g8",
+            "g7",
+            "h7"
+          ],
+          "text": "The king on h8 is hemmed in by its own rook on g8 and pawns on g7 and h7. The knight jumps to f7 with check. Nothing can capture it, and the king has nowhere to go."
+        },
+        {
+          "type": "move",
+          "fen": "6rk/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1",
+          "line": [
+            "e5f7"
+          ],
+          "hint": "The knight needs a square where it attacks h8.",
+          "success": "Checkmate! The king's own pieces made the cage.",
+          "text": "Find the smothered mate."
+        },
+        {
+          "type": "move",
+          "fen": "6rk/6pp/3N4/8/8/8/6PP/6K1 w - - 0 1",
+          "line": [
+            "d6f7"
+          ],
+          "hint": "Jump to the square that attacks h8.",
+          "success": "Checkmate! The knight needs only one target square.",
+          "text": "The knight starts from d6 this time. Same idea, different route."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/6pp/8/8/4n3/8/6PP/6RK b - - 0 1",
+          "line": [
+            "e4f2"
+          ],
+          "hint": "The knight needs a square next to the cornered king that attacks it.",
+          "success": "Checkmate! Smothered mate works for both sides.",
+          "text": "Now you are Black. Find the smothered mate against White's cornered king."
+        },
+        {
+          "type": "quiz",
+          "question": "Why is a smothered mate possible only with a knight?",
+          "options": [
+            "A knight's check cannot be blocked, and it can jump over pieces",
+            "Knights are the strongest piece",
+            "Knights move diagonally",
+            "Other pieces cannot check corners"
+          ],
+          "answer": 0,
+          "explain": "A knight checks from a distance that cannot be blocked, and the king's own pieces leave no escape.",
+          "fen": "6rk/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1"
+        }
+      ]
+    },
+    {
+      "id": "mating-nets-anastasia",
+      "title": "Anastasia's mate",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Here a knight and a rook team up against a king on the edge. The knight covers two escape squares, the rook checks along the edge file, and the king's own pawn blocks the last square."
+        },
+        {
+          "type": "demo",
+          "fen": "8/4Nppk/8/8/8/R7/6PP/6K1 w - - 0 1",
+          "moves": [
+            "a3h3"
+          ],
+          "arrows": [
+            [
+              "a3",
+              "h3"
+            ],
+            [
+              "e7",
+              "g8"
+            ],
+            [
+              "e7",
+              "g6"
+            ]
+          ],
+          "highlights": [
+            "h7",
+            "g7"
+          ],
+          "text": "The knight on e7 covers g8 and g6. The pawn on g7 blocks the king, and the rook arrives on the h-file with check. Nothing is left."
+        },
+        {
+          "type": "move",
+          "fen": "8/4Nppk/8/8/8/R7/6PP/6K1 w - - 0 1",
+          "line": [
+            "a3h3"
+          ],
+          "hint": "The rook can go along the third rank to the h-file.",
+          "success": "Checkmate! The knight covered two squares, and the pawn took the third.",
+          "text": "Find the rook move that completes the net."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/6pp/r7/8/8/8/4nPPK/8 b - - 0 1",
+          "line": [
+            "a6h6"
+          ],
+          "hint": "Bring the rook to the h-file.",
+          "success": "Checkmate again! The pattern is the same from either side.",
+          "text": "Now with the colours reversed. You are Black."
+        },
+        {
+          "type": "quiz",
+          "question": "In Anastasia's mate, which piece stops the king from going to g7?",
+          "options": [
+            "Its own pawn",
+            "The knight",
+            "The rook",
+            "The bishop"
+          ],
+          "answer": 0,
+          "explain": "The king's pawn on g7 blocks that square. The knight covers g8 and g6, and the rook controls the h-file.",
+          "fen": "8/4Nppk/8/8/8/R7/6PP/6K1 w - - 0 1"
+        }
+      ]
+    },
+    {
+      "id": "mating-nets-arabian",
+      "title": "Arabian mate",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "The Arabian mate is a rook and knight against a king in the corner. The rook gives check next to the king, and the knight protects the rook while covering the other escape squares."
+        },
+        {
+          "type": "demo",
+          "fen": "7k/R7/5N2/8/8/8/6PP/6K1 w - - 0 1",
+          "moves": [
+            "a7h7"
+          ],
+          "arrows": [
+            [
+              "a7",
+              "h7"
+            ],
+            [
+              "f6",
+              "h7"
+            ],
+            [
+              "f6",
+              "g8"
+            ]
+          ],
+          "highlights": [
+            "h8",
+            "h7"
+          ],
+          "text": "The knight on f6 guards the rook on h7 and covers g8. The rook covers g7. The king on h8 cannot take the rook, because it is protected."
+        },
+        {
+          "type": "move",
+          "fen": "7k/R7/5N2/8/8/8/6PP/6K1 w - - 0 1",
+          "line": [
+            "a7h7"
+          ],
+          "hint": "The rook travels along the seventh rank, next to the king.",
+          "success": "Checkmate! The knight protects the rook and takes the g8 square.",
+          "text": "Play the rook to deliver the mate."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/6pp/8/8/8/5n2/r7/7K b - - 0 1",
+          "line": [
+            "a2h2"
+          ],
+          "hint": "Use the rook along the second rank.",
+          "success": "Checkmate! A rook and a knight are enough.",
+          "text": "Now you are Black. Deliver the same mate."
+        },
+        {
+          "type": "quiz",
+          "question": "Why can't the king capture the rook on h7?",
+          "options": [
+            "The knight protects it",
+            "It is pinned",
+            "The pawn captures it first",
+            "It is too far away"
+          ],
+          "answer": 0,
+          "explain": "The knight on f6 covers h7, so the king would be stepping into check.",
+          "fen": "7k/7R/5N2/8/8/8/6PP/6K1 b - - 1 1"
+        }
+      ]
+    },
+    {
+      "id": "mating-nets-mate-in-2",
+      "title": "Mate in two",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Mate in two means you make one forcing move, and whatever Black replies, the next move is checkmate. Look at which squares the king can use and take them away."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/8/8/8/8/8/R7/1R4K1 w - - 0 1",
+          "line": [
+            "b1b7",
+            "g8f8",
+            "a2a8"
+          ],
+          "hint": "Put a rook on the seventh rank to shut the king in on the back rank.",
+          "success": "Checkmate! The rooks work like a ladder, each guarding a rank.",
+          "text": "Two rooks against a lone king. Cut off the king with the first rook, then finish with the other. Find the first move.",
+          "accept": [
+            "a2a7"
+          ]
+        },
+        {
+          "type": "move",
+          "fen": "1r4k1/r7/8/8/8/8/8/6K1 b - - 0 1",
+          "line": [
+            "b8b2",
+            "g1f1",
+            "a7a1"
+          ],
+          "hint": "The first rook goes to the second rank.",
+          "success": "Checkmate! Again a ladder of rooks.",
+          "text": "Same idea as Black. Use your rooks to trap the king.",
+          "accept": [
+            "a7a2"
+          ]
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/5n2/8/8/8/5PPP/1Q2R1K1 w - - 0 1",
+          "line": [
+            "b1b8",
+            "f6e8",
+            "e1e8"
+          ],
+          "hint": "Check on the back rank.",
+          "success": "Checkmate in two moves.",
+          "text": "A queen check forces the knight to block. Then the rook finishes."
+        },
+        {
+          "type": "quiz",
+          "question": "To find a mate in two, what should you check first?",
+          "options": [
+            "Which squares the enemy king can go to",
+            "How many pawns are left",
+            "Whether you can castle",
+            "Which piece is worth the most"
+          ],
+          "answer": 0,
+          "explain": "Count the king's flight squares and your forcing checks. A mate in two usually takes away squares first."
+        }
+      ]
+    }
+  ]
+}

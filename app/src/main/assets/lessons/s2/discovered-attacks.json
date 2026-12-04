@@ -1,0 +1,256 @@
+{
+  "id": "discovered-attacks",
+  "stage": 2,
+  "title": "Discovered attacks",
+  "summary": "Move one piece, unleash another.",
+  "drillThemes": [
+    "discoveredAttack"
+  ],
+  "lessons": [
+    {
+      "id": "discovered-attacks-unmask",
+      "title": "Unmask the attack",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A discovered attack is a two-for-one. You move one piece out of the way, and the piece hiding behind it suddenly attacks. Now your opponent faces two threats at once."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/ppp2ppp/3q4/4N3/8/8/PPP2PPP/4R1K1 w - - 0 1",
+          "moves": [
+            "e5c4",
+            "d6e7",
+            "c4d6"
+          ],
+          "arrows": [
+            [
+              "e1",
+              "e8"
+            ],
+            [
+              "e5",
+              "c4"
+            ],
+            [
+              "c4",
+              "d6"
+            ]
+          ],
+          "highlights": [
+            "e1",
+            "e8",
+            "d6"
+          ],
+          "text": "The white rook on e1 stares at the black king, but its own knight is in the way. When the knight leaves, the rook gives check. The knight lands on c4 and hits the queen at the same time."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/ppp2ppp/3q4/4N3/8/8/PPP2PPP/4R1K1 w - - 0 1",
+          "line": [
+            "e5c4",
+            "d6e7",
+            "e1e7"
+          ],
+          "hint": "Look for a knight move that hits d6. The rook does the rest.",
+          "success": "Check first, so the queen cannot simply run. You win it for a rook at least, which is a great deal.",
+          "text": "Your turn. Which knight move uncovers the check and attacks the queen on d6?"
+        },
+        {
+          "type": "demo",
+          "fen": "4r1k1/ppp2ppp/8/8/4n3/3Q4/PPP2PPP/4K3 b - - 0 1",
+          "moves": [
+            "e4c5",
+            "d3e2",
+            "e8e2"
+          ],
+          "arrows": [
+            [
+              "e8",
+              "e1"
+            ],
+            [
+              "e4",
+              "c5"
+            ],
+            [
+              "c5",
+              "d3"
+            ]
+          ],
+          "highlights": [
+            "d3",
+            "e1"
+          ],
+          "text": "Same trick from Black's side. The knight jumps away with discovered check and attacks the queen from c5. Even if the queen blocks, the rook takes it."
+        },
+        {
+          "type": "move",
+          "fen": "4r1k1/ppp2ppp/8/8/4n3/3Q4/PPP2PPP/4K3 b - - 0 1",
+          "line": [
+            "e4c5",
+            "d3e2",
+            "e8e2"
+          ],
+          "hint": "The knight should attack d3 and uncover the rook at the same time.",
+          "success": "White had to stop the check, and the queen still falls. Even blocking with the queen loses it for a rook.",
+          "text": "Now you play Black. The e-file is open, so use the knight."
+        },
+        {
+          "type": "quiz",
+          "question": "In a discovered attack, which piece does the uncovering?",
+          "options": [
+            "The piece that moves away",
+            "The piece hiding behind it",
+            "The king",
+            "Any pawn"
+          ],
+          "answer": 0,
+          "explain": "The front piece moves away. The piece behind it, a rook, bishop or queen, is the one that suddenly attacks.",
+          "fen": "4k3/ppp2ppp/3q4/4N3/8/8/PPP2PPP/4R1K1 w - - 0 1"
+        }
+      ]
+    },
+    {
+      "id": "discovered-attacks-check",
+      "title": "Discovered check",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "The strongest discovery is a discovered check. The opponent must answer the check, so the piece that moved gets a free move. It can grab something or attack something big."
+        },
+        {
+          "type": "demo",
+          "fen": "r3k2r/ppp2ppp/6q1/4N3/8/8/PPP2PPP/R2QR1K1 w kq - 0 1",
+          "moves": [
+            "e5g6"
+          ],
+          "arrows": [
+            [
+              "e1",
+              "e8"
+            ],
+            [
+              "e5",
+              "g6"
+            ]
+          ],
+          "highlights": [
+            "g6",
+            "e8"
+          ],
+          "text": "Here the knight takes the black queen on g6. The rook on e1 gives check, and the pawn on h7 cannot take back. Nothing on d7 or d8 can run either."
+        },
+        {
+          "type": "move",
+          "fen": "r3k2r/ppp2ppp/6q1/4N3/8/8/PPP2PPP/R2QR1K1 w kq - 0 1",
+          "line": [
+            "e5g6"
+          ],
+          "hint": "Capture the queen with the knight.",
+          "success": "Checkmate! The queen on d1 covers d7 and d8, and the knight covers f8 and e7.",
+          "text": "Black's queen looks active, but the knight is on the e-file. Find the move."
+        },
+        {
+          "type": "move",
+          "fen": "r3k2r/ppp2ppp/6q1/4N3/8/8/PPP2PPP/R3R1K1 w kq - 0 1",
+          "line": [
+            "e5g6",
+            "e8d7",
+            "e1e7"
+          ],
+          "hint": "Same knight capture. The rook gives check.",
+          "success": "You collected the queen and the rook is now deep in Black's camp.",
+          "text": "Take the queen with check again. This time the king has a square to run to."
+        },
+        {
+          "type": "quiz",
+          "question": "Why is a discovered check so hard to meet?",
+          "options": [
+            "The opponent must answer the check, so the moving piece goes unpunished",
+            "It always checkmates",
+            "It cannot be blocked",
+            "It only works with a rook"
+          ],
+          "answer": 0,
+          "explain": "After a check the opponent must respond. Whatever your other piece did, whether a capture or a threat, cannot be answered first.",
+          "fen": "r3k2r/ppp2ppp/6q1/4N3/8/8/PPP2PPP/R3R1K1 w kq - 0 1"
+        }
+      ]
+    },
+    {
+      "id": "discovered-attacks-hunt",
+      "title": "Hunt for discoveries",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Before you move, scan for lines that one of your own pieces is blocking. A rook, bishop or queen behind a friendly piece is a loaded gun."
+        },
+        {
+          "type": "demo",
+          "fen": "3q2k1/5ppp/8/3B4/8/8/5PPP/3R2K1 w - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "d1",
+              "d8"
+            ],
+            [
+              "d5",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "d5",
+            "d1",
+            "d8"
+          ],
+          "text": "Here the bishop blocks the rook on d1, and the black queen sits on d8 behind it. If the bishop moves with check, the rook takes the queen next."
+        },
+        {
+          "type": "move",
+          "fen": "3q2k1/5ppp/8/3B4/8/8/5PPP/3R2K1 w - - 0 1",
+          "line": [
+            "d5f7",
+            "g8f7",
+            "d1d8"
+          ],
+          "hint": "The bishop can capture on f7 with check.",
+          "success": "The king has to take the bishop, and your rook takes the queen.",
+          "text": "Which bishop move comes with check and uncovers the rook?"
+        },
+        {
+          "type": "move",
+          "fen": "6k1/pp1q1ppp/8/3N4/8/8/PP3PPP/3R1RK1 w - - 0 1",
+          "line": [
+            "d5f6",
+            "g8f8",
+            "d1d7"
+          ],
+          "hint": "The knight can capture on f6 with check.",
+          "success": "The knight checks from f6, so the rook takes the queen next move.",
+          "text": "White's knight blocks the d-file, and the black queen sits on d7. It looks safe, but is it? Use a check to move the knight."
+        },
+        {
+          "type": "quiz",
+          "question": "Your rook is behind your bishop. When is a bishop move a discovered attack on the enemy queen?",
+          "options": [
+            "When the queen is on the same file as the rook",
+            "When the bishop is on a dark square",
+            "When the bishop attacks a pawn",
+            "Never"
+          ],
+          "answer": 0,
+          "explain": "The rook's line must run through the bishop's square to the queen. A move with check or a bigger threat makes it work."
+        },
+        {
+          "type": "text",
+          "text": "A good habit: ask what your pieces are blocking. And watch out for it against you. If your queen and king share a line with an enemy rook behind a piece, move first."
+        }
+      ]
+    }
+  ]
+}

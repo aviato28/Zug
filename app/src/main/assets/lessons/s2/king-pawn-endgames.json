@@ -1,0 +1,426 @@
+{
+  "id": "king-pawn-endgames",
+  "stage": 2,
+  "title": "King and pawn endgames",
+  "summary": "The square rule, key squares and opposition.",
+  "drillThemes": [
+    "pawnEndgame"
+  ],
+  "lessons": [
+    {
+      "id": "king-pawn-endgames-square",
+      "title": "The square rule",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A far-away king can sometimes catch a racing pawn, and the square rule tells you when. Draw a square from the pawn to the promotion rank. If the defending king can step into it, the pawn is caught."
+        },
+        {
+          "type": "demo",
+          "fen": "8/8/4k3/P7/8/8/8/7K w - - 0 1",
+          "moves": [
+            "a5a6",
+            "e6d7",
+            "a6a7",
+            "d7c7",
+            "a7a8q"
+          ],
+          "arrows": [
+            [
+              "a5",
+              "a8"
+            ],
+            [
+              "a8",
+              "d8"
+            ],
+            [
+              "d8",
+              "d5"
+            ],
+            [
+              "d5",
+              "a5"
+            ]
+          ],
+          "highlights": [
+            "a5",
+            "d5",
+            "d8",
+            "a8",
+            "e6"
+          ],
+          "text": "The pawn on a5 needs three moves to promote. The square is a5, a8, d8, d5. The black king on e6 is outside it, so after a6 he is a step too late."
+        },
+        {
+          "type": "move",
+          "fen": "8/8/4k3/P7/8/8/8/7K w - - 0 1",
+          "line": [
+            "a5a6",
+            "e6d7",
+            "a6a7",
+            "d7c7",
+            "a7a8q"
+          ],
+          "hint": "Just push the pawn all the way.",
+          "success": "The king could not step into the square in time, so the pawn promoted.",
+          "text": "White to move. The black king is outside the square. Push the pawn and win the race."
+        },
+        {
+          "type": "move",
+          "fen": "8/8/4k3/P7/8/8/8/7K b - - 0 1",
+          "line": [
+            "e6d7",
+            "a5a6",
+            "d7c7",
+            "a6a7",
+            "c7b7"
+          ],
+          "hint": "Step into the square, toward the pawn.",
+          "success": "Moving in time makes the difference. The king reaches b7 and will take the pawn.",
+          "text": "Now Black is to move. The same position, but the king can step into the square with a move to spare. Catch the pawn.",
+          "accept": [
+            "e6d6",
+            "e6d5"
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "The pawn is on b4, White to move, and White's king is far away. Which squares make up the square?",
+          "options": [
+            "From b4 to b8 and across to f8 and f4",
+            "From b4 to a8",
+            "Just the b-file",
+            "The squares around the king"
+          ],
+          "answer": 0,
+          "explain": "The pawn needs four moves to reach b8, so the square has sides of four squares. Any king that steps inside it catches the pawn."
+        },
+        {
+          "type": "text",
+          "text": "Remember the trick: if the defending king is to move and can step into the square, the pawn is stopped. If it is outside, the pawn runs through."
+        }
+      ]
+    },
+    {
+      "id": "king-pawn-endgames-key-squares",
+      "title": "Key squares",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A king in front of its pawn aims for key squares. Reach one, and you win whoever is to move. A king on the sixth rank beside a fifth-rank pawn wins in the same way."
+        },
+        {
+          "type": "demo",
+          "fen": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1",
+          "moves": [
+            "c6d6",
+            "c8b7",
+            "c5c6",
+            "b7b6",
+            "c6c7"
+          ],
+          "arrows": [
+            [
+              "c6",
+              "d6"
+            ],
+            [
+              "c5",
+              "c6"
+            ]
+          ],
+          "highlights": [
+            "d6",
+            "c6",
+            "c7",
+            "c8"
+          ],
+          "text": "White's king stands on the sixth rank, beside the pawn on c5. The king steps to d6, the pawn goes to c6 with the king guarding, and nothing can stop the promotion."
+        },
+        {
+          "type": "move",
+          "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+          "line": [
+            "d6c6",
+            "d8e7",
+            "d5d6",
+            "e7e6",
+            "c6c7"
+          ],
+          "hint": "Move the king to the side, to c6 or e6.",
+          "success": "The king reached the key square at c7. A king on the sixth rank wins every time.",
+          "text": "The white king is on d6 with the pawn on d5. Kings facing each other. Step aside with the king to win."
+        },
+        {
+          "type": "move",
+          "fen": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1",
+          "line": [
+            "c6d6",
+            "c8b7",
+            "c5c6",
+            "b7b6",
+            "c6c7"
+          ],
+          "hint": "Move the king to d6 or b6. Do not go to the fifth rank.",
+          "success": "Stepping to the side lets the pawn advance with its king in front.",
+          "text": "The pawn is on c5, and the king is already on c6. Step aside again, so the king can lead the pawn forward.",
+          "accept": [
+            "c6b6"
+          ]
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/4K3/4P3/8/8/8 w - - 0 1",
+          "line": [
+            "e5f6"
+          ],
+          "hint": "Key squares for this pawn are d6, e6 and f6.",
+          "success": "The king reached a key square. White wins, whoever moves next.",
+          "text": "Now the pawn is on e4 and the king on e5. Reach the key square to win. Which move gets there?",
+          "accept": [
+            "e5e6",
+            "e5d6"
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "What happens in the position of the first demo if the white king steps to d5 instead of d6?",
+          "options": [
+            "The win goes away. Black gets a draw",
+            "White wins faster",
+            "Black wins",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "explain": "Going back a rank gives away the key square. Staying on the sixth rank is the winning idea.",
+          "fen": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1"
+        }
+      ]
+    },
+    {
+      "id": "king-pawn-endgames-opposition",
+      "title": "Opposition",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Two kings stand in opposition when they face each other with one square between them. The player who is NOT to move has the opposition. That is good, because the player to move must step aside and give ground."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1",
+          "moves": [
+            "e8e7"
+          ],
+          "arrows": [
+            [
+              "e8",
+              "e7"
+            ]
+          ],
+          "highlights": [
+            "e5",
+            "e7"
+          ],
+          "text": "White has a king on e5 and a pawn on e4. Black to move can hold the draw by taking the opposition with Ke7. Anything else loses."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1",
+          "line": [
+            "e8e7"
+          ],
+          "hint": "Move the king straight toward the other king.",
+          "success": "Ke7 faces the white king with one square between. White cannot get past, and the game is a draw.",
+          "text": "Black to move. Find the only move that draws."
+        },
+        {
+          "type": "move",
+          "fen": "8/3k4/8/3KP3/8/8/8/8 b - - 0 1",
+          "line": [
+            "d7e7"
+          ],
+          "hint": "Keep the king close to the pawn, in front of it. Ke7.",
+          "success": "Black blocks the king from the key squares, and the draw holds.",
+          "text": "Another position where the opposition saves you. Find the only drawing move."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/4K3/4P3/8/8/8 w - - 0 1",
+          "line": [
+            "e5f6"
+          ],
+          "hint": "Go to the sixth rank.",
+          "success": "With the move, White takes a key square and wins. The difference is just whose turn it is.",
+          "text": "But if it's White's move, he simply reaches a key square. Find a winning move.",
+          "accept": [
+            "e5e6",
+            "e5d6"
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "What does it mean to 'have the opposition'?",
+          "options": [
+            "Your king faces the enemy king with one square between, and it is the opponent's turn",
+            "You have more pawns",
+            "You can castle",
+            "Your king is in the centre"
+          ],
+          "answer": 0,
+          "explain": "The side that does not have to move keeps the better position, since the other king has to retreat."
+        }
+      ]
+    },
+    {
+      "id": "king-pawn-endgames-outside-pawn",
+      "title": "The outside passed pawn",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A passed pawn is one with no enemy pawn in front of it or on the next file. An outside passed pawn is far from the other pawns. It drags the enemy king away, and then your king can eat the pawns on the other side."
+        },
+        {
+          "type": "demo",
+          "fen": "8/5pp1/3k4/8/P1K5/8/5PP1/8 w - - 0 1",
+          "moves": [
+            "a4a5",
+            "d6c6",
+            "g2g4"
+          ],
+          "arrows": [
+            [
+              "a4",
+              "a5"
+            ],
+            [
+              "c4",
+              "d4"
+            ]
+          ],
+          "highlights": [
+            "a4",
+            "f7",
+            "g7"
+          ],
+          "text": "White's a-pawn is a long way from the kingside. If the black king goes to stop it, the white king walks to f7 and g7 and takes the pawns."
+        },
+        {
+          "type": "move",
+          "fen": "8/5pp1/3k4/8/P1K5/8/5PP1/8 w - - 0 1",
+          "line": [
+            "a4a5"
+          ],
+          "hint": "Push the passed pawn.",
+          "success": "The black king has to hurry to the queenside, and White's king goes to the pawns.",
+          "text": "Create the outside passed pawn threat. Which move starts the winning plan?",
+          "accept": [
+            "c4d4",
+            "g2g4"
+          ]
+        },
+        {
+          "type": "move",
+          "fen": "8/5pp1/8/4k3/P7/5K2/5PP1/8 w - - 0 1",
+          "line": [
+            "a4a5"
+          ],
+          "hint": "Advance the passed a-pawn.",
+          "success": "The pawn pulls the black king away, and White's king invades.",
+          "text": "Another one. The king is nearby, so the pawn will help it. Find a good plan move.",
+          "accept": [
+            "f3g4",
+            "g2g4"
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "Why is an outside passed pawn so strong?",
+          "options": [
+            "It forces the enemy king to leave the other pawns",
+            "It cannot be captured",
+            "It always promotes",
+            "It protects the king"
+          ],
+          "answer": 0,
+          "explain": "The enemy king must run to stop it, which lets your king win pawns elsewhere."
+        }
+      ]
+    },
+    {
+      "id": "king-pawn-endgames-practice",
+      "title": "Endgame practice",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Time to put it together with the colours reversed. Same ideas: the square, key squares and opposition."
+        },
+        {
+          "type": "move",
+          "fen": "7k/8/8/8/p7/4K3/8/8 b - - 0 1",
+          "line": [
+            "a4a3",
+            "e3d2",
+            "a3a2",
+            "d2c2",
+            "a2a1q"
+          ],
+          "hint": "Push the pawn, since the king cannot catch it.",
+          "success": "The pawn promoted. Great job.",
+          "text": "You are Black. The white king is outside the square of your a-pawn. Race it."
+        },
+        {
+          "type": "move",
+          "fen": "8/8/8/8/3p4/3k4/8/3K4 b - - 0 1",
+          "line": [
+            "d3c3",
+            "d1e2",
+            "d4d3",
+            "e2e3",
+            "c3c2"
+          ],
+          "hint": "Step the king aside.",
+          "success": "Another sixth-rank win.",
+          "text": "Black has the king in front of the pawn. Win with the king step."
+        },
+        {
+          "type": "move",
+          "fen": "8/8/8/4p3/4k3/8/8/4K3 w - - 0 1",
+          "line": [
+            "e1e2"
+          ],
+          "hint": "Move the king straight toward the black king.",
+          "success": "You took the opposition, and the draw is safe.",
+          "text": "As White, you must hold the draw. Find the opposition move."
+        },
+        {
+          "type": "move",
+          "fen": "8/8/8/4p3/4k3/8/8/4K3 b - - 0 1",
+          "line": [
+            "e4f3"
+          ],
+          "hint": "The sixth rank, from Black's point of view, is the third.",
+          "success": "You reached a key square and win.",
+          "text": "Black to move. Take a key square."
+        },
+        {
+          "type": "quiz",
+          "question": "Which of these wins an endgame of king and pawn against king?",
+          "options": [
+            "Getting your king to a key square",
+            "Pushing the pawn as fast as possible",
+            "Keeping the king behind the pawn",
+            "Giving check"
+          ],
+          "answer": 0,
+          "explain": "A king on a key square wins. Rushing the pawn alone often fails."
+        }
+      ]
+    }
+  ]
+}

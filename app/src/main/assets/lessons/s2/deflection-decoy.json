@@ -1,0 +1,240 @@
+{
+  "id": "deflection-decoy",
+  "stage": 2,
+  "title": "Deflection and decoy",
+  "summary": "Pull defenders away or lure pieces in.",
+  "drillThemes": [
+    "deflection",
+    "attraction"
+  ],
+  "lessons": [
+    {
+      "id": "deflection-decoy-deflection",
+      "title": "Deflection",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Deflection means forcing an enemy piece away from an important job. Maybe it guards a square, a piece, or the back rank. If it leaves, your threat works."
+        },
+        {
+          "type": "demo",
+          "fen": "6k1/pp1q1ppp/2n5/8/4Q3/8/PPP2PPP/4R1K1 w - - 0 1",
+          "moves": [
+            "e4e8",
+            "d7e8",
+            "e1e8"
+          ],
+          "arrows": [
+            [
+              "e4",
+              "e8"
+            ],
+            [
+              "e1",
+              "e8"
+            ]
+          ],
+          "highlights": [
+            "e8",
+            "d7"
+          ],
+          "text": "The black king has no flight squares, and only the queen guards e8. White sacrifices the queen on e8. The queen must capture, and then the rook arrives with mate."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/pp1q1ppp/2n5/8/4Q3/8/PPP2PPP/4R1K1 w - - 0 1",
+          "line": [
+            "e4e8",
+            "d7e8",
+            "e1e8"
+          ],
+          "hint": "Put your queen on the square the defender protects. The rook stands behind it.",
+          "success": "Checkmate! The queen was forced to leave its post, and the rook finished the job.",
+          "text": "Your turn. The queen on d7 is the only defender of the back rank. Pull it away."
+        },
+        {
+          "type": "move",
+          "fen": "3r2k1/pp3ppp/2n5/4Q3/8/8/PPP2PPP/4R1K1 w - - 0 1",
+          "line": [
+            "e5e8",
+            "d8e8",
+            "e1e8"
+          ],
+          "hint": "The rook on d8 protects e8. Make it capture something there.",
+          "success": "Checkmate! The same trick works against any lone defender.",
+          "text": "This time a rook guards the back rank. Can you deflect it?"
+        },
+        {
+          "type": "quiz",
+          "question": "What is the key sign that deflection might work?",
+          "options": [
+            "One enemy piece defends something vital",
+            "The enemy queen is undefended",
+            "You have more pawns",
+            "The opponent has no knights"
+          ],
+          "answer": 0,
+          "explain": "Look for defenders with a single job. If you can drag that piece away, the target falls."
+        }
+      ]
+    },
+    {
+      "id": "deflection-decoy-decoy",
+      "title": "Decoy: lure the king in",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A decoy drags an enemy piece to a bad square, often with a sacrifice. This is the famous finish of Paul Morphy's game in an opera box in 1858."
+        },
+        {
+          "type": "demo",
+          "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15",
+          "moves": [
+            "b5d7",
+            "f6d7",
+            "b3b8",
+            "d7b8",
+            "d1d8"
+          ],
+          "arrows": [
+            [
+              "b3",
+              "b8"
+            ],
+            [
+              "d1",
+              "d8"
+            ]
+          ],
+          "highlights": [
+            "b8",
+            "d8"
+          ],
+          "text": "White takes on d7 with check, then plays the astonishing Qb8+. The knight has to take the queen, and that blocks its own king's escape. Rd8 is mate."
+        },
+        {
+          "type": "quiz",
+          "question": "In this position White plays Bxd7+ and Black recaptures with the knight. What does that do?",
+          "options": [
+            "It lets the queen sacrifice work, because the knight is now on d7",
+            "It wins a pawn",
+            "It protects the king",
+            "Nothing special"
+          ],
+          "answer": 0,
+          "explain": "After Nxd7, the knight stands on d7 and blocks its own king's escape. Then Qb8+ drags it to b8.",
+          "fen": "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 2 15"
+        },
+        {
+          "type": "move",
+          "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+          "line": [
+            "b3b8",
+            "d7b8",
+            "d1d8"
+          ],
+          "hint": "Sacrifice the queen on b8.",
+          "success": "The knight had to take, and now one more move mates.",
+          "text": "Now the knight sits on d7. Find the queen sacrifice."
+        },
+        {
+          "type": "move",
+          "fen": "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 17",
+          "line": [
+            "d1d8"
+          ],
+          "hint": "The rook on d1 has an open file.",
+          "success": "Rd8 is mate, with the king cut off by its own pieces.",
+          "text": "The knight is on b8. Finish it."
+        },
+        {
+          "type": "quiz",
+          "question": "In a decoy, what do you usually give up?",
+          "options": [
+            "Material, to lure a piece to the wrong square",
+            "Your king's safety",
+            "The right to castle",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "A decoy often costs a piece, but the move that follows wins more than it cost, or mates."
+        }
+      ]
+    },
+    {
+      "id": "deflection-decoy-greed",
+      "title": "Légal's mate",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Sometimes the decoy is the opponent's own greed. A move that leaves your queen en prise can be a trap if the capture takes a defender off the king."
+        },
+        {
+          "type": "demo",
+          "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+          "moves": [
+            "c4f7",
+            "e8e7",
+            "c3d5"
+          ],
+          "arrows": [
+            [
+              "c4",
+              "f7"
+            ],
+            [
+              "c3",
+              "d5"
+            ]
+          ],
+          "highlights": [
+            "e7",
+            "d5"
+          ],
+          "text": "White's knight on e5 jumped into the center, and Black grabbed the queen. But the king's defenders have been pulled away. Bxf7+ forces the king to e7, and the knight on d5 gives mate."
+        },
+        {
+          "type": "move",
+          "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+          "line": [
+            "c4f7",
+            "e8e7",
+            "c3d5"
+          ],
+          "hint": "The bishop on c4 can capture on f7 with check.",
+          "success": "Checkmate! Three minor pieces coordinated against the king.",
+          "text": "Black has just taken White's queen. Now strike. Start with a check."
+        },
+        {
+          "type": "move",
+          "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+          "line": [
+            "c3d5"
+          ],
+          "hint": "A knight move gives check, and nothing can take it.",
+          "success": "Checkmate! The king is boxed in by its own pieces.",
+          "text": "The king had to go to e7. Now deliver the final blow."
+        },
+        {
+          "type": "quiz",
+          "question": "In the Légal trap, the knight on e5 sacrifices itself. Why does it work?",
+          "options": [
+            "Black's bishop takes the queen and abandons the defence",
+            "White wins a pawn",
+            "It forks the queen",
+            "It blocks the bishop"
+          ],
+          "answer": 0,
+          "explain": "The greedy capture on d1 takes the bishop away from the kingside. Then the minor pieces mate."
+        },
+        {
+          "type": "text",
+          "text": "Traps like this are why we always ask 'what changes if I take this?' before grabbing material."
+        }
+      ]
+    }
+  ]
+}
