@@ -36,4 +36,15 @@
     <string name="result_repetition">Threefold repetition</string>
     <string name="result_fifty_moves">50-move rule</string>
     <string name="result_insufficient">Insufficient material</string>
+    <string name="history_title">Game history</string>
+    <string name="history_empty">No games yet. Finish a game against the bot and it will show up here.</string>
+    <string name="history_win">Win</string>
+    <string name="history_loss">Loss</string>
+    <string name="history_draw">Draw</string>
+    <string name="history_unfinished">Unfinished</string>
+    <string name="history_opponent">vs Bot · Level %1$d</string>
+    <string name="history_summary">%1$s · %2$d moves</string>
+    <string name="history_analysed">Analysed</string>
+    <string name="history_share_pgn">Share PGN</string>
+    <string name="history_delete">Delete</string>
 </resources>
