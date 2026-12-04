@@ -14,8 +14,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -43,7 +41,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -81,7 +78,6 @@ private data class PendingPromotion(val from: Square, val to: Square)
  * Chess board. Square, sized from the available width (edge to edge on phones); capped by a bounded height.
  *
  * - Tap a piece to select it, then tap a highlighted square to move; tap another own piece to switch selection.
- * - Or drag a piece: it follows the finger, slightly enlarged.
  * - [legalMoves] returns the legal moves from a square (the board never computes chess rules itself).
  * - [onMove] receives the chosen move; for promotions the picker overlay is shown first.
  * - Pieces animate (~150 ms) whenever [state] changes, including external changes like an opponent's move.
@@ -114,10 +110,18 @@ fun ChessBoard(
         // Not keyed on `state`: the gesture handler below is installed once and
         // must keep writing to the same state holders. Reset them when the position changes.
         var selected by remember { mutableStateOf<Square?>(null) }
-                var pending by remember { mutableStateOf<PendingPromotion?>(null) }
+        var pending by remember { mutableStateOf<PendingPromotion?>(null) }
         LaunchedEffect(state) {
             selected = null
             pending = null
+        }
+        // Input switched off (game over, flag, sheet) while a selection or promotion picker was showing:
+        // drop them, so no dots stay on screen that a tap could not use.
+        LaunchedEffect(interaction) {
+            if (interaction == BoardInteraction.None) {
+                selected = null
+                pending = null
+            }
         }
         val moves = remember(state, selected) { selected?.let(legalMoves).orEmpty() }
         val targets = remember(moves) { moves.map { it.to }.toSet() }
@@ -136,26 +140,24 @@ fun ChessBoard(
                 .size(side)
                 .clipToBounds()
                 .pointerInput(state, interaction, geometry) {
-                    // Tap a piece to select it (legal-move dots appear), tap a dot to move.
-                    detectTapGestures { pos ->
-                        if (pending != null) return@detectTapGestures
-                        val square = geometry.squareAt(pos) ?: return@detectTapGestures
-                        val current = selected
-                        if (current != null) {
-                            val candidates = currentLegalMoves(current).filter { it.to == square }
-                            if (candidates.isNotEmpty()) {
-                                if (candidates.any { it.promotion != null }) {
-                                    pending = PendingPromotion(current, square)
-                                } else {
-                                    selected = null
-                                    currentOnMove(candidates.first())
-                                }
-                                return@detectTapGestures
+                    // Tap a piece to select it (legal-move dots appear), tap a dot to move. Plain down/up
+                    // detection: unlike detectTapGestures a slow press or a little finger drift is still a tap.
+                    awaitEachGesture {
+                        awaitFirstDown()
+                        val up = waitForUpOrCancellation() ?: return@awaitEachGesture
+                        up.consume()
+                        if (pending != null) return@awaitEachGesture
+                        val square = geometry.squareAt(up.position) ?: return@awaitEachGesture
+                        when (val action = BoardTapLogic.resolve(state, interaction, selected, square, currentLegalMoves)) {
+                            TapAction.Ignore -> Unit
+                            TapAction.Deselect -> selected = null
+                            is TapAction.Select -> selected = action.square
+                            is TapAction.Promote -> pending = PendingPromotion(action.from, action.to)
+                            is TapAction.Play -> {
+                                selected = null
+                                currentOnMove(action.move)
                             }
                         }
-                        val piece = state.pieceAt(square)
-                        val pickable = piece != null && piece.side == state.sideToMove && interaction.allows(piece.side)
-                        selected = if (pickable && square != current) square else null
                     }
                 },
         ) {
@@ -198,7 +200,7 @@ fun ChessBoard(
                     onPick = { type ->
                         pending = null
                         selected = null
-                        onMove(Move(promo.from, promo.to, type))
+                        currentOnMove(Move(promo.from, promo.to, type))
                     },
                     onDismiss = { pending = null },
                 )
