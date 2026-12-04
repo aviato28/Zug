@@ -73,6 +73,8 @@ data class ReviewUiState(
     val userAccuracy: Int? = null,
     val botAccuracy: Int? = null,
     val keyMoments: List<KeyMoment> = emptyList(),
+    /** Bot level of the reviewed game (for "retry from here"). */
+    val botLevel: Int = 3,
     /** Template explanations by ply; a ply with no entry has not been asked for. */
     val explanations: Map<Int, String> = emptyMap(),
     val explaining: Set<Int> = emptySet(),
@@ -162,8 +164,8 @@ class ReviewViewModel @Inject constructor(
             )
         }
         val complete = moves.isNotEmpty() && moves.all { it.evalCp != null }
-        val drops = if (complete) AnalysisMath.moverDrops(listOf(AnalysisMath.START_CP) + moves.map { it.evalCp!! }) else emptyList()
-        val (white, black) = AnalysisMath.accuracies(drops)
+        val drops = if (complete) AnalysisMath.moverDrops(listOf(baselineCp(r, moves)) + moves.map { it.evalCp!! }, r.whiteMovesFirst) else emptyList()
+        val (white, black) = AnalysisMath.accuracies(drops, r.whiteMovesFirst)
         val userAcc = if (userSide == Side.White) white else black
         val botAcc = if (userSide == Side.White) black else white
         val moments = if (complete) {
@@ -188,9 +190,14 @@ class ReviewViewModel @Inject constructor(
                 userAccuracy = userAcc?.let { Math.round(it).toInt() },
                 botAccuracy = botAcc?.let { Math.round(it).toInt() },
                 keyMoments = moments,
+                botLevel = g.botLevel,
             )
         }
     }
+
+    /** The start position's eval is not stored; assume the usual opening edge, or "no change" for FEN starts. */
+    private fun baselineCp(r: GameReplay, moves: List<ReviewMove>): Int =
+        if (r.standardStart) AnalysisMath.START_CP else moves.first().evalCp!!
 
     fun goTo(ply: Int) = _state.update { it.copy(currentPly = ply.coerceIn(0, it.plyCount)) }
     fun next() = goTo(_state.value.currentPly + 1)

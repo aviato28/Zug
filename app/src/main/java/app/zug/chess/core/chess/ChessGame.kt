@@ -12,7 +12,8 @@ import com.github.bhlangonijr.chesslib.Square as LibSquare
  * Callers observe [state] snapshots; no chesslib type leaks out of this class.
  */
 class ChessGame private constructor(
-    private val startFen: String,
+    /** FEN of the position the game started from. */
+    val startFen: String,
     /** PGN tag pairs read by [fromPgn]; merged under the headers passed to [toPgn]. */
     val headers: Map<String, String> = emptyMap(),
 ) {

@@ -24,6 +24,7 @@ data class ZugShapes(
 /** Spacing and component size tokens, so screens never hard-code dp values. */
 @Immutable
 data class ZugDimens(
+    val space2: Dp = 2.dp,
     val space4: Dp = 4.dp,
     val space8: Dp = 8.dp,
     val space12: Dp = 12.dp,

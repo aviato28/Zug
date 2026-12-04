@@ -23,13 +23,13 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - **Milestone M1: v0.1.0, installable app with a board you can move pieces on, self-updating**
 
 ## Phase 2 — Play
-- [ ] P1 Stockfish integration: CI fetch of the armv8 binary into jniLibs, `EngineService` UCI wrapper + tests (S)
-- [ ] P2 Bot levels 1–10 (spec §2.4) (S)
-- [ ] P3 Play setup screen + game screen (clocks, takeback, hint, resign, result sheet) (S)
-- [ ] P7 Training wheels (hanging-piece warning), move confirmation, material balance (S)
-- [ ] P4 Game persistence + history list + PGN export (H)
-- [ ] P5 Analysis worker: per-ply eval, classification, personal-puzzle extraction (S)
-- [ ] P6 Review screen: eval graph, move list with badges, key moments, retry-from-here (S)
+- [x] P1 Stockfish integration: CI fetch of the armv8 binary into jniLibs, `EngineService` UCI wrapper + tests (S)
+- [x] P2 Bot levels 1–10 (spec §2.4) (S)
+- [x] P3 Play setup screen + game screen (clocks, takeback, hint, resign, result sheet) (S)
+- [x] P7 Training wheels (hanging-piece warning), move confirmation, material balance (S)
+- [x] P4 Game persistence + history list + PGN export (H)
+- [x] P5 Analysis worker: per-ply eval, classification, personal-puzzle extraction (S)
+- [x] P6 Review screen: eval graph, move list with badges, key moments, retry-from-here (S)
 - **Milestone M2: v0.2.0, play the engine and review games**
 
 ## Phase 3 — Train
@@ -75,4 +75,4 @@ The updater ships every milestone build to the phone as soon as it's ready, so f
 
 ## Ideas
 - Add cburnett pieces credit (CC BY-SA 3.0, Colin M.L. Burnett) to ATTRIBUTION.md when pieces are added (F7)
-- Review: support games starting from a FEN header (needed for 'Retry from here' games) (P5 follow-up)
+- (done) Review: support games starting from a FEN header (needed for 'Retry from here' games) (P5 follow-up)

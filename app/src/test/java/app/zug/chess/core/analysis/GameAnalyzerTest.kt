@@ -155,4 +155,33 @@ class GameAnalyzerTest {
         assertEquals("a b c", GameAnalyzer.solutionLine(listOf("a", "b", "c")))
         assertEquals("a b c d e", GameAnalyzer.solutionLine(listOf("a", "b", "c", "d", "e", "f", "g", "h")))
     }
+
+    @Test
+    fun analysesAGameThatStartsFromAFenHeader() = runTest {
+        val fen = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"
+        val fenPgn = "[SetUp \"1\"]\n[FEN \"$fen\"]\n\n1... e5 2. Nf3 *"
+        val fenReplay = GameReplay.fromPgn(fenPgn)!!
+        assertEquals(fen, fenReplay.fens[0])
+        assertEquals(2, fenReplay.plyCount)
+        assertEquals(false, fenReplay.whiteMovesFirst)
+
+        val evaluator = FakeEvaluator(
+            mapOf(
+                fenReplay.fens[0] to line(Score.Cp(30), "e7e5"),
+                fenReplay.fens[1] to line(Score.Cp(-30), "g1f3"),
+                fenReplay.fens[2] to line(Score.Cp(30), "b8c6"),
+            ),
+        )
+        val gameDao = FakeGameDao(Game(1, fenPgn, "*", 3, "black", "none", 0L, false))
+        val moves = FakeMoveDao()
+        val analyzer = GameAnalyzer(GameRepository(gameDao), moves, FakePuzzleDao(), evaluator)
+
+        val events = analyzer.analyse(1).toList()
+
+        assertTrue(events.last() is AnalysisProgress.Finished)
+        assertEquals(3, evaluator.calls)
+        // Black to move first: +30 for Black is -30 for White; after e5 White to move at -30 is -30 for White.
+        assertEquals(listOf(-30, -30), moves.rows.map { it.evalCp })
+        assertEquals(listOf("best", "best"), moves.rows.map { it.classification })
+    }
 }

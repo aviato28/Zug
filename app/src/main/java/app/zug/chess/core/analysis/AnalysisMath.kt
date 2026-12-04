@@ -52,17 +52,19 @@ object AnalysisMath {
      * Win-percentage drop for each move of a game that starts with White to move.
      * [whiteCps] holds the evaluation (White's view) of the start position, then of the position after each ply.
      */
-    fun moverDrops(whiteCps: List<Int>): List<Double> =
+    fun moverDrops(whiteCps: List<Int>, whiteMovesFirst: Boolean = true): List<Double> =
         (1 until whiteCps.size).map { ply ->
             val before = winPercent(whiteCps[ply - 1])
             val after = winPercent(whiteCps[ply])
-            max(0.0, if (ply % 2 == 1) before - after else after - before)
+            max(0.0, if ((ply % 2 == 1) == whiteMovesFirst) before - after else after - before)
         }
 
     /** Average accuracy of White's (odd plies) and Black's (even plies) moves; null for a side that did not move. */
-    fun accuracies(drops: List<Double>): Pair<Double?, Double?> {
+    fun accuracies(drops: List<Double>, whiteMovesFirst: Boolean = true): Pair<Double?, Double?> {
         fun avg(list: List<Double>) = if (list.isEmpty()) null else list.map(::moveAccuracy).average()
-        return avg(drops.filterIndexed { i, _ -> i % 2 == 0 }) to avg(drops.filterIndexed { i, _ -> i % 2 == 1 })
+        val first = avg(drops.filterIndexed { i, _ -> i % 2 == 0 })
+        val second = avg(drops.filterIndexed { i, _ -> i % 2 == 1 })
+        return if (whiteMovesFirst) first to second else second to first
     }
 
     /** Converts a stored White-view centipawn value back to a [Score] (values near +-MATE_CP are mates). */

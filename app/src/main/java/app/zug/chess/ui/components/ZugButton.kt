@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +28,8 @@ fun ZugButton(
     style: ZugButtonStyle = ZugButtonStyle.Primary,
     enabled: Boolean = true,
     leading: (@Composable () -> Unit)? = null,
+    /** Shows a small spinner before the label and ignores taps while true. */
+    loading: Boolean = false,
 ) {
     val colors = ZugTheme.colors
     val container: Color
@@ -53,7 +57,7 @@ fun ZugButton(
     }
     Surface(
         onClick = onClick,
-        enabled = enabled,
+        enabled = enabled && !loading,
         modifier = modifier.fillMaxWidth().height(ZugTheme.dimens.buttonHeight),
         shape = ZugTheme.shapes.button,
         color = container,
@@ -65,8 +69,15 @@ fun ZugButton(
             horizontalArrangement = Arrangement.spacedBy(ZugTheme.dimens.space8, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (loading) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(ZugTheme.dimens.space16),
+                    strokeWidth = ZugTheme.dimens.space2,
+                    color = content,
+                )
+            }
             leading?.invoke()
-            Text(text = text, style = textStyle, color = if (enabled) content else content.copy(alpha = 0.4f))
+            Text(text = text, style = textStyle, color = if (enabled || loading) content else content.copy(alpha = 0.4f))
         }
     }
 }

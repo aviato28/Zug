@@ -17,6 +17,7 @@ import app.zug.chess.core.chess.Square
 import app.zug.chess.core.data.games.GameRepository
 import app.zug.chess.core.data.settings.Settings
 import app.zug.chess.core.data.settings.SettingsRepository
+import app.zug.chess.core.data.settings.TrainingWheelsStreak
 import app.zug.chess.core.engine.BotLevel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -36,6 +37,9 @@ object PlayArgs {
     const val COLOR = "color"
     const val TIME_CONTROL = "tc"
     const val RATED = "rated"
+
+    /** Optional start position (URL-decoded FEN) for "retry from here" games. */
+    const val FEN = "fen"
 }
 
 enum class ColorChoice { White, Black, Random }
@@ -122,8 +126,16 @@ class PlayViewModel internal constructor(
         settings.settings.stateIn(viewModelScope, SharingStarted.Eagerly, Settings())
     val haptics: StateFlow<Boolean> = settings.haptics.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
+    /** Valid FEN the game starts from, or null for the standard start. */
+    private val startFen: String? = saved.get<String>(PlayArgs.FEN)
+        ?.takeIf { it.isNotBlank() && ChessGame.fromFen(it) != null }
+
+    private fun newGame(): ChessGame = startFen?.let(ChessGame::fromFen) ?: ChessGame()
+
     private var playerSide: Side = Side.White
-    private var game = ChessGame()
+    private var game = newGame()
+    private var lastMoveHung = false
+    private var hungPiece = saved.get<Boolean>(KEY_HUNG) ?: false
     private var clock = newClock()
     private var thinking = false
     private var engineUnavailable = !engine.isAvailable
@@ -167,11 +179,9 @@ class PlayViewModel internal constructor(
         hint = null
         val s = currentSettings.value
         val wheels = s.trainingWheels && !rated && level.level <= TRAINING_WHEELS_MAX_LEVEL
-        val hanging = if (wheels && played.result == null) {
-            HangingPieceDetector.worstHanging(game.state, playerSide)
-        } else {
-            null
-        }
+        val worst = if (played.result == null) HangingPieceDetector.worstHanging(game.state, playerSide) else null
+        lastMoveHung = worst != null
+        val hanging = if (wheels) worst else null
         if (s.moveConfirmation || hanging != null) {
             pending = PendingMove(played.record.san, confirmFirst = s.moveConfirmation, hanging = hanging)
             publish()
@@ -282,8 +292,12 @@ class PlayViewModel internal constructor(
     // --- game flow ---------------------------------------------------------------------------------
 
     private fun startGame(side: Side) {
-        playerSide = side
-        game = ChessGame()
+        // A game set up from a FEN is always played from the side to move.
+        game = newGame()
+        playerSide = if (startFen != null) game.sideToMove else side
+        hungPiece = false
+        lastMoveHung = false
+        saved[KEY_HUNG] = false
         clock = newClock()
         thinking = false
         pending = null
@@ -292,11 +306,11 @@ class PlayViewModel internal constructor(
         over = null
         showResult = false
         savedGameId = null
-        saved[KEY_SIDE] = side.name
+        saved[KEY_SIDE] = playerSide.name
         saved.remove<Long>(KEY_GAME_ID)
         saved.remove<String>(KEY_END)
         persistMoves()
-        if (timeControl.isTimed) clock.start(Side.White, now())
+        if (timeControl.isTimed) clock.start(game.sideToMove, now())
         startTicker()
         publish()
         if (game.sideToMove != playerSide) requestBotMove()
@@ -304,7 +318,7 @@ class PlayViewModel internal constructor(
 
     private fun restore(side: Side) {
         playerSide = side
-        game = ChessGame()
+        game = newGame()
         saved.get<String>(KEY_MOVES).orEmpty().split(' ').filter { it.isNotEmpty() }.forEach { game.move(it) }
         clock = newClock()
         clock.restore(saved.get<Long>(KEY_WHITE_MS) ?: timeControl.baseMs, saved.get<Long>(KEY_BLACK_MS) ?: timeControl.baseMs)
@@ -330,6 +344,11 @@ class PlayViewModel internal constructor(
 
     private fun commitPlayerMove() {
         pending = null
+        if (lastMoveHung) {
+            hungPiece = true
+            saved[KEY_HUNG] = true
+        }
+        lastMoveHung = false
         hint = null
         clock.onMoveMade(playerSide, now())
         persistMoves()
@@ -416,6 +435,10 @@ class PlayViewModel internal constructor(
             saved[KEY_GAME_ID] = id
             publish()
         }
+        if (TrainingWheelsStreak.isEligible(level.level, rated, startFen != null)) {
+            val hung = hungPiece
+            viewModelScope.launch { settings.recordCompletedGame(hungPiece = hung) }
+        }
     }
 
     private fun buildPgn(end: GameOver): String {
@@ -497,5 +520,6 @@ class PlayViewModel internal constructor(
         const val KEY_BLACK_MS = "black_ms"
         const val KEY_END = "end"
         const val KEY_GAME_ID = "game_id"
+        const val KEY_HUNG = "hung_piece"
     }
 }

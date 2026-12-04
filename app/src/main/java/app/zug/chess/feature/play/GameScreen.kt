@@ -387,7 +387,7 @@ private fun ResultSheet(
         ZugButton(
             text = stringResource(R.string.game_review),
             onClick = { savedGameId?.let(onReview) },
-            enabled = savedGameId != null,
+            loading = savedGameId == null,
         )
         Spacer(Modifier.height(ZugTheme.dimens.space8))
         Row(horizontalArrangement = Arrangement.spacedBy(ZugTheme.dimens.space12)) {

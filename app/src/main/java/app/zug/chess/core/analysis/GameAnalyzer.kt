@@ -93,8 +93,8 @@ class GameAnalyzer @Inject constructor(
             }
 
             // White's view: White is to move in even-numbered positions.
-            val whiteCps = scores.mapIndexed { i, s -> if (i % 2 == 0) s.toCentipawns() else -s.toCentipawns() }
-            val drops = AnalysisMath.moverDrops(whiteCps)
+            val whiteCps = scores.mapIndexed { i, s -> if ((i % 2 == 0) == replay.whiteMovesFirst) s.toCentipawns() else -s.toCentipawns() }
+            val drops = AnalysisMath.moverDrops(whiteCps, replay.whiteMovesFirst)
             val userSide = if (game.color == "white") Side.White else Side.Black
             val rows = ArrayList<MoveAnalysis>(total)
             val newPuzzles = ArrayList<PersonalPuzzle>()
@@ -117,7 +117,7 @@ class GameAnalyzer @Inject constructor(
             moveAnalysis.insertAll(rows)
             newPuzzles.forEach { puzzles.insert(it) }
             games.markAnalysed(game.id)
-            val (white, black) = AnalysisMath.accuracies(drops)
+            val (white, black) = AnalysisMath.accuracies(drops, replay.whiteMovesFirst)
             emit(AnalysisProgress.Finished(AnalysisSummary(white, black, newPuzzles.size)))
         } finally {
             running.remove(gameId)

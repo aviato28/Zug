@@ -9,6 +9,8 @@
     <string name="me_open">Open settings</string>
     <string name="wordmark_description">zug</string>
     <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="notice_wheels_off">Training wheels off — you\'ve stopped hanging pieces. Turn back on in Me → Settings.</string>
     <string name="review_title">Game review</string>
     <string name="review_subtitle">vs %1$s · %2$s · %3$d moves</string>
     <string name="review_accuracy_you">You %1$d%%</string>
@@ -105,7 +107,6 @@
     <string name="me_training_wheels_detail">Warn before moves that hang a piece (levels 1–5)</string>
     <string name="me_move_confirmation">Move confirmation</string>
     <string name="me_move_confirmation_detail">Confirm each move before it is played</string>
-    <string name="review_placeholder">Game review is coming soon.</string>
     <string name="result_checkmate">Checkmate</string>
     <string name="result_stalemate">Stalemate</string>
     <string name="result_draw">Draw</string>

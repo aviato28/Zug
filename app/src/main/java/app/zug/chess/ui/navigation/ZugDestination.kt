@@ -1,6 +1,7 @@
 package app.zug.chess.ui.navigation
 
 import androidx.annotation.DrawableRes
+import android.net.Uri
 import androidx.annotation.StringRes
 import app.zug.chess.R
 
@@ -21,10 +22,12 @@ object ZugRoutes {
     const val REVIEW = "review/{$REVIEW_ARG}"
 
     /** Game vs bot; args are filled by [game]. */
-    const val GAME = "play/game/{level}/{color}/{tc}/{rated}"
+    const val GAME = "play/game/{level}/{color}/{tc}/{rated}?fen={fen}"
 
     fun review(gameId: Long) = "review/$gameId"
 
-    fun game(level: Int, color: String, timeControl: String, rated: Boolean) =
-        "play/game/$level/$color/$timeControl/$rated"
+    fun game(level: Int, color: String, timeControl: String, rated: Boolean, fen: String? = null): String {
+        val base = "play/game/$level/$color/$timeControl/$rated"
+        return if (fen == null) base else "$base?fen=${Uri.encode(fen)}"
+    }
 }
