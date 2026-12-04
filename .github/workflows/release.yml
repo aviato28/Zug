@@ -1,14 +1,19 @@
 name: Release
 
+# Releases are cut by bumping `version.txt` on main (approved by the owner).
+# The workflow creates the tag and GitHub Release itself. Notes come from
+# docs/release-notes/<version>.md if present, else they're auto-generated.
 on:
   push:
-    tags: ["v*.*.*"]
+    branches: [main]
+    paths: [version.txt]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 jobs:
@@ -36,25 +41,29 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Compute version from tag
+      - name: Compute version
         id: version
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          VERSION="${TAG#v}"
+          VERSION="$(tr -d '[:space:]' < version.txt)"
           if ! [[ "$VERSION" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
-            echo "Tag $TAG is not vMAJOR.MINOR.PATCH" >&2
-            exit 1
+            echo "::error::version.txt '$VERSION' is not MAJOR.MINOR.PATCH"; exit 1
           fi
           CODE=$(( BASH_REMATCH[1] * 10000 + BASH_REMATCH[2] * 100 + BASH_REMATCH[3] ))
           echo "name=$VERSION" >> "$GITHUB_OUTPUT"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists; skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Decode keystore
+        if: steps.version.outputs.skip != 'true'
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/zug-release.jks"
           echo "KEYSTORE_FILE=$RUNNER_TEMP/zug-release.jks" >> "$GITHUB_ENV"
 
       - name: Build signed release APK
+        if: steps.version.outputs.skip != 'true'
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -66,6 +75,7 @@ jobs:
             -PzugVersionCode=${{ steps.version.outputs.code }} 2>&1 | tee build.log
 
       - name: Verify APK signature and rename
+        if: steps.version.outputs.skip != 'true'
         id: apk
         run: |
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n1)
@@ -76,17 +86,14 @@ jobs:
           echo "file=$OUT" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub Release
+        if: steps.version.outputs.skip != 'true'
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
-          if [ "$(git cat-file -t "refs/tags/$TAG")" = "tag" ]; then
-            # Annotated tag: use its message as the release body.
-            git tag -l --format='%(contents)' "$TAG" > "$RUNNER_TEMP/notes.md"
-            gh release create "$TAG" "${{ steps.apk.outputs.file }}" \
-              --title "Zug ${{ steps.version.outputs.name }}" --notes-file "$RUNNER_TEMP/notes.md"
+          V="${{ steps.version.outputs.name }}"
+          NOTES="docs/release-notes/$V.md"
+          if [ -f "$NOTES" ]; then
+            gh release create "v$V" "${{ steps.apk.outputs.file }}" --target "$GITHUB_SHA" --title "Zug $V" --notes-file "$NOTES"
           else
-            gh release create "$TAG" "${{ steps.apk.outputs.file }}" \
-              --title "Zug ${{ steps.version.outputs.name }}" --generate-notes
+            gh release create "v$V" "${{ steps.apk.outputs.file }}" --target "$GITHUB_SHA" --title "Zug $V" --generate-notes
           fi
 
       - name: Report failure
