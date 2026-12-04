@@ -110,9 +110,16 @@ fun ChessBoard(
         val geometry = remember(boardPx, orientation) { BoardGeometry(boardPx, orientation) }
 
         // --- interaction state; reset whenever the position changes (opponent move, undo, new game) ---
-        var selected by remember(state) { mutableStateOf<Square?>(null) }
-        var dragState by remember(state) { mutableStateOf<DragState?>(null) }
-        var pending by remember(state) { mutableStateOf<PendingPromotion?>(null) }
+        // Not keyed on `state`: the gesture handler below is installed once and
+        // must keep writing to the same state holders. Reset them when the position changes.
+        var selected by remember { mutableStateOf<Square?>(null) }
+        var dragState by remember { mutableStateOf<DragState?>(null) }
+        var pending by remember { mutableStateOf<PendingPromotion?>(null) }
+        LaunchedEffect(state) {
+            selected = null
+            dragState = null
+            pending = null
+        }
         val moves = remember(state, selected) { selected?.let(legalMoves).orEmpty() }
         val targets = remember(moves) { moves.map { it.to }.toSet() }
 
