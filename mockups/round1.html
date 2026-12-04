@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zug · Mockups round 1</title>
+<style>
+:root{--accent:#C6F432;--good:#3DDC84;--inacc:#F5C542;--mist:#FF9F43;--blun:#FF5C5C;--ink:#0E0E10;
+--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;
+--bl:#CFCFD4;--bd:#7D7D88}
+[data-theme=dark]{--bg:#0E0E10;--s1:#17171B;--s2:#202026;--tx:#EDEDEF;--mu:#8A8A93;--hl:#2A2A31;--at:var(--accent);--page:#08080A}
+[data-theme=light]{--bg:#F6F6F8;--s1:#FFFFFF;--s2:#EDEDF1;--tx:#131316;--mu:#6B6B75;--hl:#E0E0E6;--at:color-mix(in srgb,var(--accent) 62%,#000);--page:#E6E6EB}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.45 var(--sans);background:var(--page);color:var(--tx);-webkit-text-size-adjust:100%}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--hl)}
+.seg{display:flex;background:var(--s2);border-radius:12px;padding:3px;gap:2px}
+.seg button{font:500 12px var(--sans);color:var(--mu);background:none;border:0;border-radius:9px;padding:7px 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.seg button.on{background:var(--s1);color:var(--tx)}
+.seg i{width:10px;height:10px;border-radius:50%;display:block}
+.grid{display:flex;flex-wrap:wrap;gap:40px 28px;justify-content:center;padding:28px 12px 60px}
+.cell{width:390px;max-width:100%}
+.cap{font:500 12px var(--mono);color:var(--mu);margin:0 4px 10px;text-transform:uppercase;letter-spacing:.06em}
+.phone{height:844px;background:var(--bg);border:1px solid var(--hl);border-radius:40px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+@media(max-width:430px){.phone{border-radius:28px;height:auto;min-height:780px}.grid{padding:20px 8px 50px}}
+.sb{display:flex;justify-content:space-between;padding:14px 26px 4px;font:500 12px var(--mono);color:var(--mu)}
+.body{flex:1;padding:12px 20px 16px;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:hidden}
+.nav{display:flex;border-top:1px solid var(--hl);padding:8px 8px 14px;background:var(--bg)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mu)}
+.nav a.on{color:var(--tx)}.nav a.on svg{color:var(--at)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+svg.s{width:16px;height:16px}
+.card{background:var(--s1);border-radius:16px;padding:16px}
+.c2{background:var(--s2)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.mu{color:var(--mu)}.sm{font-size:12px}.h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15}.h2{font-size:20px;font-weight:600;letter-spacing:-.01em}.b{font-weight:600}
+.at{color:var(--at)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;font:600 16px var(--sans);border:0;background:var(--accent);color:var(--ink);width:100%}
+.btn.g{background:var(--s2);color:var(--tx);font-weight:500;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--s2);color:var(--tx)}
+.pill{background:var(--s2);border-radius:99px;padding:6px 12px;font-size:14px}
+.bar2{height:6px;border-radius:3px;background:var(--s2);overflow:hidden}.c2 .bar2,.card .bar2{background:var(--hl)}
+.bar2 b{display:block;height:100%;background:var(--accent);border-radius:3px}
+.blk{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--hl)}
+.ic{width:36px;height:36px;border-radius:10px;background:var(--s2);display:grid;place-items:center;flex:none;font:600 12px var(--mono)}
+.ic.d{background:var(--accent);color:var(--ink)}.ic.c{border:1.5px solid var(--accent);background:none;color:var(--at)}
+.board{position:relative;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);aspect-ratio:1;border-radius:8px;overflow:hidden;width:100%;container-type:inline-size;user-select:none}
+.sq{position:relative;display:grid;place-items:center;background:var(--bl)}.sq.d{background:var(--bd)}
+.sq.h::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.sq b{position:relative;font:400 12.5cqw/1 "Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif}
+.sq b.w{color:#fff;-webkit-text-stroke:.35cqw #1a1a1f;paint-order:stroke fill}
+.sq b.k{color:#17171B;-webkit-text-stroke:.25cqw #17171B}
+.sq em{position:absolute;font:500 2.4cqw var(--mono);font-style:normal;opacity:.65;color:var(--bd)}.sq.d em{color:var(--bl)}
+.sq em.r{top:3%;left:5%}.sq em.f{bottom:3%;right:6%}
+.arr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.toast{position:absolute;left:20px;right:20px;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--good);font-weight:600}
+.toast i{width:22px;height:22px;border-radius:50%;background:var(--good);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:13px}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:4px;border-radius:2px;background:var(--hl)}.dots i.f{background:var(--accent)}
+.unit{display:flex;gap:14px;align-items:stretch}
+.rail{display:flex;flex-direction:column;align-items:center;width:28px}
+.rail i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;border:1.5px solid var(--hl);color:var(--mu);background:var(--bg)}
+.rail s{flex:1;width:1.5px;background:var(--hl);min-height:14px}
+.unit .t{padding-bottom:16px;flex:1}
+.st{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--s1)}
+.mv{display:flex;gap:12px;overflow:hidden;white-space:nowrap;font:13px var(--mono);color:var(--mu);padding:10px 14px}
+.mv .n{opacity:.6}.mv .c{color:var(--tx);background:var(--s2);border-radius:6px;padding:0 5px}
+.acts{display:flex;gap:10px}.acts .btn{flex:1;height:44px}
+.bdg{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;font:700 10px var(--mono);color:var(--ink);padding:0 4px;margin-left:6px}
+.ml{display:grid;grid-template-columns:34px 1fr 1fr;font:14px var(--mono);row-gap:2px}
+.ml div{padding:6px 8px;border-radius:8px;display:flex;align-items:center}.ml .n{color:var(--mu)}.ml .cur{background:var(--s2)}
+</style></head><body data-theme="dark">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="learn" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z M12 6v13"/></symbol>
+<symbol id="train" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+<symbol id="me" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.5-4 3.5-6 7-6s6.5 2 7 6"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2 0-3-.5-5 1-8z"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="dn" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="rt" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 8h-3"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h11l-2 4 2 4H5"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+</defs></svg>
+
+<div class="bar">
+ <div class="seg" id="acc"><button class="on" data-c="#C6F432"><i style="background:#C6F432"></i>Lime</button><button data-c="#FF6B3D"><i style="background:#FF6B3D"></i>Ember</button><button data-c="#5B8CFF"><i style="background:#5B8CFF"></i>Azure</button></div>
+ <div class="seg" id="thm"><button class="on" data-t="dark">Dark</button><button data-t="light">Light</button></div>
+</div>
+
+<div class="grid">
+
+<!-- 1 TODAY -->
+<div class="cell"><div class="cap">1 · Today</div><div class="phone">
+ <div class="sb"><span>9:41</span><span>Zug</span></div>
+ <div class="body">
+  <div class="row sp" style="margin-top:6px"><div><div class="mu">Thursday, 4 Dec</div><div class="h1">Good morning, Alex</div></div></div>
+  <div class="row" style="gap:8px">
+   <span class="chip"><svg class="i s at"><use href="#flame"/></svg><b class="mono">12</b> day streak</span>
+   <span class="chip">Puzzles <b class="mono at">842</b></span>
+  </div>
+  <div class="card" style="padding:20px">
+   <div class="row sp"><div class="h2">Start today's session</div><span class="mono mu">30 min</span></div>
+   <div class="mu sm" style="margin:2px 0 14px">Built for you from yesterday's mistakes</div>
+   <div class="blk"><div class="ic d"><svg class="i s"><use href="#chk"/></svg></div><div style="flex:1"><div class="b">Review</div><div class="mu sm">6 due · 5 min</div></div><span class="mono sm at">6/6</span></div>
+   <div class="blk"><div class="ic c">2/5</div><div style="flex:1"><div class="b">Lesson: Forks</div><div class="mu sm">The knight fork · 10 min</div><div class="bar2" style="margin-top:8px"><b style="width:40%"></b></div></div></div>
+   <div class="blk"><div class="ic">0</div><div style="flex:1"><div class="b">Drill</div><div class="mu sm">12 puzzles · 15 min</div></div><span class="mono sm mu">0/12</span></div>
+   <button class="btn" style="margin-top:6px">Start session</button>
+  </div>
+  <div class="card row sp"><div><div class="b">Quick 10</div><div class="mu sm">Keeps your streak going</div></div><button class="btn g" style="width:auto;padding:0 20px">Go</button></div>
+  <div class="card row sp c2"><div><div class="mu sm">Suggested this week</div><div class="b">Play a game · 2 of 3 done</div></div><svg class="i mu"><use href="#rt"/></svg></div>
+ </div>
+ <div class="nav"><a class="on"><svg class="i"><use href="#learn"/></svg>Learn</a><a><svg class="i"><use href="#train"/></svg>Train</a><a><svg class="i"><use href="#play"/></svg>Play</a><a><svg class="i"><use href="#me"/></svg>Me</a></div>
+</div></div>
+
+<!-- 2 MAP -->
+<div class="cell"><div class="cap">2 · Curriculum map</div><div class="phone">
+ <div class="sb"><span>9:41</span><span>Zug</span></div>
+ <div class="body" style="gap:12px">
+  <div class="row sp"><div class="h1">Learn</div><span class="chip"><span class="mono">~1000</span> target</span></div>
+  <div class="st"><div class="ic d"><svg class="i s"><use href="#chk"/></svg></div><div style="flex:1"><div class="b">0 · Foundations</div><div class="mu sm">4 of 4 units</div></div><svg class="i mu"><use href="#dn"/></svg></div>
+  <div class="card" style="padding:16px 16px 4px">
+   <div class="row sp"><div><div class="mu sm">Stage 1</div><div class="h2">Beginner</div></div><span class="mono at">3 / 7</span></div>
+   <div class="bar2" style="margin:10px 0 18px"><b style="width:43%"></b></div>
+   <div class="unit"><div class="rail"><i style="background:var(--accent);border-color:var(--accent);color:var(--ink)"><svg class="i s"><use href="#chk"/></svg></i><s></s></div><div class="t"><div class="b">Don't hang pieces</div><div class="mu sm">5 lessons · done</div></div></div>
+   <div class="unit"><div class="rail"><i style="background:var(--accent);border-color:var(--accent);color:var(--ink)"><svg class="i s"><use href="#chk"/></svg></i><s></s></div><div class="t"><div class="b">Attackers &amp; defenders</div><div class="mu sm">4 lessons · done</div></div></div>
+   <div class="unit"><div class="rail"><i style="background:var(--accent);border-color:var(--accent);color:var(--ink)"><svg class="i s"><use href="#chk"/></svg></i><s></s></div><div class="t"><div class="b">Opening principles</div><div class="mu sm">3 lessons · done</div></div></div>
+   <div class="unit"><div class="rail"><i style="border-color:var(--accent);color:var(--at)"><b class="mono" style="font-size:12px">4</b></i><s></s></div><div class="t"><div class="b">Forks</div><div class="mu sm">2 of 5 lessons</div><div class="bar2" style="margin:8px 0 10px"><b style="width:40%"></b></div><button class="btn" style="height:38px;font-size:14px;width:auto;padding:0 18px">Continue</button></div></div>
+   <div class="unit" style="opacity:.55"><div class="rail"><i><svg class="i s"><use href="#lock"/></svg></i><s></s></div><div class="t"><div class="b">Pins</div><div class="mu sm">4 lessons</div></div></div>
+   <div class="unit" style="opacity:.55"><div class="rail"><i><svg class="i s"><use href="#lock"/></svg></i><s></s></div><div class="t"><div class="b">Skewers</div><div class="mu sm">3 lessons</div></div></div>
+   <div class="unit" style="opacity:.55"><div class="rail"><i><svg class="i s"><use href="#lock"/></svg></i></div><div class="t" style="padding-bottom:12px"><div class="b">Mate in 1 patterns</div><div class="mu sm">5 lessons</div></div></div>
+  </div>
+  <div class="st" style="opacity:.6"><div class="ic"><svg class="i s"><use href="#lock"/></svg></div><div style="flex:1"><div class="b">2 · Improver</div><div class="mu sm">7 units · unlocks after Stage 1</div></div><svg class="i mu"><use href="#rt"/></svg></div>
+ </div>
+ <div class="nav"><a class="on"><svg class="i"><use href="#learn"/></svg>Learn</a><a><svg class="i"><use href="#train"/></svg>Train</a><a><svg class="i"><use href="#play"/></svg>Play</a><a><svg class="i"><use href="#me"/></svg>Me</a></div>
+</div></div>
+
+<!-- 3 LESSON -->
+<div class="cell"><div class="cap">3 · Lesson player</div><div class="phone">
+ <div class="sb"><span>9:41</span><span>Zug</span></div>
+ <div class="body">
+  <div class="row"><svg class="i mu"><use href="#x"/></svg><div class="dots" style="flex:1"><i class="f"></i><i class="f"></i><i class="f" style="background:linear-gradient(90deg,var(--accent) 50%,var(--hl) 50%)"></i><i></i><i></i></div><span class="mono sm mu">3/5</span></div>
+  <div><div class="mu sm">Forks</div><div class="h2">The knight fork</div></div>
+  <div class="board" data-fen="r3k3/pp4pp/4N3/8/8/8/PPP2PPP/4K3" data-hl="e6,c7" data-arrow="e6>e7>c7"></div>
+  <div class="card c2"><div class="b" style="margin-bottom:4px">One jump, two targets</div><div class="mu">A knight attacks in an L-shape and ignores blockers. From c7 it hits the king on e8 and the rook on a8 at once. Black must save the king, so the rook falls.</div></div>
+  <div style="flex:1"></div>
+  <div class="row"><span class="chip"><span class="at">●</span> Your move</span><span class="mu sm">Play Nc7+ with the knight</span></div>
+  <button class="btn">Continue</button>
+ </div>
+</div></div>
+
+<!-- 4 PUZZLE -->
+<div class="cell"><div class="cap">4 · Puzzle</div><div class="phone">
+ <div class="sb"><span>9:41</span><span>Zug</span></div>
+ <div class="body">
+  <div class="row sp"><div><div class="h2">Find the best move</div><div class="mu sm">White to move</div></div><span class="chip mono" style="font-size:14px">910</span></div>
+  <div class="row"><span class="chip"><svg class="i s at"><use href="#spark"/></svg>Pin</span><span class="chip mono">+8 rating</span></div>
+  <div class="board" data-fen="r2q1rk1/ppp2ppp/2n2n2/3p4/1b1P2b1/2NBPN2/PPP2PPP/R1BQ1RK1"></div>
+  <div class="toast" style="position:relative;left:0;right:0"><i>✓</i><span>Correct</span><span class="mu sm" style="font-weight:400;margin-left:auto">Next in 1s</span></div>
+  <div style="flex:1"></div>
+  <div class="acts"><button class="btn g"><svg class="i s"><use href="#bulb"/></svg>Hint</button><button class="btn g"><svg class="i s"><use href="#eye"/></svg>Solution</button><button class="btn g"><svg class="i s"><use href="#skip"/></svg>Skip</button></div>
+ </div>
+ <div class="nav"><a><svg class="i"><use href="#learn"/></svg>Learn</a><a class="on"><svg class="i"><use href="#train"/></svg>Train</a><a><svg class="i"><use href="#play"/></svg>Play</a><a><svg class="i"><use href="#me"/></svg>Me</a></div>
+</div></div>
+
+<!-- 5 PLAY -->
+<div class="cell"><div class="cap">5 · Play vs engine</div><div class="phone">
+ <div class="sb"><span>9:41</span><span>Zug</span></div>
+ <div class="body" style="gap:10px">
+  <div class="row sp"><div class="row"><div class="ic">♟</div><div><div class="b">Bot · Level 3</div><div class="mu sm mono">~800</div></div></div><span class="mono h2 pill">08:41</span></div>
+  <div class="board" data-fen="r1bq1rk1/ppp2ppp/2n2n2/3pp3/3P4/2NBPN2/PPP2PPP/R1BQ1RK1" data-hl="e7,e5"></div>
+  <div class="row sp"><div class="row"><div class="ic d">A</div><div><div class="b">You</div><div class="mu sm mono">842</div></div></div><span class="mono h2 pill" style="background:var(--accent);color:var(--ink)">09:12</span></div>
+  <div class="card mv" style="padding:10px 14px;border-radius:12px"><span class="n">1.</span><span>d4</span><span>d5</span><span class="n">2.</span><span>Nc3</span><span>Nf6</span><span class="n">3.</span><span>e3</span><span>e6</span><span class="n">4.</span><span>Bd3</span><span class="c">e5</span></div>
+  <div style="flex:1"></div>
+  <div class="acts"><button class="btn g"><svg class="i s"><use href="#undo"/></svg>Takeback</button><button class="btn g"><svg class="i s"><use href="#bulb"/></svg>Hint</button><button class="btn g" style="color:var(--blun)"><svg class="i s"><use href="#flag"/></svg>Resign</button></div>
+ </div>
+ <div class="nav"><a><svg class="i"><use href="#learn"/></svg>Learn</a><a><svg class="i"><use href="#train"/></svg>Train</a><a class="on"><svg class="i"><use href="#play"/></svg>Play</a><a><svg class="i"><use href="#me"/></svg>Me</a></div>
+</div></div>
+
+<!-- 6 REVIEW -->
+<div class="cell"><div class="cap">6 · Game review</div><div class="phone">
+ <div class="sb"><span>9:41</span><span>Zug</span></div>
+ <div class="body" style="gap:12px">
+  <div class="row sp"><div><div class="h2">Game review</div><div class="mu sm">vs Bot L3 · 0–1 · 38 moves</div></div><span class="chip mono">Acc 71%</span></div>
+  <div class="card" style="padding:12px 12px 8px"><svg id="gr" viewBox="0 0 340 110" style="width:100%;display:block"></svg>
+   <div class="row sp mu sm mono" style="margin-top:4px"><span>1</span><span style="color:var(--blun)">14</span><span>38</span></div></div>
+  <div class="row sm mu" style="gap:14px"><span><i class="bdg" style="background:var(--blun);margin:0 4px 0 0">??</i>2</span><span><i class="bdg" style="background:var(--mist);margin:0 4px 0 0">?</i>3</span><span><i class="bdg" style="background:var(--inacc);margin:0 4px 0 0">?!</i>4</span></div>
+  <div class="ml">
+   <div class="n">12.</div><div>Re1</div><div>Be6</div>
+   <div class="n">13.</div><div>Bf4<i class="bdg" style="background:var(--inacc)">?!</i></div><div>Qd7</div>
+   <div class="n">14.</div><div class="cur">Nxe5<i class="bdg" style="background:var(--blun)">??</i></div><div>Nxe5</div>
+   <div class="n">15.</div><div>dxe5</div><div>Ng4<i class="bdg" style="background:var(--mist)">?</i></div>
+  </div>
+  <div class="card" style="border:1px solid var(--blun)">
+   <div class="row" style="gap:8px"><span class="bdg" style="background:var(--blun);margin:0">??</span><span class="mono sm mu">Key moment</span></div>
+   <div class="b" style="margin:6px 0 12px;font-size:16px">Move 14 · Blunder · Nxe5 hangs the knight</div>
+   <div class="row"><button class="btn" style="height:44px;font-size:14px"><svg class="i s"><use href="#spark"/></svg>Why?</button><button class="btn g" style="height:44px">Retry from here</button></div>
+  </div>
+ </div>
+ <div class="nav"><a><svg class="i"><use href="#learn"/></svg>Learn</a><a><svg class="i"><use href="#train"/></svg>Train</a><a class="on"><svg class="i"><use href="#play"/></svg>Play</a><a><svg class="i"><use href="#me"/></svg>Me</a></div>
+</div></div>
+
+</div>
+<script>
+const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const sqi=s=>[s.charCodeAt(0)-97,8-s[1]];
+function board(el){
+  const rows=el.dataset.fen.split('/'),hl=(el.dataset.hl||'').split(',').filter(Boolean).map(s=>{const[f,r]=sqi(s);return r*8+f});
+  let h='';
+  rows.forEach((row,r)=>{let f=0;const cells=[];
+    for(const ch of row){if(+ch){for(let i=0;i<+ch;i++)cells.push('')}else cells.push(ch)}
+    cells.forEach((p,f)=>{const i=r*8+f,d=(r+f)%2?' d':'';
+      h+=`<div class="sq${d}${hl.includes(i)?' h':''}">${f==0?`<em class="r">${8-r}</em>`:''}${r==7?`<em class="f">${'abcdefgh'[f]}</em>`:''}${p?`<b class="${p<'a'?'w':'k'}">${G[p.toLowerCase()]}︎</b>`:''}</div>`})});
+  if(el.dataset.arrow){
+    const P=el.dataset.arrow.split('>').map(s=>{const[f,r]=sqi(s);return[f+.5,r+.5]});
+    const a=P[P.length-2],b=P[P.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const e=[b[0]-ux*.3,b[1]-uy*.3],s=[P[0][0]+(P[1][0]-P[0][0])*.0,P[0][1]];
+    const pts=P.slice(0,-1).concat([e]).map(p=>p.join(',')).join(' ');
+    const hx=b[0],hy=b[1],nx=-uy,ny=ux,bx=hx-ux*.4,by=hy-uy*.4;
+    h+=`<svg class="arr" viewBox="0 0 8 8"><g fill="var(--accent)" stroke="var(--accent)"><polyline points="${pts}" fill="none" stroke-width=".16" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/><polygon points="${hx},${hy} ${bx+nx*.22},${by+ny*.22} ${bx-nx*.22},${by-ny*.22}" stroke="none" opacity=".9"/></g></svg>`}
+  el.innerHTML=h}
+document.querySelectorAll('.board').forEach(board);
+// eval graph
+(function(){
+ const v=[.2,.3,.3,.4,.3,.5,.5,.4,.6,.7,.6,.8,.7,.8,-2.1,-2.3,-2.0,-2.4,-2.2,-2.6,-2.5,-2.9,-2.7,-3.1,-2.8,-3.3,-3.0,-3.6,-3.4,-3.9,-3.7,-4.2,-4,-4.5,-4.3,-5,-5.5,-6,-7,-9];
+ const W=340,H=110,m=H/2,x=i=>i*W/(v.length-1),y=e=>m-Math.max(-5,Math.min(5,e))*(m-6)/5;
+ const line=v.map((e,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(e).toFixed(1)).join('');
+ const area=line+`L${W} ${m}L0 ${m}Z`;
+ document.getElementById('gr').innerHTML=`<defs><clipPath id="t"><rect width="${W}" height="${m}"/></clipPath><clipPath id="u"><rect y="${m}" width="${W}" height="${m}"/></clipPath></defs>
+ <path d="${area}" fill="var(--accent)" opacity=".35" clip-path="url(#t)"/><path d="${area}" fill="var(--blun)" opacity=".3" clip-path="url(#u)"/>
+ <line x1="0" x2="${W}" y1="${m}" y2="${m}" stroke="var(--hl)"/><path d="${line}" fill="none" stroke="var(--tx)" stroke-width="1.5" stroke-linejoin="round"/>
+ <line x1="${x(14)}" x2="${x(14)}" y1="0" y2="${H}" stroke="var(--blun)" stroke-dasharray="3 3" opacity=".7"/><circle cx="${x(14)}" cy="${y(v[14])}" r="4" fill="var(--blun)"/>`})();
+// controls
+const R=document.documentElement;
+function seg(id,fn){const s=document.getElementById(id);s.onclick=e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));fn(b)}}
+seg('acc',b=>R.style.setProperty('--accent',b.dataset.c));
+seg('thm',b=>document.body.dataset.theme=b.dataset.t);
+</script></body></html>
