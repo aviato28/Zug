@@ -57,6 +57,15 @@ Lessons are authored by us (no copied book or website text), stored as JSON, and
 - Takebacks and hints toggle (off in "rated" mode)
 - Post-game review: eval graph, per-move classification (best / good / inaccuracy / mistake / blunder), key moments, "retry from here", AI coach summary
 
+**Habit & safety features**
+- **Think first (CCT)**: in early puzzles, the app sometimes asks "What does your opponent threaten?" or "List checks/captures" before you can move. Frequency fades as accuracy rises.
+- **Training wheels** (levels 1–5, toggle): warns when your move hangs a piece ("Your knight on f3 is undefended. Play it anyway?"). Turns off automatically once you play well enough.
+- **Move confirmation** toggle for slow games.
+- **Own-game puzzles** carry a "From your game vs Bot L3" tag.
+- **Weekly recap** card on Today: puzzles solved, accuracy trend, weakest theme, next week's focus.
+- **Puzzle sprint**: 3-minute timed run.
+- **Material balance** (captured pieces + score) on the play screen.
+
 **Coach (AI, optional, needs internet + API key)**
 - "Why?" button on any move in review, lesson or puzzle → short explanation (Haiku)
 - Post-game summary: 3 lessons from this game (Sonnet)
@@ -171,21 +180,21 @@ Bot "thinks" 0.5–2 s, randomised, so it feels human.
 
 ## 3. Design language
 - **Minimal, sleek, clean**: content first, almost no chrome, generous spacing, one accent colour.
-- **Dark by default**, light theme supported. Tokens in dark:
+- **Dark only for v1** (lime has poor contrast on light backgrounds). Tokens are named semantically so a light theme can be added later. Tokens:
   - background `#0E0E10`
   - surface `#17171B`
   - surface-2 `#202026`
   - text `#EDEDEF`
   - muted `#8A8A93`
   - hairline `#2A2A31`
-- **Accent**: one of the mock-up candidates (TBD in round 1)
-  - Lime `#C6F432`
-  - Ember `#FF6B3D`
-  - Azure `#5B8CFF`
+- **Accent**: Lime `#C6F432` (locked), with dark text `#0E0E10` on lime fills. Use it sparingly: one lime primary action per screen, everything else greyscale.
 - **Semantic colours**: good `#3DDC84`, inaccuracy `#F5C542`, mistake `#FF9F43`, blunder `#FF5C5C`
 - **Board**: muted neutral squares (light `#CFCFD4` / dark `#7D7D88` default), with highlights in accent at ~35% alpha
 - **Type**: Inter (UI) and JetBrains Mono (ratings, clocks, numbers). Sizes 12/14/16/20/28/40.
 - **Shape**: 16 dp cards, 12 dp buttons, no shadows; elevation is shown by surface tone only
 - **Motion**: 150–200 ms ease-out, subtle haptic tick on moves and captures
-- **Navigation**: bottom bar with 4 tabs (Learn · Train · Play · Me). Home is "Today", reached from the top of Learn.
+- **Navigation**: bottom bar with 4 tabs (Today · Learn · Train · Play). Me (stats + settings) is reached from an avatar in the top-right.
+- **Layout**: on phones the board goes edge to edge. Tablets and landscape: board on the left, panel on the right.
+- **Branding**: the name comes from *zugzwang*. Lowercase "zug" wordmark; app icon is a single lime square on black (adaptive + monochrome themed icon); matching splash screen. Final assets come from mock-up round 2.
+- **User name**: entered during onboarding, used in the greeting (default for the owner: Naman).
 - **Icons**: Material Symbols Outlined, 1.5 px feel

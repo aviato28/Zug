@@ -5,8 +5,9 @@ Model: **H** = Haiku (mechanical), **S** = Sonnet (logic/content). Opus plans on
 Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/spec.md` first.
 
 ## Phase 0 — Design (current)
-- [ ] D1 Mock-up round 1: Today, Lesson, Puzzle, Play, Review, Curriculum map; 3 accent options (S)
-- [ ] D2 Mock-up round 2: apply feedback, lock accent and board colours (S)
+- [x] D1 Mock-up round 1: Today, Lesson, Puzzle, Play, Review, Curriculum map; 3 accent options (S)
+- [~] D2 Mock-up round 2: fixes, Today tab, Think-first, training wheels, recap, board options, Me, updater sheet, tablet (S)
+- [ ] D4 Branding: wordmark, app icon (adaptive + monochrome), splash, type specimen; exported SVGs in `branding/` (S)
 - [ ] D3 User: generate release keystore and add 4 GitHub secrets (user, guided)
 
 ## Phase 1 — Foundation
@@ -16,6 +17,7 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - [ ] F4 `release.yml`: signed APK on tag, GitHub Release with changelog, versionCode from tag (S)
 - [ ] F5 In-app updater: release check, bottom sheet, download, PackageInstaller install (S)
 - [ ] F6 Room DB + DataStore setup with initial entities (spec §2.11) (H)
+- [ ] F9 App icon, splash and wordmark from `branding/` into resources (H)
 - [ ] F7 ChessBoard composable: render, tap/drag, legal dots, highlights, arrows, promotion, flip, animation (S)
 - [ ] F8 Game model wrapper over chesslib (state, SAN history, undo, result detection, PGN) + tests (S)
 - **Milestone M1: v0.1.0, installable app with a board you can move pieces on, self-updating**
@@ -24,6 +26,7 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - [ ] P1 Stockfish integration: CI fetch of the armv8 binary into jniLibs, `EngineService` UCI wrapper + tests (S)
 - [ ] P2 Bot levels 1–10 (spec §2.4) (S)
 - [ ] P3 Play setup screen + game screen (clocks, takeback, hint, resign, result sheet) (S)
+- [ ] P7 Training wheels (hanging-piece warning), move confirmation, material balance (S)
 - [ ] P4 Game persistence + history list + PGN export (H)
 - [ ] P5 Analysis worker: per-ply eval, classification, personal-puzzle extraction (S)
 - [ ] P6 Review screen: eval graph, move list with badges, key moments, retry-from-here (S)
@@ -35,6 +38,8 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - [ ] T3 Glicko-2 puzzle rating + puzzle selection by rating/theme (S)
 - [ ] T4 Spaced-repetition engine (SM-2) + Review queue screen (S)
 - [ ] T5 Themed puzzle browser (H)
+- [ ] T6 Think-first (CCT) prompts with fading frequency (S)
+- [ ] T7 Puzzle sprint (3-min timed) (H)
 - **Milestone M3: v0.3.0, puzzles + review queue**
 
 ## Phase 4 — Learn
@@ -45,7 +50,7 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - [ ] C5 Content: Stage 0 lessons (S)
 - [ ] C6 Content: Stage 1 lessons (S)
 - [ ] C7 Content: Stage 2 lessons (S)
-- [ ] C8 Today screen: session builder (Review → Learn → Drill), Quick 10, streak (S)
+- [ ] C8 Today screen: session builder (Review → Learn → Drill), Quick 10, streak, weekly recap card (S)
 - **Milestone M4: v0.4.0, full daily loop for stages 0–2**
 
 ## Phase 5 — Coach
@@ -57,9 +62,15 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 ## Phase 6 — Depth
 - [ ] X1 Opening trainer + repertoire builder (openings.json) (S)
 - [ ] X2 Endgame drills vs engine (S)
-- [ ] X3 Me tab: stats, per-theme accuracy, charts (S)
+- [ ] X8 Tablet/landscape layouts (S)
+- [ ] X3 Me screen: stats, per-theme accuracy, charts (S)
 - [ ] X4 Content: Stages 3–4 (S)
 - [ ] X5 Board vision drills (H)
 - [ ] X6 Daily reminder notification (H)
 - [ ] X7 Lichess game import (optional) (S)
 - **Milestone M6: v1.0.0**
+
+## Release plan
+The updater ships every milestone build to the phone as soon as it's ready, so features can be tried early. v1.0.0 = everything above.
+
+## Ideas
