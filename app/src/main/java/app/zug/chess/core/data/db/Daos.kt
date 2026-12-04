@@ -31,6 +31,10 @@ interface PuzzleAttemptDao {
     @Query("SELECT * FROM puzzle_attempt WHERE puzzleId = :puzzleId ORDER BY at DESC")
     suspend fun forPuzzle(puzzleId: String): List<PuzzleAttempt>
 
+    /** Ids of the most recently attempted puzzles (each once), newest first. */
+    @Query("SELECT puzzleId FROM puzzle_attempt GROUP BY puzzleId ORDER BY MAX(at) DESC LIMIT :limit")
+    suspend fun recentPuzzleIds(limit: Int): List<String>
+
     @Query("SELECT COUNT(*) FROM puzzle_attempt WHERE solved = 1 AND at >= :since")
     fun observeSolvedSince(since: Long): Flow<Int>
 }
@@ -45,6 +49,9 @@ interface ReviewItemDao {
 
     @Query("SELECT * FROM review_item WHERE dueAt <= :now ORDER BY dueAt ASC LIMIT :limit")
     suspend fun due(now: Long, limit: Int): List<ReviewItem>
+
+    @Query("SELECT refId FROM review_item WHERE type = :type")
+    suspend fun refIds(type: String): List<String>
 
     @Query("SELECT COUNT(*) FROM review_item WHERE dueAt <= :now")
     fun observeDueCount(now: Long): Flow<Int>
