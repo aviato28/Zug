@@ -40,7 +40,11 @@ jobs:
         run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
       - name: Fetch Stockfish (arm64)
-        run: tools/fetch_stockfish.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          tools/fetch_stockfish.sh 2>&1 | tee sf.log || { echo "::error title=Stockfish fetch failed::$(tail -n 30 sf.log | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
         env:
           GH_TOKEN: ${{ github.token }}
 
