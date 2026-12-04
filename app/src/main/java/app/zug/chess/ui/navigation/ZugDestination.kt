@@ -24,6 +24,11 @@ object ZugRoutes {
     /** Game vs bot; args are filled by [game]. */
     const val GAME = "play/game/{level}/{color}/{tc}/{rated}?fen={fen}"
 
+    const val LESSON_ARG = "lessonId"
+    const val LESSON = "lesson/{$LESSON_ARG}"
+
+    fun lesson(lessonId: String) = "lesson/${Uri.encode(lessonId)}"
+
     const val THEMES = "train/themes"
     const val REVIEW_QUEUE = "train/queue"
 
