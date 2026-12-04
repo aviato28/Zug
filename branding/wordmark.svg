@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 274 155" width="274" height="155" role="img" aria-label="zug">
+  <title>zug</title>
+  <g fill="#C6F432">
+    <path d="M0 0H70V18L24 60H70V78H0V60L46 18H0Z"/>
+    <path transform="translate(84 0)" d="M0 0H18V39A21 21 0 0 0 60 39V0H78V39A39 39 0 0 1 0 39Z"/>
+    <path transform="translate(176 0)" d="M39 0A39 39 0 1 1 39 78A39 39 0 1 1 39 0ZM39 18A21 21 0 1 0 39 60A21 21 0 1 0 39 18ZM60 0H78V96H60ZM78 40V96A39 39 0 0 1 0 96H18A21 21 0 0 0 60 96V40Z"/>
+  </g>
+</svg>

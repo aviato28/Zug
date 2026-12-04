@@ -6,8 +6,8 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 
 ## Phase 0 — Design (current)
 - [x] D1 Mock-up round 1: Today, Lesson, Puzzle, Play, Review, Curriculum map; 3 accent options (S)
-- [~] D2 Mock-up round 2: fixes, Today tab, Think-first, training wheels, recap, board options, Me, updater sheet, tablet (S)
-- [ ] D4 Branding: wordmark, app icon (adaptive + monochrome), splash, type specimen; exported SVGs in `branding/` (S)
+- [x] D2 Mock-up round 2: fixes, Today tab, Think-first, training wheels, recap, board options, Me, updater sheet, tablet (S)
+- [x] D4 Branding: wordmark, app icon (adaptive + monochrome), splash, type specimen; exported SVGs in `branding/` (S)
 - [ ] D3 User: generate release keystore and add 4 GitHub secrets (user, guided)
 
 ## Phase 1 — Foundation
@@ -74,3 +74,4 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 The updater ships every milestone build to the phone as soon as it's ready, so features can be tried early. v1.0.0 = everything above.
 
 ## Ideas
+- Add cburnett pieces credit (CC BY-SA 3.0, Colin M.L. Burnett) to ATTRIBUTION.md when pieces are added (F7)

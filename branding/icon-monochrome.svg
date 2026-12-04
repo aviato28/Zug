@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">
+  <!-- Single colour; the system tints it. Lit square full opacity, board hint at 35% -->
+  <g fill="#000000">
+    <rect x="54" y="31" width="23" height="23" opacity=".35"/>
+    <rect x="31" y="54" width="23" height="23" opacity=".35"/>
+    <rect x="54" y="54" width="23" height="23" rx="2.5"/>
+  </g>
+</svg>
