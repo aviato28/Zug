@@ -1,0 +1,216 @@
+{
+  "id": "skewers",
+  "stage": 1,
+  "title": "Skewers",
+  "summary": "Attack the big piece first.",
+  "drillThemes": [
+    "skewer"
+  ],
+  "lessons": [
+    {
+      "id": "skewers-rook",
+      "title": "The rook skewer",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A skewer is a pin in reverse: you attack a valuable piece, it has to move, and the piece behind it falls. The more valuable piece stands in front."
+        },
+        {
+          "type": "demo",
+          "fen": "4k2r/8/8/8/8/8/8/R3K3 w - - 0 1",
+          "moves": [
+            "a1a8",
+            "e8d7",
+            "a8h8"
+          ],
+          "arrows": [
+            [
+              "a8",
+              "e8"
+            ],
+            [
+              "a8",
+              "h8"
+            ]
+          ],
+          "highlights": [
+            "a8",
+            "e8",
+            "h8"
+          ],
+          "text": "Ra8+ checks the king. After the king steps away, the rook on h8 is attacked and undefended."
+        },
+        {
+          "type": "move",
+          "fen": "4k2r/8/8/8/8/8/8/R3K3 w - - 0 1",
+          "line": [
+            "a1a8",
+            "e8f7",
+            "a8h8",
+            "f7e6",
+            "h8h5"
+          ],
+          "hint": "Move the rook to a8 with check.",
+          "success": "Check, then the rook is grabbed. The king in front had to move.",
+          "text": "Play the skewer yourself. Check along the back rank."
+        },
+        {
+          "type": "move",
+          "fen": "4k1q1/8/8/8/8/8/8/R3K3 w - - 0 1",
+          "line": [
+            "a1a8",
+            "e8f7",
+            "a8g8",
+            "f7g8",
+            "e1f2"
+          ],
+          "hint": "Rook to a8, check along the rank.",
+          "success": "Rook takes queen. That's a huge win from one check.",
+          "text": "Now the queen stands behind the king. Same idea, bigger prize."
+        },
+        {
+          "type": "quiz",
+          "question": "In a skewer, which piece is attacked first?",
+          "options": [
+            "The more valuable piece",
+            "The less valuable piece",
+            "A pawn",
+            "The knight"
+          ],
+          "answer": 0,
+          "explain": "The valuable piece (usually the king or queen) must move, and the piece behind it falls."
+        }
+      ]
+    },
+    {
+      "id": "skewers-bishop",
+      "title": "The bishop skewer",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Bishops skewer along diagonals. Look for a king (or queen) and another piece lined up on the same diagonal."
+        },
+        {
+          "type": "demo",
+          "fen": "7q/6k1/8/8/8/8/8/2B1K3 w - - 0 1",
+          "moves": [
+            "c1b2",
+            "g7f7",
+            "b2h8"
+          ],
+          "arrows": [
+            [
+              "b2",
+              "g7"
+            ],
+            [
+              "g7",
+              "h8"
+            ]
+          ],
+          "highlights": [
+            "b2",
+            "g7",
+            "h8"
+          ],
+          "text": "Bb2+ checks the king on g7. When it steps off the diagonal, the bishop takes the queen on h8."
+        },
+        {
+          "type": "move",
+          "fen": "7q/6k1/8/8/8/8/8/2B1K3 w - - 0 1",
+          "line": [
+            "c1b2",
+            "g7f7",
+            "b2h8",
+            "f7g6",
+            "e1e2"
+          ],
+          "hint": "Go to b2: that's the long diagonal.",
+          "success": "Bishop takes queen. The king had to move first.",
+          "text": "Find the skewer. Where does the bishop check the king and see the queen behind?"
+        },
+        {
+          "type": "move",
+          "fen": "7r/6k1/8/8/8/8/8/2B1K3 w - - 0 1",
+          "line": [
+            "c1b2",
+            "g7f7",
+            "e1d2",
+            "h8h2",
+            "d2c3"
+          ],
+          "hint": "The same bishop move.",
+          "success": "Rook falls too. Look for kings with something valuable behind them.",
+          "text": "Same trick against a rook. Do you spot it?"
+        },
+        {
+          "type": "quiz",
+          "question": "What do you need for a bishop skewer?",
+          "options": [
+            "Two enemy pieces on one diagonal",
+            "Two bishops",
+            "A pawn",
+            "A rook"
+          ],
+          "answer": 0,
+          "explain": "The front piece must be forced to move away for the skewer to work."
+        }
+      ]
+    },
+    {
+      "id": "skewers-habit",
+      "title": "Skewer or pin?",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Pin: the cheaper piece is in front, so it is stuck. Skewer: the valuable piece is in front, so it must move. Both start with a line, so scan for lines when you can check."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/8/8/8/r7/4K1Q1 b - - 0 1",
+          "orientation": "black",
+          "line": [
+            "a2a1",
+            "e1f2",
+            "a1g1",
+            "f2g1",
+            "e8d7"
+          ],
+          "hint": "Move the rook to a1 with check.",
+          "success": "Rook takes queen. Skewers work for Black too.",
+          "text": "You are Black. Your rook can check along the first rank, with the queen behind the king."
+        },
+        {
+          "type": "quiz",
+          "fen": "4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+          "question": "A rook attacks a queen with a king directly behind it. Pin or skewer?",
+          "options": [
+            "Pin: the king is the more valuable piece behind",
+            "Skewer: the queen must move and the king is safe",
+            "Neither",
+            "Both"
+          ],
+          "answer": 0,
+          "explain": "The front piece (queen) is less valuable than the king behind, so it's pinned."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/8/8/8/8/R3K2r w - - 0 1",
+          "line": [
+            "e1d2"
+          ],
+          "accept": [
+            "e1f2",
+            "e1e2"
+          ],
+          "hint": "Step off the first rank.",
+          "success": "Safe, since you left the line. Skewers hit kings too.",
+          "text": "Mind your own king too. The enemy rook checks you. Find a safe square."
+        }
+      ]
+    }
+  ]
+}

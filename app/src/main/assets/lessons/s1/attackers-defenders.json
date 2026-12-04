@@ -1,0 +1,242 @@
+{
+  "id": "attackers-defenders",
+  "stage": 1,
+  "title": "Counting attackers and defenders",
+  "summary": "Know when a capture wins and when it loses.",
+  "drillThemes": [
+    "hangingPiece",
+    "exposedKing"
+  ],
+  "lessons": [
+    {
+      "id": "attackers-defenders-count",
+      "title": "Counting attackers and defenders",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Before capturing a defended piece, count. Add up the attackers and the defenders on that square. If you have more attackers, the trade wins."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/5n2/3p4/4P3/2N5/8/4K3 w - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "e4",
+              "d5"
+            ],
+            [
+              "c3",
+              "d5"
+            ],
+            [
+              "f6",
+              "d5"
+            ]
+          ],
+          "highlights": [
+            "d5"
+          ],
+          "text": "The pawn on d5 is attacked twice (your pawn and your knight) and defended once (the black knight). Two attackers beat one defender."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/5n2/3p4/4P3/2N5/8/4K3 w - - 0 1",
+          "line": [
+            "e4d5"
+          ],
+          "hint": "Take with the pawn: e4 to d5.",
+          "success": "Pawn takes pawn. If Black recaptures with the knight, your knight takes it for free.",
+          "text": "Capture with the cheapest attacker first. If the knight recaptures, you have another attacker waiting."
+        },
+        {
+          "type": "quiz",
+          "fen": "4k3/8/5n2/3p4/8/2N5/8/4K3 w - - 0 1",
+          "question": "Your knight attacks a pawn the black knight defends. No other pieces are involved. Capture?",
+          "options": [
+            "No: you lose a knight for a pawn",
+            "Yes: free pawn",
+            "Yes: you win the exchange",
+            "Only with check"
+          ],
+          "answer": 0,
+          "explain": "One attacker versus one defender isn't enough when the capturing piece is worth more than the pawn. You'd lose 3 for 1."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/4p3/3n4/4P3/8/8/3QK3 w - - 0 1",
+          "line": [
+            "e4d5"
+          ],
+          "hint": "Use the pawn. If you used the queen, it would be lost to the recapture.",
+          "success": "Pawn takes knight, and the pawn recaptures cost only a pawn. The cheapest attacker goes first.",
+          "text": "Several of your pieces attack the knight on d5. Which one should capture first?"
+        },
+        {
+          "type": "quiz",
+          "question": "In what order should attackers capture?",
+          "options": [
+            "Cheapest piece first",
+            "Queen first",
+            "Most valuable piece first",
+            "It doesn't matter"
+          ],
+          "answer": 0,
+          "explain": "If the exchange continues, you want to give up the least valuable pieces first."
+        }
+      ]
+    },
+    {
+      "id": "attackers-defenders-habit",
+      "title": "The 'what does it attack' habit",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Counting only works if you notice the threat first. After each opponent move, find the piece that moved, then list what it attacks and what it now defends."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/8/8/8/5n2/4P3/3QK3 w - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "f3",
+              "e1"
+            ],
+            [
+              "f3",
+              "d2"
+            ]
+          ],
+          "highlights": [
+            "f3"
+          ],
+          "text": "Black's knight just landed on f3, giving check. A knight attacks in an L shape, so it hits e1 and d2."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/8/8/5n2/4P3/3QK3 w - - 0 1",
+          "line": [
+            "e2f3"
+          ],
+          "hint": "Your pawn captures diagonally onto f3.",
+          "success": "Pawn takes knight with no recapture. Capturing the checker is often best.",
+          "text": "You're in check. Your pawn on e2 attacks f3, so you can remove the checking piece. Is it defended?"
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkb1r/ppp2pp1/4pn1p/3p2B1/3P4/2N5/PPP1PPPP/R2QKBNR w KQkq - 0 5",
+          "line": [
+            "g5f6"
+          ],
+          "hint": "Trade it for the knight on f6.",
+          "success": "You didn't lose a piece, and you asked the right question.",
+          "text": "Black's last move was h6, attacking your bishop. The bishop is attacked, so find a good answer."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/8/2p5/8/3B4/8/4K3 b - - 0 1",
+          "moves": [
+            "c5c4"
+          ],
+          "arrows": [
+            [
+              "c4",
+              "d3"
+            ],
+            [
+              "d3",
+              "c4"
+            ]
+          ],
+          "highlights": [
+            "c4"
+          ],
+          "text": "Black's pawn moved to c4. What does it attack? Your bishop on d3. Now ask: can I capture it?"
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/8/2p5/3B4/8/4K3 w - - 0 1",
+          "line": [
+            "d3c4"
+          ],
+          "hint": "Bishop takes pawn.",
+          "success": "You won a pawn. Count attackers and defenders first, and the capture was safe.",
+          "text": "Count: the pawn on c4 is attacked once and defended zero times. Take it."
+        }
+      ]
+    },
+    {
+      "id": "attackers-defenders-chain",
+      "title": "Chains of captures",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "demo",
+          "fen": "4k3/8/5n2/3p4/4P3/2N5/8/4K3 w - - 0 1",
+          "moves": [
+            "e4d5",
+            "f6d5",
+            "c3d5"
+          ],
+          "arrows": [
+            [
+              "c3",
+              "d5"
+            ]
+          ],
+          "highlights": [
+            "d5"
+          ],
+          "text": "Watch the whole chain: pawn takes pawn, knight takes pawn, knight takes knight. White ends a knight up. Always play the sequence out in your head."
+        },
+        {
+          "type": "quiz",
+          "question": "A pawn is attacked by two of your pieces and defended by two of theirs. What usually happens?",
+          "options": [
+            "The trades even out, so it isn't a free pawn",
+            "You win a pawn",
+            "You win a queen",
+            "You lose a rook"
+          ],
+          "answer": 0,
+          "explain": "Two attackers against two defenders means the exchange ends even, and you gain nothing. You want more attackers than defenders."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/5n2/3p4/8/2N5/8/3RK3 w - - 0 1",
+          "line": [
+            "c3d5"
+          ],
+          "hint": "Take with the knight. The rook waits behind.",
+          "success": "Knight takes pawn, Black retakes, and the rook takes the knight. Two attackers beat one defender.",
+          "text": "Your knight and rook both attack d5, and the black knight defends it once. Start the capture."
+        },
+        {
+          "type": "move",
+          "fen": "3rk3/8/8/3n4/8/8/3R4/3RK3 w - - 0 1",
+          "line": [
+            "d2d5"
+          ],
+          "hint": "Take the knight with the front rook.",
+          "success": "Rook takes knight, rook retakes, and your second rook takes again. You came out a knight ahead.",
+          "text": "Doubled rooks aim at the knight on d5. The black rook defends it once. Start the capture."
+        },
+        {
+          "type": "quiz",
+          "question": "What is the first thing to count before a capture?",
+          "options": [
+            "Attackers and defenders of that square",
+            "How many pawns are left",
+            "The move number",
+            "The colour of the square"
+          ],
+          "answer": 0,
+          "explain": "More attackers than defenders means the capture is safe to start."
+        }
+      ]
+    }
+  ]
+}

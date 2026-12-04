@@ -39,6 +39,8 @@ private class FakeAttempts(private val recent: List<String> = emptyList()) : Puz
     override suspend fun forPuzzle(puzzleId: String) = emptyList<PuzzleAttempt>()
     override suspend fun recentPuzzleIds(limit: Int) = recent.take(limit)
     override fun observeSolvedSince(since: Long): Flow<Int> = emptyFlow()
+    override suspend fun since(since: Long, limit: Int) = emptyList<PuzzleAttempt>()
+    override fun observeCountSince(since: Long): Flow<Int> = emptyFlow()
 }
 
 private fun row(id: String, rating: Int, themes: String = "fork short") =

@@ -1,0 +1,337 @@
+{
+  "id": "opening-principles",
+  "stage": 1,
+  "title": "Opening principles",
+  "summary": "Centre, development, safety.",
+  "drillThemes": [],
+  "lessons": [
+    {
+      "id": "opening-principles-centre",
+      "title": "Fight for the centre",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Four squares matter most at the start: d4, e4, d5 and e5. Pieces in the centre reach more of the board, so grab space there first with a pawn."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [
+            "e2e4"
+          ],
+          "arrows": [
+            [
+              "e2",
+              "e4"
+            ]
+          ],
+          "highlights": [
+            "d4",
+            "e4",
+            "d5",
+            "e5"
+          ],
+          "text": "Opening with e4 does two jobs: it takes central space, and it opens lines for your queen and bishop."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "line": [
+            "e2e4"
+          ],
+          "accept": [
+            "d2d4"
+          ],
+          "hint": "Push your king's pawn two squares.",
+          "success": "A central pawn, and your bishop and queen have room to move.",
+          "text": "You are White with the first move. Stake a claim in the centre with a pawn."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "line": [
+            "g1f3"
+          ],
+          "hint": "The knight on g1 goes to f3.",
+          "success": "Developed and attacking. Good moves usually do two things.",
+          "text": "Black copied you. Now bring a knight out. It develops a piece and attacks the e5 pawn at the same time."
+        },
+        {
+          "type": "quiz",
+          "question": "Why are central squares valuable?",
+          "options": [
+            "Pieces there reach more squares",
+            "They are closer to the king",
+            "They are safer from checks",
+            "They are painted differently"
+          ],
+          "answer": 0,
+          "explain": "A knight on e4 covers up to eight squares, but a knight on a1 covers only two."
+        }
+      ]
+    },
+    {
+      "id": "opening-principles-develop",
+      "title": "Knights out before bishops",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Develop means bringing a piece off its starting square to an active post. Knights have only a couple of good squares, so they usually come out first. Bishops can wait and choose."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "moves": [
+            "b8c6",
+            "f1c4"
+          ],
+          "arrows": [
+            [
+              "c6",
+              "e5"
+            ],
+            [
+              "c4",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "c6",
+            "c4"
+          ],
+          "text": "A typical start: both knights come out, then White's bishop takes a diagonal aimed at f7."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "line": [
+            "b8c6"
+          ],
+          "hint": "The knight on b8 goes to c6.",
+          "success": "Developed, and the pawn is protected.",
+          "text": "You are Black. Your e5 pawn is attacked. Develop a knight that also defends it."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "line": [
+            "f1c4"
+          ],
+          "accept": [
+            "f1b5"
+          ],
+          "hint": "Your bishop can go to c4, pointing at f7.",
+          "success": "A bishop on an open diagonal does far more than one stuck at home.",
+          "text": "Now a bishop. Put it where it aims at a target and isn't blocked by your own pawns."
+        },
+        {
+          "type": "quiz",
+          "question": "Which develops a piece?",
+          "options": [
+            "Nf3",
+            "a3",
+            "h3",
+            "Ra2"
+          ],
+          "answer": 0,
+          "explain": "A knight move off the back rank is development. Small pawn moves on the edge aren't."
+        }
+      ]
+    },
+    {
+      "id": "opening-principles-castle",
+      "title": "Castle early",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Your king is safest tucked in a corner behind pawns, with a rook next to it. Castle within the first ten moves, before attackers arrive in the middle."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "moves": [
+            "e1g1"
+          ],
+          "arrows": [
+            [
+              "e1",
+              "g1"
+            ],
+            [
+              "h1",
+              "f1"
+            ]
+          ],
+          "highlights": [
+            "g1",
+            "f1"
+          ],
+          "text": "You have a knight and a bishop out and the squares between king and rook are empty. This is the moment to castle."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "line": [
+            "e1g1"
+          ],
+          "hint": "Move the king two squares toward the h1 rook.",
+          "success": "King safe, rook developed. Both jobs in one move.",
+          "text": "Your king is still in the middle. Get it to safety and bring the rook toward the centre."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+          "line": [
+            "e8g8"
+          ],
+          "hint": "Castle kingside, moving the king two squares toward h8.",
+          "success": "Now both kings are tucked away and the fight is about the centre.",
+          "text": "White has castled. Do the same: Black's king is still on e8."
+        },
+        {
+          "type": "quiz",
+          "question": "What is the main reason to castle early?",
+          "options": [
+            "It protects the king and activates a rook",
+            "It captures a piece",
+            "It's required by the rules",
+            "It stops pawn moves"
+          ],
+          "answer": 0,
+          "explain": "You get safety and an active rook in one move."
+        }
+      ]
+    },
+    {
+      "id": "opening-principles-time",
+      "title": "Don't waste time",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Every move in the opening is precious. Two common time-wasters: moving the same piece twice, and bringing the queen out early where it can be chased around."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+          "moves": [
+            "b8c6",
+            "f1c4",
+            "g7g6",
+            "h5f3"
+          ],
+          "arrows": [
+            [
+              "g6",
+              "h5"
+            ]
+          ],
+          "highlights": [
+            "h5"
+          ],
+          "text": "Here White's queen came out on move 2. Black develops with tempo: the queen has to run, and Black gets a free move each time."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+          "line": [
+            "b8c6"
+          ],
+          "hint": "Your knight goes to c6.",
+          "success": "Developed and protected. Now the queen will have to move again.",
+          "text": "White's queen came out early. Punish it by developing a piece that guards the e5 pawn."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqk2r/ppppbppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+          "line": [
+            "e1g1"
+          ],
+          "hint": "Castle kingside.",
+          "success": "A new job for a new piece, and no time lost.",
+          "text": "Don't touch the bishop again. You'd lose time. Bring out something new, or castle."
+        },
+        {
+          "type": "quiz",
+          "question": "A bishop sits on c4 and nothing threatens it. What is better?",
+          "options": [
+            "Develop another piece",
+            "Move the bishop again",
+            "Push a rook pawn",
+            "Bring the queen out"
+          ],
+          "answer": 0,
+          "explain": "Moving the same piece twice costs a tempo, which means your opponent gets ahead in development."
+        }
+      ]
+    },
+    {
+      "id": "opening-principles-scholars-mate",
+      "title": "Defending the scholar's mate",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Beginners often try the 'scholar's mate': bring the queen and bishop out to hit f7 on move 4. It's easy to stop if you know what's coming."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "moves": [
+            "g8f6",
+            "h5f7"
+          ],
+          "arrows": [
+            [
+              "h5",
+              "f7"
+            ],
+            [
+              "c4",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "f7"
+          ],
+          "text": "The trap: if Black ignores the threat, the queen takes f7 with check. The bishop guards it, so the king can't capture. That's checkmate."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "line": [
+            "g7g6"
+          ],
+          "hint": "A pawn move that attacks the queen.",
+          "success": "The pawn attacks the queen and the threat on f7 is gone. The queen must move again.",
+          "text": "Black to move. The queen and bishop both aim at f7. Find a move that hits the queen and keeps f7 safe."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+          "line": [
+            "g8f6"
+          ],
+          "hint": "Your knight can go to f6.",
+          "success": "Developed with a threat. White's queen out early has cost them time.",
+          "text": "The queen came back to f3. Now develop a knight that also attacks something."
+        },
+        {
+          "type": "quiz",
+          "question": "Which squares does the scholar's mate attack?",
+          "options": [
+            "f7 (or f2 for White)",
+            "The centre",
+            "a7",
+            "h1"
+          ],
+          "answer": 0,
+          "explain": "Black's f7 pawn is only protected by the king at the start, so queen plus bishop can mate there."
+        }
+      ]
+    }
+  ]
+}

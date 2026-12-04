@@ -1,0 +1,7 @@
+{
+  "stages": [
+    { "stage": 0, "title": "Foundations", "units": ["special-moves", "mate-vs-stalemate", "basic-mates", "piece-values"] },
+    { "stage": 1, "title": "Beginner", "units": ["hanging-pieces", "attackers-defenders", "opening-principles", "forks", "pins", "skewers", "mate-in-one"] },
+    { "stage": 2, "title": "Improver", "units": ["discovered-attacks", "double-check", "deflection-decoy", "removing-defender", "mating-nets", "king-pawn-endgames", "first-repertoire"] }
+  ]
+}

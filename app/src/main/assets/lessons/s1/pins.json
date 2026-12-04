@@ -1,0 +1,194 @@
+{
+  "id": "pins",
+  "stage": 1,
+  "title": "Pins",
+  "summary": "Freeze a piece against something more valuable.",
+  "drillThemes": [
+    "pin"
+  ],
+  "lessons": [
+    {
+      "id": "pins-absolute",
+      "title": "The absolute pin",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A pin freezes a piece because moving it would expose something more valuable behind it. If the thing behind it is the king, the pinned piece can't legally move at all. That's an absolute pin."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/4n3/8/3P4/8/4R3/4K3 w - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "e2",
+              "e8"
+            ]
+          ],
+          "highlights": [
+            "e6",
+            "e8"
+          ],
+          "text": "The black knight on e6 is pinned by the rook on e2. If it moves, the rook gives check, so it can't move."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/4n3/8/3P4/8/4R3/4K3 w - - 0 1",
+          "line": [
+            "d4d5",
+            "e8d7",
+            "d5e6",
+            "d7e7",
+            "e1f1"
+          ],
+          "hint": "Push the d-pawn so it attacks e6.",
+          "success": "The knight couldn't flee. A pinned piece is a sitting duck.",
+          "text": "The knight can't run. Attack it with a pawn and win it."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/3n4/8/8/8/8/4B3/4K3 w - - 0 1",
+          "line": [
+            "e2b5"
+          ],
+          "hint": "Put the bishop on b5, on the diagonal to e8.",
+          "success": "The knight is pinned against the king. It can't move until the king does.",
+          "text": "Make a pin of your own. Move the bishop so the black knight is stuck in front of its king."
+        },
+        {
+          "type": "quiz",
+          "question": "What can a piece pinned to its king do?",
+          "options": [
+            "Nothing, it can't legally move",
+            "Capture anything",
+            "Move one square",
+            "Move if you ask nicely"
+          ],
+          "answer": 0,
+          "explain": "Moving it would put the king in check, which is illegal."
+        }
+      ]
+    },
+    {
+      "id": "pins-relative",
+      "title": "The relative pin",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "If a piece shields something other than the king, say the queen, it can legally move. But it would lose the more valuable piece, so it usually shouldn't. That's a relative pin."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 4",
+          "moves": [
+            "c1g5"
+          ],
+          "arrows": [
+            [
+              "g5",
+              "d8"
+            ]
+          ],
+          "highlights": [
+            "f6",
+            "d8"
+          ],
+          "text": "The bishop on g5 pins the knight to the black queen. If the knight moves, Bxd8 captures the queen."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/2N5/PPP1PPPP/R1BQKBNR w KQkq - 0 4",
+          "line": [
+            "c1g5"
+          ],
+          "hint": "Your dark-squared bishop goes to g5.",
+          "success": "Pin made. The knight can move, but it loses the queen if it does.",
+          "text": "Create the pin. Which bishop move lines up the knight on f6 with the queen?"
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P4/2N2N2/PPP1PPPP/R1BQKB1R w KQkq - 0 5",
+          "line": [
+            "c1g5"
+          ],
+          "hint": "The bishop from c1 to g5.",
+          "success": "Pinned again. A pin makes your opponent's next moves awkward.",
+          "text": "Same idea in another position. Pin the knight to the queen again."
+        },
+        {
+          "type": "quiz",
+          "question": "Why isn't a relative pin absolute?",
+          "options": [
+            "The piece behind isn't the king",
+            "The piece is a pawn",
+            "It happens in endgames",
+            "Because it's relative"
+          ],
+          "answer": 0,
+          "explain": "A relatively pinned piece can move, but at the cost of the piece behind it."
+        }
+      ]
+    },
+    {
+      "id": "pins-escape",
+      "title": "Escaping a pin",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "When your piece is pinned, you have three options: attack the pinning piece, block, or move what is behind the pinned piece. The fastest is usually to challenge the pinner."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/3P4/2N5/PPP1PPPP/R2QKBNR b KQkq - 4 4",
+          "moves": [],
+          "arrows": [
+            [
+              "g5",
+              "d8"
+            ]
+          ],
+          "highlights": [
+            "f6",
+            "d8"
+          ],
+          "text": "Black's knight on f6 is pinned to the queen by the bishop on g5. Black can break the pin by playing ...Be7 or ...h6."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/3P4/2N5/PPP1PPPP/R2QKBNR b KQkq - 4 4",
+          "line": [
+            "f8e7"
+          ],
+          "hint": "Interpose the bishop on e7.",
+          "success": "Pin broken: the queen is no longer behind the knight.",
+          "text": "You're Black. Unpin the knight by putting a piece between the bishop and the queen."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqk2r/ppp2ppp/3p1n2/4p3/1b2P3/2NP1N2/PPP2PPP/R1BQKB1R w KQkq - 0 5",
+          "line": [
+            "a2a3"
+          ],
+          "hint": "Pawn to a3 attacks the pinning bishop.",
+          "success": "The bishop must decide: take the knight or retreat.",
+          "text": "Now you are White. The bishop on b4 pins your knight on c3 against your king. Ask the bishop a question."
+        },
+        {
+          "type": "quiz",
+          "question": "Which of these breaks a pin?",
+          "options": [
+            "Attack the pinning piece",
+            "Ignore it",
+            "Move the pinned piece anyway",
+            "Resign"
+          ],
+          "answer": 0,
+          "explain": "Attacking the pinner (or blocking, or removing the target behind) loosens the pin."
+        }
+      ]
+    }
+  ]
+}

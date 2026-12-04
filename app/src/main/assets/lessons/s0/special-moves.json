@@ -1,0 +1,303 @@
+{
+  "id": "special-moves",
+  "stage": 0,
+  "title": "Special moves",
+  "summary": "Castling, en passant and promotion.",
+  "drillThemes": [],
+  "lessons": [
+    {
+      "id": "special-moves-castling",
+      "title": "Castling",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "demo",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "moves": [
+            "e1g1"
+          ],
+          "arrows": [
+            [
+              "e1",
+              "g1"
+            ],
+            [
+              "h1",
+              "f1"
+            ]
+          ],
+          "highlights": [
+            "g1",
+            "f1"
+          ],
+          "text": "Castling is one move that moves two pieces. Your king hops two squares toward a rook, and the rook jumps over to the king's other side."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "moves": [],
+          "arrows": [],
+          "highlights": [
+            "e1",
+            "h1"
+          ],
+          "text": "Why bother? The king gets tucked behind its pawns, and the rook leaves the corner and joins the game. It is usually worth doing in the first ten moves."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+          "line": [
+            "e1g1"
+          ],
+          "hint": "Drag the king from e1 to g1. The rook follows by itself.",
+          "success": "Safe king, active rook. Both pieces are better placed.",
+          "text": "Your turn. Castle kingside: move the king two squares toward the h1 rook."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/8/8/2b5/8/8/4K2R w K - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "c4",
+              "f1"
+            ]
+          ],
+          "highlights": [
+            "f1"
+          ],
+          "text": "You can't castle out of check, through check, or into check. Here the bishop attacks f1, which the king would cross, so castling is off."
+        },
+        {
+          "type": "quiz",
+          "question": "Which of these stops you from castling?",
+          "options": [
+            "The king has already moved earlier",
+            "You have more pawns than your opponent",
+            "Your queen is still on d1",
+            "It is move 5"
+          ],
+          "answer": 0,
+          "explain": "Once the king or that rook has moved, castling on that side is gone for good. Pawns and move numbers don't matter."
+        },
+        {
+          "type": "move",
+          "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 2 9",
+          "line": [
+            "e1c1"
+          ],
+          "hint": "Play the king from e1 to c1. The a1 rook lands on d1.",
+          "success": "Queenside castling: king on c1, rook on d1. It takes a bit longer, since three squares must be empty.",
+          "text": "Castling on the other side is called queenside, and the king goes two squares toward the a1 rook. Do it here: the king ends on c1."
+        }
+      ]
+    },
+    {
+      "id": "special-moves-en-passant",
+      "title": "En passant",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2",
+          "moves": [
+            "f7f5"
+          ],
+          "arrows": [
+            [
+              "f7",
+              "f5"
+            ]
+          ],
+          "highlights": [
+            "f5",
+            "e5"
+          ],
+          "text": "A pawn may move two squares from its start. Black just did that, and the pawn landed right beside your pawn on e5."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
+          "moves": [
+            "e5f6"
+          ],
+          "arrows": [
+            [
+              "e5",
+              "f6"
+            ]
+          ],
+          "highlights": [
+            "f6"
+          ],
+          "text": "Had the pawn gone one square, you could have taken it on f6. En passant ('in passing') lets you take it as if it had. Your pawn lands on f6 and the f5 pawn disappears."
+        },
+        {
+          "type": "quiz",
+          "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
+          "question": "When can you capture en passant?",
+          "options": [
+            "Only on the very next move",
+            "Any time later in the game",
+            "Only with a queen",
+            "Only on your first move"
+          ],
+          "answer": 0,
+          "explain": "The chance lasts one move. If you play something else, it's gone."
+        },
+        {
+          "type": "move",
+          "fen": "5K2/8/8/3pP3/8/8/1k6/8 w - d6 0 1",
+          "line": [
+            "e5d6"
+          ],
+          "hint": "Your pawn on e5 captures diagonally onto d6, the square the black pawn skipped.",
+          "success": "Your pawn lands on d6 and runs for the queening square, far from the black king.",
+          "text": "Black's pawn just jumped from d7 to d5. Capture it en passant and your pawn is nearly unstoppable."
+        },
+        {
+          "type": "move",
+          "fen": "8/8/8/p1pP4/7k/1P6/8/5K2 w - c6 0 1",
+          "line": [
+            "d5c6"
+          ],
+          "hint": "Your d5 pawn takes diagonally onto c6.",
+          "success": "Taken in passing, and your pawn is now two steps from queening.",
+          "text": "Black just played c7 to c5, passing your pawn on d5. Capture en passant again."
+        },
+        {
+          "type": "quiz",
+          "question": "Which pawn can be captured en passant?",
+          "options": [
+            "One that just moved two squares",
+            "Any pawn next to yours",
+            "A pawn that moved one square",
+            "A pawn on the edge"
+          ],
+          "answer": 0,
+          "explain": "Only a pawn that has just advanced two squares, and only by a pawn standing right beside it."
+        }
+      ]
+    },
+    {
+      "id": "special-moves-promotion",
+      "title": "Promotion",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "demo",
+          "fen": "6k1/4P3/8/8/8/8/8/4K3 w - - 0 1",
+          "moves": [
+            "e7e8q"
+          ],
+          "arrows": [
+            [
+              "e7",
+              "e8"
+            ]
+          ],
+          "highlights": [
+            "e8"
+          ],
+          "text": "When a pawn reaches the far rank it must become a queen, rook, bishop or knight. It's almost always a queen, the strongest piece."
+        },
+        {
+          "type": "quiz",
+          "question": "What can a pawn promote to?",
+          "options": [
+            "Queen, rook, bishop or knight",
+            "Only a queen",
+            "Only a piece you've lost",
+            "A second king"
+          ],
+          "answer": 0,
+          "explain": "You choose any of those four. You can have several queens at once."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/4P3/8/8/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "e7e8q"
+          ],
+          "hint": "Move the pawn from e7 to e8, then choose the queen.",
+          "success": "A new queen, with check. That is a huge gain from one little pawn.",
+          "text": "Push the pawn to e8 and pick a queen. Notice it gives check along the back rank."
+        },
+        {
+          "type": "move",
+          "fen": "3r2k1/4P1pp/8/8/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "e7d8q"
+          ],
+          "hint": "Capture the rook diagonally: e7 to d8, and promote.",
+          "success": "You took a rook and made a queen with check, in one move.",
+          "text": "The pawn can also capture as it promotes. Is e8 safe? Not with that rook watching. Try the capture instead."
+        }
+      ]
+    },
+    {
+      "id": "special-moves-underpromotion",
+      "title": "Underpromotion",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Sometimes the queen is the wrong choice. Choosing a rook, bishop or knight instead is called underpromotion. The best reason: a queen can cause stalemate, which is a draw."
+        },
+        {
+          "type": "demo",
+          "fen": "8/5P1k/8/7K/8/8/8/8 w - - 0 1",
+          "moves": [
+            "f7f8q"
+          ],
+          "arrows": [
+            [
+              "f8",
+              "g7"
+            ],
+            [
+              "f8",
+              "h8"
+            ]
+          ],
+          "highlights": [
+            "h7"
+          ],
+          "text": "Watch what happens if you queen. The black king on h7 has no legal move, and it isn't in check. That's stalemate: a draw, even though you're way ahead."
+        },
+        {
+          "type": "move",
+          "fen": "8/5P1k/8/7K/8/8/8/8 w - - 0 1",
+          "line": [
+            "f7f8r"
+          ],
+          "hint": "Push the pawn to f8, then choose a rook, not a queen.",
+          "success": "The black king can move, so no stalemate. King and rook against a lone king wins, and you'll learn how in the next unit.",
+          "text": "Avoid the trap. Promote to a rook instead, which leaves the black king a square to move to."
+        },
+        {
+          "type": "move",
+          "fen": "8/1P6/k7/8/K7/8/8/8 w - - 0 1",
+          "line": [
+            "b7b8r"
+          ],
+          "hint": "Push the pawn to b8 and choose a rook.",
+          "success": "Again the king has moves, and the rook wins. Before you queen, always check what the enemy king can do.",
+          "text": "Same trick, different corner. Queening on b8 would stalemate the king on a6 again. Promote to a rook."
+        },
+        {
+          "type": "quiz",
+          "question": "When should you consider promoting to something other than a queen?",
+          "options": [
+            "When a queen would leave the enemy with no moves (stalemate)",
+            "Whenever you feel like it",
+            "Never, queens are always best",
+            "Only on the a-file"
+          ],
+          "answer": 0,
+          "explain": "A knight can also help if it gives check and forks pieces, but stalemate is the one to remember."
+        }
+      ]
+    }
+  ]
+}

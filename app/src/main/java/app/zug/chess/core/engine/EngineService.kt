@@ -95,7 +95,7 @@ class EngineService internal constructor(
         }
     }
 
-    /** Stops the process. A later call starts it again. */
+    /** Stops the process. A later call starts it again. Callers use this to recover from a hung search. */
     fun shutdown() {
         session?.close()
         session = null
@@ -136,6 +136,10 @@ class EngineService internal constructor(
             s.send(UciParser.positionCommand(fen))
             s.send(UciParser.goCommand(limits))
         } catch (_: IOException) {
+            throw EngineDied()
+        } catch (_: TimeoutCancellationException) {
+            // `isready` was never answered. This is a CancellationException, so left alone it would silently
+            // cancel the caller (a view-model job would end without ever reporting a move).
             throw EngineDied()
         }
         val byPv = sortedMapOf<Int, PvLine>()

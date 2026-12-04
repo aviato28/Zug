@@ -1,0 +1,307 @@
+{
+  "id": "forks",
+  "stage": 1,
+  "title": "Forks",
+  "summary": "One piece, two targets.",
+  "drillThemes": [
+    "fork"
+  ],
+  "lessons": [
+    {
+      "id": "forks-knight",
+      "title": "The knight fork",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A fork is one move that attacks two things at once. Your opponent can only fix one, so you win the other. Knights are the best forkers because nothing can block their jump."
+        },
+        {
+          "type": "demo",
+          "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+          "moves": [
+            "d5c7"
+          ],
+          "arrows": [
+            [
+              "c7",
+              "e8"
+            ],
+            [
+              "c7",
+              "a8"
+            ]
+          ],
+          "highlights": [
+            "c7",
+            "e8",
+            "a8"
+          ],
+          "text": "Nc7+ is check, and it also attacks the rook on a8. Black must save the king, and then the rook falls."
+        },
+        {
+          "type": "move",
+          "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "d5c7",
+            "e8d7",
+            "c7d5",
+            "a8a2",
+            "d5c3"
+          ],
+          "hint": "Look for a knight jump that gives check from c7.",
+          "success": "Fork! The king had to move, and you won the rook.",
+          "text": "Find the fork. Which square attacks both the king and the rook?"
+        },
+        {
+          "type": "move",
+          "fen": "3q1rk1/8/8/2N5/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "c5e6",
+            "f8e8",
+            "e1f2",
+            "e8e6",
+            "f2g3"
+          ],
+          "hint": "Try e6. Count the squares a knight there attacks.",
+          "success": "Fork on the queen and rook. The queen can't save the rook as well.",
+          "text": "This knight can attack the queen and the rook together. Find the square."
+        },
+        {
+          "type": "quiz",
+          "question": "Why are knights good at forking?",
+          "options": [
+            "They jump, so pieces can't block them",
+            "They are worth the most",
+            "They move in straight lines",
+            "They can't be captured"
+          ],
+          "answer": 0,
+          "explain": "A fork is only dangerous when the forking piece is safe. Check that nothing can take your knight!"
+        }
+      ]
+    },
+    {
+      "id": "forks-pawn",
+      "title": "The pawn fork",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Pawns fork too, and it's brutal: a pawn is worth so little that your opponent loses a whole piece for nothing."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/8/2n1n3/8/3P4/8/3K4 w - - 0 1",
+          "moves": [
+            "d3d4"
+          ],
+          "arrows": [
+            [
+              "d4",
+              "c5"
+            ],
+            [
+              "d4",
+              "e5"
+            ]
+          ],
+          "highlights": [
+            "d4",
+            "c5",
+            "e5"
+          ],
+          "text": "The pawn on d4 attacks both knights. Neither knight can take it, and only one can move at a time."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/2n1n3/8/3P4/8/3K4 w - - 0 1",
+          "line": [
+            "d3d4",
+            "e5f3",
+            "d4c5",
+            "e8d7",
+            "d1e2"
+          ],
+          "hint": "One step forward: d4.",
+          "success": "A pawn fork wins a knight. Pawns are the cheapest forkers.",
+          "text": "Make the fork. Push the pawn to the square that attacks both knights."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/3b1n2/8/4P3/8/4K3 w - - 0 1",
+          "line": [
+            "e3e4",
+            "d5e4",
+            "e1f1",
+            "e4d3",
+            "f1f2"
+          ],
+          "hint": "Push the e-pawn one step.",
+          "success": "Pawn fork again! Look for two pieces that sit on the same rank, two files apart.",
+          "text": "Same idea with a bishop and a knight. Find the pawn push that forks them."
+        },
+        {
+          "type": "quiz",
+          "question": "Which pieces can a pawn on e4 fork?",
+          "options": [
+            "Two pieces on d5 and f5",
+            "Pieces on e5 and e6",
+            "Pieces on a4 and h4",
+            "None"
+          ],
+          "answer": 0,
+          "explain": "A pawn attacks diagonally forward, so two enemy pieces on d5 and f5 are both attacked."
+        }
+      ]
+    },
+    {
+      "id": "forks-queen",
+      "title": "Queen forks and checks",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "The queen forks with check often. A check forces the king to move, so you get the second target for free. Before you play a fork, make sure your piece can't just be captured."
+        },
+        {
+          "type": "demo",
+          "fen": "2r3k1/7p/8/8/1Q5K/8/8/8 w - - 0 1",
+          "moves": [
+            "b4g4"
+          ],
+          "arrows": [
+            [
+              "g4",
+              "g8"
+            ],
+            [
+              "g4",
+              "c8"
+            ]
+          ],
+          "highlights": [
+            "g4",
+            "g8",
+            "c8"
+          ],
+          "text": "Qg4+ checks the king on g8 and attacks the rook on c8 along the diagonal. Black cannot save both."
+        },
+        {
+          "type": "move",
+          "fen": "2r3k1/7p/8/8/1Q5K/8/8/8 w - - 0 1",
+          "line": [
+            "b4g4",
+            "g8f8",
+            "g4c8",
+            "f8e7",
+            "c8c7"
+          ],
+          "hint": "Try the g-file with check.",
+          "success": "Check, then queen takes rook. The check made the fork unstoppable.",
+          "text": "Find the queen move that checks the king and hits the rook."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/1r6/8/p1Q5/4K3/5p2/8/8 w - - 0 1",
+          "line": [
+            "c5c8",
+            "g8f7",
+            "c8b7",
+            "f7e6",
+            "b7c6"
+          ],
+          "hint": "Try the back rank.",
+          "success": "Check and fork again. Black can't both save the king and the rook.",
+          "text": "Another one. Where does the queen check the king and attack the rook on b7?"
+        },
+        {
+          "type": "quiz",
+          "question": "What does the check do in a queen fork?",
+          "options": [
+            "Forces the opponent's reply",
+            "Gives you extra points",
+            "Protects the queen",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "A king in check must respond at once, so it can't save the other piece."
+        }
+      ]
+    },
+    {
+      "id": "forks-royal",
+      "title": "Winning the queen with a fork",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Forking a king and a queen wins the queen for a minor piece, a swing of six points. Watch for the king and queen on squares a knight can reach together."
+        },
+        {
+          "type": "move",
+          "fen": "q3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "d5c7",
+            "e8f8",
+            "c7a8",
+            "f8g7",
+            "a8b6"
+          ],
+          "hint": "Check from c7, again.",
+          "success": "A royal fork: knight takes queen after the king moves.",
+          "text": "The queen on a8 and the king on e8 are a knight jump apart. Find the fork."
+        },
+        {
+          "type": "demo",
+          "fen": "3q1rk1/8/8/2N5/8/8/8/4K3 w - - 0 1",
+          "moves": [
+            "c5e6",
+            "d8c8",
+            "e6f8"
+          ],
+          "arrows": [
+            [
+              "e6",
+              "d8"
+            ],
+            [
+              "e6",
+              "f8"
+            ]
+          ],
+          "highlights": [
+            "e6"
+          ],
+          "text": "Here the knight hit the queen and the rook. After the queen moves, the rook is lost."
+        },
+        {
+          "type": "move",
+          "fen": "2r3k1/7p/8/8/1Q5K/8/8/8 w - - 0 1",
+          "line": [
+            "b4g4",
+            "g8f8",
+            "g4c8",
+            "f8e7",
+            "c8c7"
+          ],
+          "hint": "A check on the g-file.",
+          "success": "Forks come in every size. Look for one each time you can give a check.",
+          "text": "One last practice: queen check that wins the rook."
+        },
+        {
+          "type": "quiz",
+          "question": "What should you check before playing a fork?",
+          "options": [
+            "Can the forking piece be captured?",
+            "Is it Tuesday?",
+            "Is the board flipped?",
+            "How many moves have been played?"
+          ],
+          "answer": 0,
+          "explain": "If the forking piece can be taken, the fork may simply lose it."
+        }
+      ]
+    }
+  ]
+}

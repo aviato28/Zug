@@ -1,0 +1,231 @@
+{
+  "id": "hanging-pieces",
+  "stage": 1,
+  "title": "Don't hang pieces",
+  "summary": "Spot free pieces and run the scan every move.",
+  "drillThemes": [
+    "hangingPiece",
+    "capturingDefender"
+  ],
+  "lessons": [
+    {
+      "id": "hanging-pieces-spot",
+      "title": "Spot the hanging piece",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A piece is 'hanging' when it is attacked and nothing protects it. Hanging pieces are the number one way beginners lose games, so spotting them (yours and theirs) is your first habit."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/pp3ppp/8/3b4/8/2N5/PPP2PPP/4K3 w - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "c3",
+              "d5"
+            ]
+          ],
+          "highlights": [
+            "d5"
+          ],
+          "text": "Black's bishop on d5 is attacked by your knight, and no black piece defends it. It is hanging."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/pp3ppp/8/3b4/8/2N5/PPP2PPP/4K3 w - - 0 1",
+          "line": [
+            "c3d5"
+          ],
+          "hint": "Your knight on c3 can jump onto d5.",
+          "success": "Free bishop, and no recapture. Always ask: is it protected?",
+          "text": "Take the hanging bishop with your knight."
+        },
+        {
+          "type": "move",
+          "fen": "r3k2r/ppp2ppp/8/3q4/8/2N2N2/PPP2PPP/R3K2R w KQkq - 0 1",
+          "line": [
+            "c3d5"
+          ],
+          "hint": "Two knights can reach d5, and one of them is on c3.",
+          "success": "You won the queen for nothing. Look for these on every move.",
+          "text": "Even queens hang. Black's queen is attacked by your knights. Which capture wins it?"
+        },
+        {
+          "type": "quiz",
+          "question": "A black rook is attacked once and defended once. Is it hanging?",
+          "options": [
+            "No, it is defended",
+            "Yes, it is attacked",
+            "Only if it is a queen",
+            "Only on move 1"
+          ],
+          "answer": 0,
+          "explain": "Hanging means attacked and NOT defended. A defended piece can still be traded, but it isn't free."
+        }
+      ]
+    },
+    {
+      "id": "hanging-pieces-scan",
+      "title": "The checks, captures, threats scan",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Before every move, run a quick scan in this order: checks, captures, threats. First look at your moves, then at your opponent's. This one habit stops most blunders."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqkbnr/pppp1ppp/8/4p3/4n3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "c3",
+              "e4"
+            ]
+          ],
+          "highlights": [
+            "e4"
+          ],
+          "text": "Captures first: your knight on c3 attacks the black knight on e4, and nothing defends it."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqkbnr/pppp1ppp/8/4p3/4n3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 1",
+          "line": [
+            "c3e4"
+          ],
+          "hint": "A knight capture on e4.",
+          "success": "A free knight. Captures were on the list, and this one was free.",
+          "text": "Your turn. Do the scan, then take what's free."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/8/8/8/8/8/3RK3 w - - 0 1",
+          "line": [
+            "d1d8"
+          ],
+          "hint": "Check on the back rank with the rook.",
+          "success": "Checkmate. Checks come first in the scan, because a check can be the whole game.",
+          "text": "Now checks. Black's king is shut in by its own pawns. Which check ends the game?"
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/8/8/8/5n2/4P3/3QK3 w - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "f3",
+              "e1"
+            ],
+            [
+              "f3",
+              "d2"
+            ]
+          ],
+          "highlights": [
+            "f3"
+          ],
+          "text": "Threats: it's White to move and a knight on f3 gives check. Always ask 'what does their last move attack?'"
+        },
+        {
+          "type": "quiz",
+          "question": "What do you check first when it's your move?",
+          "options": [
+            "Checks, captures, threats",
+            "Only threats",
+            "Whichever you like",
+            "Nothing, just play"
+          ],
+          "answer": 0,
+          "explain": "Checks, then captures, then threats. First for you, then for your opponent."
+        }
+      ]
+    },
+    {
+      "id": "hanging-pieces-after-move",
+      "title": "After every opponent move",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A second habit: after every opponent move, ask 'what does this attack?' A piece they moved may now attack one of yours. Also ask what they stopped defending."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/3P4/2N5/PPP1PPPP/R2QKBNR b KQkq - 4 4",
+          "moves": [
+            "h7h6"
+          ],
+          "arrows": [
+            [
+              "h6",
+              "g5"
+            ]
+          ],
+          "highlights": [
+            "g5"
+          ],
+          "text": "Black just played h6 and your bishop on g5 is attacked by the pawn. Ask the question: what did that move attack?"
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkb1r/ppp2pp1/4pn1p/3p2B1/3P4/2N5/PPP1PPPP/R2QKBNR w KQkq - 0 5",
+          "line": [
+            "g5f6"
+          ],
+          "hint": "Your bishop captures the knight on f6.",
+          "success": "You traded the bishop for a knight instead of just losing it.",
+          "text": "Your bishop on g5 is attacked by the h6 pawn. Don't ignore it. Take the knight before the pawn takes you."
+        },
+        {
+          "type": "demo",
+          "fen": "4k3/8/8/2p5/8/3B4/8/4K3 b - - 0 1",
+          "moves": [
+            "c5c4"
+          ],
+          "arrows": [
+            [
+              "c4",
+              "d3"
+            ]
+          ],
+          "highlights": [
+            "d3"
+          ],
+          "text": "Black pushes the pawn to c4. It attacks your bishop on d3! Always check what the moved piece now attacks."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/8/2p5/3B4/8/4K3 w - - 0 1",
+          "line": [
+            "d3c4"
+          ],
+          "hint": "The bishop captures the pawn it was attacked by.",
+          "success": "You captured the attacker, and the pawn was free.",
+          "text": "The pawn is attacked by your bishop and not defended. Take it."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/8/3p4/2N5/8/4K3 w - - 0 1",
+          "line": [
+            "c3b5"
+          ],
+          "accept": [
+            "c3d5",
+            "c3e4",
+            "c3e2",
+            "c3a4",
+            "c3b1",
+            "c3d1",
+            "c3a2"
+          ],
+          "hint": "Move the knight to a square the pawn doesn't attack.",
+          "success": "Safe. Notice you asked 'what is attacked?' first, then answered it.",
+          "text": "Black's pawn attacks your knight. Move the knight to a safe square."
+        }
+      ]
+    }
+  ]
+}

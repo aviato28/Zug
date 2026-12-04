@@ -63,6 +63,8 @@ private class FakeAttempts : PuzzleAttemptDao {
     override suspend fun forPuzzle(puzzleId: String) = rows.filter { it.puzzleId == puzzleId }
     override suspend fun recentPuzzleIds(limit: Int) = rows.map { it.puzzleId }.reversed().distinct().take(limit)
     override fun observeSolvedSince(since: Long): Flow<Int> = emptyFlow()
+    override suspend fun since(since: Long, limit: Int) = emptyList<PuzzleAttempt>()
+    override fun observeCountSince(since: Long): Flow<Int> = emptyFlow()
 }
 
 private class FakeRatings : RatingStateDao {
@@ -446,5 +448,35 @@ class PuzzleViewModelTest {
         assertTrue(ui.sprint!!.newBest)
         assertEquals(1, runBlocking { settings.sprintBest.first() })
         assertTrue(ratingDao.states.value.isEmpty())
+    }
+
+    @Test
+    fun boardStaysInteractiveAfterSetupWrongMovesAndReplies() {
+        val vm = vm("rated").ready()
+        assertTrue(vm.state.value.boardInteractive)
+        repeat(2) {
+            vm.onMove(vm.otherMove("e6e7"))
+            assertTrue("wrong move must not disable input", vm.state.value.boardInteractive)
+        }
+        vm.play("e6e7")
+        assertTrue(vm.state.value.boardInteractive)
+        assertEquals(setOf(mv("b3c1").to), vm.legalMoves(mv("b3c1").from).map { it.to }.filter { it == mv("b3c1").to }.toSet())
+    }
+
+    @Test
+    fun promotionSolutionIsAcceptedWhenThePlayerPicksThatPiece() {
+        val row = PUZZLE_00008.copy(
+            id = "promo",
+            fen = "7k/p3P1pp/8/8/8/8/8/R5K1 b - - 0 1",
+            moves = "a7a6 e7e8q",
+            themes = "mate mateIn1 promotion oneMove",
+        )
+        val vm = vm("rated", rows = listOf(row)).ready()
+        assertTrue(vm.legalMoves(mv("e7e8q").from).any { it.promotion != null })
+        vm.onMove(mv("e7e8n")) // wrong piece: not mate
+        assertEquals(PuzzlePhase.Solving, vm.state.value.phase)
+        assertTrue(vm.state.value.boardInteractive)
+        vm.play("e7e8r") // any mating promotion is fine in a mate puzzle
+        assertEquals(PuzzlePhase.Finished, vm.state.value.phase)
     }
 }

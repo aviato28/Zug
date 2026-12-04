@@ -1,0 +1,73 @@
+{
+  "id": "fixture-mates",
+  "stage": 9,
+  "title": "Fixture mates",
+  "summary": "A tiny unit that tests the loader.",
+  "drillThemes": ["mate"],
+  "lessons": [
+    {
+      "id": "fixture-mates-back-rank",
+      "title": "Back rank",
+      "minutes": 3,
+      "steps": [
+        { "type": "text", "text": "Welcome to the fixture." },
+        {
+          "type": "demo",
+          "fen": "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1",
+          "moves": ["a1a8"],
+          "arrows": [["a8", "g8"]],
+          "highlights": ["g8"],
+          "text": "The rook gives mate on the back rank."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1",
+          "line": ["a1a8"],
+          "hint": "Use the rook.",
+          "success": "That is checkmate.",
+          "text": "Find the mate."
+        },
+        {
+          "type": "move",
+          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "line": ["g1g7"],
+          "accept": [],
+          "hint": "Look at g7.",
+          "success": "Checkmate, protected by the king.",
+          "text": "Mate in one."
+        },
+        {
+          "type": "quiz",
+          "question": "Which piece gave mate?",
+          "options": ["Rook", "Pawn"],
+          "answer": 0,
+          "explain": "The rook did."
+        }
+      ]
+    },
+    {
+      "id": "fixture-mates-opening",
+      "title": "Opening moves",
+      "minutes": 3,
+      "steps": [
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "line": ["e2e4", "e7e5", "g1f3"],
+          "accept": ["d2d4"],
+          "hint": "Take the centre.",
+          "success": "Good start.",
+          "text": "Open with a centre pawn."
+        },
+        {
+          "type": "move",
+          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "line": ["g1g7"],
+          "hint": "Look at g7.",
+          "success": "Checkmate.",
+          "text": "Mate again."
+        }
+      ]
+    }
+  ]
+}

@@ -43,14 +43,14 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - **Milestone M3: v0.3.0, puzzles + review queue**
 
 ## Phase 4 — Learn
-- [ ] C1 Lesson JSON schema + `docs/lesson-format.md` + content validation test (S)
-- [ ] C2 Lesson player (text, demo, move, quiz steps) (S)
-- [ ] C3 Curriculum map screen + progress (H)
-- [ ] C4 Onboarding: welcome, check-in quiz, optional API key (S)
-- [ ] C5 Content: Stage 0 lessons (S)
-- [ ] C6 Content: Stage 1 lessons (S)
-- [ ] C7 Content: Stage 2 lessons (S)
-- [ ] C8 Today screen: session builder (Review → Learn → Drill), Quick 10, streak, weekly recap card (S)
+- [x] C1 Lesson JSON schema + `docs/lesson-format.md` + content validation test (S)
+- [x] C2 Lesson player (text, demo, move, quiz steps) (S)
+- [x] C3 Curriculum map screen + progress (H)
+- [x] C4 Onboarding: welcome, check-in quiz, optional API key (S)
+- [x] C5 Content: Stage 0 lessons (S)
+- [x] C6 Content: Stage 1 lessons (S)
+- [x] C7 Content: Stage 2 lessons (S)
+- [x] C8 Today screen: session builder (Review → Learn → Drill), Quick 10, streak, weekly recap card (S)
 - **Milestone M4: v0.4.0, full daily loop for stages 0–2**
 
 ## Phase 5 — Coach

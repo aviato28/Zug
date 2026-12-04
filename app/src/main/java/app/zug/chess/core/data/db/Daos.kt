@@ -35,6 +35,12 @@ interface PuzzleAttemptDao {
     @Query("SELECT puzzleId FROM puzzle_attempt GROUP BY puzzleId ORDER BY MAX(at) DESC LIMIT :limit")
     suspend fun recentPuzzleIds(limit: Int): List<String>
 
+    @Query("SELECT * FROM puzzle_attempt WHERE at >= :since ORDER BY at DESC LIMIT :limit")
+    suspend fun since(since: Long, limit: Int): List<PuzzleAttempt>
+
+    @Query("SELECT COUNT(*) FROM puzzle_attempt WHERE at >= :since")
+    fun observeCountSince(since: Long): Flow<Int>
+
     @Query("SELECT COUNT(*) FROM puzzle_attempt WHERE solved = 1 AND at >= :since")
     fun observeSolvedSince(since: Long): Flow<Int>
 }
@@ -121,6 +127,10 @@ interface DailyLogDao {
 
     @Query("SELECT * FROM daily_log WHERE date = :date")
     suspend fun get(date: String): DailyLog?
+
+    /** The most recent [limit] days that have a row, newest first. */
+    @Query("SELECT * FROM daily_log ORDER BY date DESC LIMIT :limit")
+    fun observeRecent(limit: Int): Flow<List<DailyLog>>
 
     /** ISO dates sort lexicographically, so a string range works. */
     @Query("SELECT * FROM daily_log WHERE date BETWEEN :from AND :to ORDER BY date ASC")

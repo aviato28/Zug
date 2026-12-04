@@ -7,6 +7,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -15,6 +16,10 @@ import kotlinx.coroutines.launch
 class AppNoticeViewModel @Inject constructor(private val settings: SettingsRepository) : ViewModel() {
     val wheelsOffNotice: StateFlow<Boolean> =
         settings.wheelsOffNoticePending.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** Null until the stored value is read, so the app does not flash Today before onboarding. */
+    val onboardingDone: StateFlow<Boolean?> =
+        settings.onboardingDone.map<Boolean, Boolean?> { it }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     fun wheelsOffNoticeShown() {
         viewModelScope.launch { settings.clearWheelsOffNotice() }

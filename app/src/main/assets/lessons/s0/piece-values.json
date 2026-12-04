@@ -1,0 +1,207 @@
+{
+  "id": "piece-values",
+  "stage": 0,
+  "title": "Piece values",
+  "summary": "Count material before you trade.",
+  "drillThemes": [
+    "advantage",
+    "hangingPiece"
+  ],
+  "lessons": [
+    {
+      "id": "piece-values-scale",
+      "title": "What each piece is worth",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "arrows": [],
+          "highlights": [
+            "a2",
+            "b2",
+            "c2",
+            "d2",
+            "e2",
+            "f2",
+            "g2",
+            "h2"
+          ],
+          "text": "Players use points to compare material. A pawn is worth 1, and every other piece is measured against it."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "arrows": [],
+          "highlights": [
+            "b1",
+            "c1",
+            "f1",
+            "g1",
+            "a1",
+            "h1"
+          ],
+          "text": "Knights and bishops are worth 3 each. Rooks are worth 5."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "moves": [],
+          "arrows": [],
+          "highlights": [
+            "d1",
+            "e1"
+          ],
+          "text": "The queen is worth 9. The king can't be traded at all, since losing it ends the game."
+        },
+        {
+          "type": "quiz",
+          "question": "Which is worth more?",
+          "options": [
+            "A rook (5)",
+            "A bishop and a knight (6)",
+            "They are equal",
+            "Two pawns"
+          ],
+          "answer": 1,
+          "explain": "Bishop plus knight is 3 + 3 = 6, a little more than a rook. Add them up before trading."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/3q1r2/4P3/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "e5d6"
+          ],
+          "hint": "The queen (9) beats the rook (5): capture on d6.",
+          "success": "A pawn for a queen! A cheap piece capturing an expensive one is the best trade there is.",
+          "text": "Your pawn attacks two pieces at once: the queen and the rook. Take the more valuable one."
+        },
+        {
+          "type": "move",
+          "fen": "3r2k1/5ppp/8/8/3q4/8/4NPPP/6K1 w - - 0 1",
+          "line": [
+            "e2d4"
+          ],
+          "hint": "Your knight on e2 can jump onto d4.",
+          "success": "A knight (3) for a queen (9): you come out six points ahead.",
+          "text": "The black queen is attacked by your knight. Taking it wins the queen, even if a rook recaptures."
+        }
+      ]
+    },
+    {
+      "id": "piece-values-trades",
+      "title": "Good and bad trades",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Before every capture, compare what you take with what you might lose. Taking more than you give is a good trade. Giving up a rook (5) for a bishop (3) is the 'exchange', and usually loses two points."
+        },
+        {
+          "type": "move",
+          "fen": "5rk1/5ppp/8/2B5/8/8/5PPP/6K1 w - - 0 1",
+          "line": [
+            "c5f8"
+          ],
+          "hint": "The bishop on c5 attacks along the diagonal to f8.",
+          "success": "You win the exchange: bishop (3) for rook (5). Black recaptures with the king, but you are two points up.",
+          "text": "Black's rook is on f8, and your bishop sees it. Take it and win the exchange."
+        },
+        {
+          "type": "quiz",
+          "fen": "4k3/8/8/3n4/8/8/8/R3K3 w - - 0 1",
+          "question": "Your rook (5) can capture a defended knight (3). Black would recapture. Good idea?",
+          "options": [
+            "No, you lose 5 and win 3",
+            "Yes, rooks are strong",
+            "Yes, any capture is good",
+            "Only on move 10"
+          ],
+          "answer": 0,
+          "explain": "You give up 5 points and take 3. Count the recapture before you capture."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/3n4/8/5B2/8/4K3 w - - 0 1",
+          "line": [
+            "f3d5"
+          ],
+          "hint": "Your bishop on f3 attacks d5 along the long diagonal.",
+          "success": "A free knight: three points for nothing. Always ask whether a piece is protected.",
+          "text": "This knight isn't defended by anything. A free piece is the best kind. Take it."
+        },
+        {
+          "type": "quiz",
+          "question": "When you are ahead in material, what's usually a good plan?",
+          "options": [
+            "Trade pieces and simplify",
+            "Avoid all trades",
+            "Sacrifice a rook",
+            "Move the king out"
+          ],
+          "answer": 0,
+          "explain": "Fewer pieces means fewer chances for your opponent to swindle you. Trade evenly when you are ahead."
+        }
+      ]
+    },
+    {
+      "id": "piece-values-counting",
+      "title": "Who is ahead?",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "To find who is ahead, add up each side's pieces. Ignore the kings. Do this quickly after every capture."
+        },
+        {
+          "type": "quiz",
+          "fen": "4k3/2rr4/8/8/8/8/PP6/3QK3 w - - 0 1",
+          "question": "White has a queen and two pawns. Black has two rooks. Who is ahead?",
+          "options": [
+            "White: 11 to 10",
+            "Black: 10 to 11",
+            "Equal",
+            "Black: 12 to 11"
+          ],
+          "answer": 0,
+          "explain": "Queen 9 + 2 pawns = 11. Two rooks = 10. White is ahead by one point."
+        },
+        {
+          "type": "move",
+          "fen": "r3k3/8/8/8/8/8/1PP5/Q3K3 w - - 0 1",
+          "line": [
+            "a1a8"
+          ],
+          "hint": "The queen goes up the a-file: a1 to a8.",
+          "success": "You grabbed a free rook, and it came with check. Always count what's protected.",
+          "text": "Black's rook on a8 is undefended, and your queen sees it all the way up the file. Grab it with check."
+        },
+        {
+          "type": "quiz",
+          "fen": "2b1k1n1/8/8/8/8/8/P7/R3K3 w - - 0 1",
+          "question": "White has a rook and a pawn. Black has a bishop and a knight. Who is ahead?",
+          "options": [
+            "Nobody, it is 6 to 6",
+            "White",
+            "Black",
+            "Can't be compared"
+          ],
+          "answer": 0,
+          "explain": "Rook 5 + pawn 1 = 6. Bishop 3 + knight 3 = 6. The material is level, so the position decides."
+        },
+        {
+          "type": "move",
+          "fen": "4k3/8/8/2b5/8/8/2Q5/4K3 w - - 0 1",
+          "line": [
+            "c2c5"
+          ],
+          "hint": "The queen sees the bishop straight up the c-file.",
+          "success": "You took a piece for free.",
+          "text": "The bishop on c5 is not defended. Take it with your queen."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "questions": [
+    {
+      "unit": "special-moves",
+      "step": {
+        "type": "quiz",
+        "question": "White's king moved to e2 and straight back to e1. Can White still castle?",
+        "options": [
+          "No, the king has moved",
+          "Yes, it is back home",
+          "Only kingside",
+          "Only if the rook moves too"
+        ],
+        "answer": 0,
+        "explain": "Castling rights vanish for good once the king moves, even if it comes back.",
+        "text": "Castling rights check."
+      }
+    },
+    {
+      "unit": "special-moves",
+      "step": {
+        "type": "move",
+        "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 2 9",
+        "line": [
+          "e1c1"
+        ],
+        "hint": "The king goes two squares toward the a1 rook.",
+        "success": "Correct: king to c1, rook to d1.",
+        "text": "Castle queenside."
+      }
+    },
+    {
+      "unit": "special-moves",
+      "step": {
+        "type": "quiz",
+        "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
+        "question": "Black has just played f7 to f5. White's pawn is on e5. What is possible?",
+        "options": [
+          "exf6 en passant",
+          "Nothing special",
+          "e5-e6",
+          "Castling"
+        ],
+        "answer": 0,
+        "explain": "A pawn that jumps two squares can be captured as if it had moved one, but only right away."
+      }
+    },
+    {
+      "unit": "special-moves",
+      "step": {
+        "type": "move",
+        "fen": "5K2/8/8/3pP3/8/8/1k6/8 w - d6 0 1",
+        "line": [
+          "e5d6"
+        ],
+        "hint": "Capture en passant onto d6.",
+        "success": "En passant, and the pawn is far ahead of the black king.",
+        "text": "Black just pushed d7 to d5. Find the capture that helps most."
+      }
+    },
+    {
+      "unit": "special-moves",
+      "step": {
+        "type": "quiz",
+        "fen": "8/5P1k/8/7K/8/8/8/8 w - - 0 1",
+        "question": "White promotes the f-pawn to a queen here. What happens?",
+        "options": [
+          "Stalemate, a draw",
+          "Checkmate",
+          "Black resigns",
+          "Black's king captures it"
+        ],
+        "answer": 0,
+        "explain": "The black king has no legal move and isn't in check. Promoting to a rook instead would keep the win."
+      }
+    },
+    {
+      "unit": "mate-vs-stalemate",
+      "step": {
+        "type": "quiz",
+        "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "question": "Black to move. What is this?",
+        "options": [
+          "Stalemate",
+          "Checkmate",
+          "Check",
+          "A win for Black"
+        ],
+        "answer": 0,
+        "explain": "No check, but no legal move either: a draw."
+      }
+    },
+    {
+      "unit": "mate-vs-stalemate",
+      "step": {
+        "type": "move",
+        "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+        "line": [
+          "f1f8"
+        ],
+        "hint": "Check on the 8th rank.",
+        "success": "Checkmate.",
+        "text": "Checkmate in one. Be careful about stalemate."
+      }
+    },
+    {
+      "unit": "basic-mates",
+      "step": {
+        "type": "move",
+        "fen": "k7/8/2K5/2Q5/8/8/8/8 w - - 0 1",
+        "line": [
+          "c6b6",
+          "a8b8",
+          "c5f8"
+        ],
+        "hint": "Move the king to b6.",
+        "success": "Mate. King close, queen finishes.",
+        "text": "Mate in two with king and queen. Bring the king up first."
+      }
+    },
+    {
+      "unit": "basic-mates",
+      "step": {
+        "type": "move",
+        "fen": "5R2/8/R7/K7/8/8/8/6k1 w - - 0 1",
+        "line": [
+          "a6g6",
+          "g1h2",
+          "f8h8"
+        ],
+        "hint": "Check on the 6th rank with the a6 rook.",
+        "success": "Ladder mate.",
+        "text": "Two rooks: mate in two using the ladder."
+      }
+    },
+    {
+      "unit": "piece-values",
+      "step": {
+        "type": "quiz",
+        "question": "Which is worth more?",
+        "options": [
+          "A queen (9)",
+          "A rook and a bishop (8)",
+          "Two knights (6)",
+          "They are all equal"
+        ],
+        "answer": 0,
+        "explain": "Queen 9, rook + bishop 8, two knights 6."
+      }
+    }
+  ]
+}

@@ -24,6 +24,30 @@ object ZugRoutes {
     /** Game vs bot; args are filled by [game]. */
     const val GAME = "play/game/{level}/{color}/{tc}/{rated}?fen={fen}"
 
+    const val LESSON_ARG = "lessonId"
+    const val LESSON = "lesson/{$LESSON_ARG}"
+
+    fun lesson(lessonId: String) = "lesson/${Uri.encode(lessonId)}"
+
+    const val ONBOARDING = "onboarding"
+
+    /** The daily session graph; its start destination builds the plan and moves to the first block. */
+    const val SESSION = "session"
+    const val SESSION_QUICK_ARG = "quick"
+    const val SESSION_START = "session/start/{$SESSION_QUICK_ARG}"
+    const val SESSION_BETWEEN = "session/between"
+    const val SESSION_COMPLETE = "session/complete"
+    const val SESSION_LESSON = "session/lesson/{$LESSON_ARG}"
+    const val SESSION_PUZZLE = "session/puzzle/{mode}?themes={themes}&limit={limit}"
+
+    fun sessionStart(quick: Boolean) = "session/start/$quick"
+
+    fun sessionLesson(lessonId: String) = "session/lesson/${Uri.encode(lessonId)}"
+
+    /** Drill: theme mode rotating through [themes], or rated puzzles when empty; Review: pass mode review. */
+    fun sessionPuzzle(mode: String, limit: Int, themes: List<String> = emptyList()): String =
+        "session/puzzle/$mode?themes=${Uri.encode(themes.joinToString(","))}&limit=$limit"
+
     const val THEMES = "train/themes"
     const val REVIEW_QUEUE = "train/queue"
 

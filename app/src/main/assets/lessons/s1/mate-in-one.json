@@ -1,0 +1,237 @@
+{
+  "id": "mate-in-one",
+  "stage": 1,
+  "title": "Mate in one",
+  "summary": "Spot the finishing move.",
+  "drillThemes": [
+    "mateIn1"
+  ],
+  "lessons": [
+    {
+      "id": "mate-in-one-back-rank",
+      "title": "Back-rank mate",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "The back-rank mate is the most common checkmate. A king hemmed in by its own pawns can't step forward, so a rook or queen on the back rank finishes it."
+        },
+        {
+          "type": "demo",
+          "fen": "6k1/5ppp/8/8/8/8/8/3RK3 w - - 0 1",
+          "moves": [
+            "d1d8"
+          ],
+          "arrows": [
+            [
+              "d8",
+              "g8"
+            ]
+          ],
+          "highlights": [
+            "g8"
+          ],
+          "text": "The pawns on f7, g7 and h7 block the king's escape squares. Rd8 gives check and there is nowhere to go."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/8/8/8/8/8/3RK3 w - - 0 1",
+          "line": [
+            "d1d8"
+          ],
+          "hint": "Check on the back rank.",
+          "success": "Back-rank mate! The black king's own pawns trapped it.",
+          "text": "Find the checkmate."
+        },
+        {
+          "type": "move",
+          "fen": "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "line": [
+            "d1d8"
+          ],
+          "hint": "Take the rook with check.",
+          "success": "Rxd8 is mate, because the black king has no escape squares.",
+          "text": "Trade rooks with check. Black's rook is on the same file, so who gets mated?"
+        },
+        {
+          "type": "quiz",
+          "question": "How do you prevent a back-rank mate against yourself?",
+          "options": [
+            "Make a 'luft': move a pawn so the king has a square",
+            "Move the queen",
+            "Castle again",
+            "Take pawns"
+          ],
+          "answer": 0,
+          "explain": "A luft (German for air) gives the king an escape square."
+        }
+      ]
+    },
+    {
+      "id": "mate-in-one-queen",
+      "title": "Queen mates with support",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Queen checkmates usually need help. The queen delivers the check, and something else (a bishop, a pawn or your king) protects the queen so the king can't capture it."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+          "moves": [
+            "h5f7"
+          ],
+          "arrows": [
+            [
+              "h5",
+              "f7"
+            ],
+            [
+              "c4",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "f7",
+            "e8"
+          ],
+          "text": "Qxf7 is mate because the bishop on c4 protects the queen, so the king can't capture it."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+          "line": [
+            "h5f7"
+          ],
+          "hint": "Capture on f7 with the queen.",
+          "success": "Checkmate! The bishop made f7 safe for the queen.",
+          "text": "Find the checkmate. The queen and bishop both aim at f7."
+        },
+        {
+          "type": "move",
+          "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
+          "line": [
+            "b1b8"
+          ],
+          "hint": "Check along the 8th rank.",
+          "success": "Mate. The king covered the escape squares, and the queen took the last one.",
+          "text": "Your king on g6 covers g7 and h7. Find the checkmate with the queen."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/8/4B3/8/8/6Q1/6K1 w - - 0 1",
+          "line": [
+            "g2g7"
+          ],
+          "hint": "Capture on g7 with the queen.",
+          "success": "Checkmate. The bishop defends g7, so Kxg7 is impossible.",
+          "text": "A bishop on e5 aims at g7 and a queen on g2 aims up the g-file. Deliver checkmate."
+        }
+      ]
+    },
+    {
+      "id": "mate-in-one-knight",
+      "title": "Smothered mate",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A knight mate often works because the knight jumps over pieces. If a king's own pieces box it in, a knight check can be impossible to answer."
+        },
+        {
+          "type": "demo",
+          "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+          "moves": [
+            "g5f7"
+          ],
+          "arrows": [
+            [
+              "f7",
+              "h8"
+            ]
+          ],
+          "highlights": [
+            "h8"
+          ],
+          "text": "The black king on h8 is surrounded by its own rook and pawns. Nf7+ attacks it and nobody can take the knight."
+        },
+        {
+          "type": "move",
+          "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+          "line": [
+            "g5f7"
+          ],
+          "hint": "A knight jump from g5 to f7.",
+          "success": "Smothered mate! The king couldn't move, and nothing could capture the knight.",
+          "text": "Find the smothered mate: the king is smothered by its own pieces."
+        },
+        {
+          "type": "move",
+          "fen": "k3N3/p7/8/8/8/8/8/1R2K3 w - - 0 1",
+          "line": [
+            "e8c7"
+          ],
+          "hint": "Jump to c7: it attacks a8.",
+          "success": "Mate! The rook took b8 and b7, the pawn blocked a7, and the knight gave check.",
+          "text": "The rook on b1 shuts the b-file, and the pawn on a7 blocks the king. Which knight jump is mate?"
+        },
+        {
+          "type": "move",
+          "fen": "5K1k/R7/8/8/5N2/8/8/8 w - - 0 1",
+          "line": [
+            "f4g6"
+          ],
+          "hint": "Aim for g6.",
+          "success": "Mate. The rook guards the 7th rank, and your king guards g8.",
+          "text": "One more knight finish. Black's king on h8 is held by your king and rook. Where does the knight check?"
+        }
+      ]
+    },
+    {
+      "id": "mate-in-one-scan",
+      "title": "Scanning for mate",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "For every position, list all your checks. If one of them leaves the king with no escape, capture or block, it's checkmate. Black can do the same to you, so check their checks as well."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/8/8/8/2Q5/8/4R1K1 w - - 0 1",
+          "line": [
+            "e1e8"
+          ],
+          "accept": [
+            "c3c8"
+          ],
+          "hint": "Check on the back rank.",
+          "success": "Mate. When two mates exist, either is fine: you can stop looking after one.",
+          "text": "Scan your checks. A rook check on the back rank is one, and the queen has one too. Either is mate. Pick one."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+          "orientation": "black",
+          "line": [
+            "d8h4"
+          ],
+          "hint": "Check with the queen from h4.",
+          "success": "Fool's mate! The shortest game in chess.",
+          "text": "You are Black. White opened with two pawn moves that left the king's diagonal open. Scan your checks."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/5ppp/8/8/8/8/8/3RK3 w - - 0 1",
+          "line": [
+            "d1d8"
+          ],
+          "hint": "The back rank again.",
+          "success": "Mate. Same pattern, so the next one will be easy.",
+          "text": "One more. Find the checkmate."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "id": "first-repertoire",
+  "stage": 2,
+  "title": "First repertoire",
+  "summary": "One opening as White, two defences as Black.",
+  "drillThemes": [],
+  "lessons": [
+    {
+      "id": "first-repertoire-italian-plan",
+      "title": "White: the Italian Game",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "As White you will play the Italian Game. It is old, natural and full of ideas. You put a pawn in the centre, bring out knight and bishop, and aim at the weak f7 square."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "line": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4"
+          ],
+          "hint": "First a centre pawn, then the knight to f3, then the bishop to c4.",
+          "success": "Bishop on c4 eyes the f7 pawn, the weakest square in Black's camp, and the knight on f3 attacks e5.",
+          "text": "Play the opening moves of the Italian: take space with the e-pawn, then bring out the knight and the bishop. Start with 1.e4."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "moves": [],
+          "arrows": [
+            [
+              "c4",
+              "f7"
+            ],
+            [
+              "c5",
+              "f2"
+            ],
+            [
+              "f3",
+              "e5"
+            ]
+          ],
+          "highlights": [
+            "f7",
+            "f2"
+          ],
+          "text": "Black's bishop on c5 aims at your f2 pawn in the same way. Both sides are developing, and the centre is still tense. White's next plan is to build a strong pawn centre."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "line": [
+            "c2c3",
+            "g8f6",
+            "d2d4",
+            "e5d4",
+            "c3d4"
+          ],
+          "hint": "The c3 pawn supports d4. After Nf6, play d4.",
+          "success": "You built a big pawn centre with c3 and d4, and Black must now decide how to respond.",
+          "text": "Prepare the central push with c3. Then play d4 to challenge the centre."
+        },
+        {
+          "type": "quiz",
+          "question": "What is the main point of 3.Bc4?",
+          "options": [
+            "It aims at the f7 pawn",
+            "It attacks the queen",
+            "It protects the king",
+            "It blocks the e-pawn"
+          ],
+          "answer": 0,
+          "explain": "The bishop targets f7, which is only protected by the king at the start of the game."
+        },
+        {
+          "type": "text",
+          "text": "Plan: develop, castle, and then play d4. You will learn the quieter route in the next lesson."
+        }
+      ]
+    },
+    {
+      "id": "first-repertoire-italian-quiet",
+      "title": "White: the slow way (d3)",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "If you prefer a calmer game, you can play d3 instead of d4. This is called the Giuoco Pianissimo, 'the very quiet game'. You keep your pieces safe, castle, and slowly build up your centre."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "line": [
+            "d2d3",
+            "g8f6",
+            "c2c3",
+            "d7d6",
+            "e1g1"
+          ],
+          "hint": "The d-pawn takes one step, so your e4 pawn is protected.",
+          "success": "Your pawns on c3 and d3 hold the centre. Castling puts the king safely behind them.",
+          "text": "Play d3 to protect e4, then c3 and castling. Start with the quiet pawn move."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "moves": [],
+          "arrows": [
+            [
+              "b1",
+              "d2"
+            ],
+            [
+              "d2",
+              "f1"
+            ],
+            [
+              "f1",
+              "g3"
+            ]
+          ],
+          "highlights": [
+            "c4",
+            "d3",
+            "c3"
+          ],
+          "text": "Both sides are castled and ready. White's pieces now find good squares. The knight can go to bd2 and then f1 and g3, and the bishop stays on c4."
+        },
+        {
+          "type": "move",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+          "line": [
+            "f1e1",
+            "a7a6",
+            "b1d2"
+          ],
+          "hint": "The rook joins the e-file behind the e4 pawn.",
+          "success": "The rook defends e4, and the knight is on its way to a good square.",
+          "text": "A good plan is Re1, protecting e4, then Nbd2. Find the rook move first."
+        },
+        {
+          "type": "quiz",
+          "question": "What does d3 do in the quiet Italian?",
+          "options": [
+            "It protects the e4 pawn and opens the bishop on c1",
+            "It attacks the king",
+            "It wins a pawn",
+            "It moves the queen"
+          ],
+          "answer": 0,
+          "explain": "The d-pawn defends e4 and gives your bishop on c1 a diagonal."
+        }
+      ]
+    },
+    {
+      "id": "first-repertoire-black-e5",
+      "title": "Black vs 1.e4: play 1...e5",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Now you play Black. Against 1.e4 you answer with 1...e5. It claims the centre, opens lines for your bishop and queen, and keeps the position symmetrical and easy to understand."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "line": [
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4",
+            "f8c5"
+          ],
+          "hint": "Meet e4 with a pawn move of your own. Then defend the e5 pawn.",
+          "success": "Your knight defends the e5 pawn, and the bishop aims at f2. You are developing well.",
+          "text": "White has played 1.e4. Answer in the centre, and then develop your knight and bishop."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "moves": [
+            "c2c3",
+            "g8f6",
+            "d2d3",
+            "d7d6"
+          ],
+          "arrows": [
+            [
+              "g8",
+              "f6"
+            ],
+            [
+              "d7",
+              "d6"
+            ]
+          ],
+          "highlights": [
+            "e5"
+          ],
+          "text": "White usually plays c3 and d3. You develop the other knight to attack the e4 pawn, and support your centre with d6."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+          "line": [
+            "g8f6",
+            "c2c3",
+            "d7d6",
+            "e1g1",
+            "e8g8"
+          ],
+          "hint": "The knight attacks e4. Later, castle.",
+          "success": "You finished development in the opening. Good job! Castle early and make safe moves.",
+          "text": "This is the Italian Game from Black's side. Develop the knight, then get your king safe.",
+          "orientation": "black"
+        },
+        {
+          "type": "quiz",
+          "question": "What do 1...e5 and 2...Nc6 do together?",
+          "options": [
+            "They fight for the centre and protect e5",
+            "They attack the queen",
+            "They castle the king",
+            "They win a pawn"
+          ],
+          "answer": 0,
+          "explain": "The pawn takes space and the knight guards the pawn. Development and safety go together."
+        }
+      ]
+    },
+    {
+      "id": "first-repertoire-black-e5-other",
+      "title": "Black vs other 3rd moves",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "White does not always play the Italian. The two other common moves are the Spanish (3.Bb5) and the Scotch (3.d4). You can meet both with natural moves."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "line": [
+            "a7a6",
+            "b5a4",
+            "g8f6",
+            "e1g1",
+            "f8e7"
+          ],
+          "hint": "A small pawn move asks the bishop to decide.",
+          "success": "The bishop must retreat or trade, and your pieces come out on good squares.",
+          "text": "Against the Spanish bishop on b5, ask it a question with a6. Then develop your knight and bishop."
+        },
+        {
+          "type": "demo",
+          "fen": "r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 4 6",
+          "moves": [],
+          "arrows": [
+            [
+              "e8",
+              "g8"
+            ],
+            [
+              "b7",
+              "b5"
+            ]
+          ],
+          "highlights": [
+            "e7"
+          ],
+          "text": "After Be7, you will castle and play ...b5 and ...d6. Your position is solid and has no weaknesses."
+        },
+        {
+          "type": "move",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+          "line": [
+            "e5d4",
+            "f3d4",
+            "g8f6",
+            "d4c6",
+            "b7c6"
+          ],
+          "hint": "Take the pawn, then attack the e4 pawn with a knight.",
+          "success": "You recaptured with the pawn and kept a solid position. The open b-file is useful for your rook.",
+          "text": "White opens the centre with d4. Take the pawn, develop with tempo, and recapture.",
+          "orientation": "black"
+        },
+        {
+          "type": "quiz",
+          "question": "After 3.Bb5, why play ...a6?",
+          "options": [
+            "It forces the bishop to decide",
+            "It wins a piece",
+            "It castles",
+            "It blocks the bishop forever"
+          ],
+          "answer": 0,
+          "explain": "The pawn attacks the bishop. It must retreat or capture the knight. Both are fine for you."
+        }
+      ]
+    },
+    {
+      "id": "first-repertoire-black-qgd",
+      "title": "Black vs 1.d4: Queen's Gambit Declined",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Against 1.d4, you play 1...d5 and meet the Queen's Gambit with 2...e6. This is the Queen's Gambit Declined. It is solid: your pawns on d5 and e6 hold the centre, and you develop your pieces behind them."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+          "line": [
+            "d7d5",
+            "c2c4",
+            "e7e6",
+            "b1c3",
+            "g8f6"
+          ],
+          "hint": "Pawn to d5 mirrors White. After c4, play e6.",
+          "success": "Your centre is solid, and the knight on f6 eyes the centre.",
+          "text": "White has played 1.d4. Play ...d5, then answer c4 by supporting your pawn. Then develop the knight."
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+          "moves": [
+            "c1g5",
+            "f8e7",
+            "e2e3",
+            "e8g8"
+          ],
+          "arrows": [
+            [
+              "g5",
+              "f6"
+            ],
+            [
+              "f8",
+              "e7"
+            ]
+          ],
+          "highlights": [
+            "d5",
+            "e6"
+          ],
+          "text": "White pins your knight with Bg5. You calmly answer with Be7, which breaks the pin, then castle. Your pawn chain is solid."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+          "line": [
+            "f8e7",
+            "e2e3",
+            "e8g8",
+            "g1f3"
+          ],
+          "hint": "Develop the bishop to e7, then castle.",
+          "success": "Your king is safe, and White's pin has no bite.",
+          "text": "Bg5 pins your knight to the queen. Break the pin and castle.",
+          "orientation": "black"
+        },
+        {
+          "type": "quiz",
+          "question": "Why is the opening called a 'gambit' even though White cannot really win a pawn?",
+          "options": [
+            "The pawn on c4 is offered, but Black can't safely keep it",
+            "White sacrifices the queen",
+            "Black sacrifices a pawn",
+            "It has no meaning"
+          ],
+          "answer": 0,
+          "explain": "If Black takes on c4, White gets time to take it back, and Black's centre is gone. That's why we decline."
+        }
+      ]
+    },
+    {
+      "id": "first-repertoire-black-vs-d4-other",
+      "title": "Black vs the London and Nf3",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "White may avoid the Queen's Gambit. Many club players choose the London System with Bf4. Keep your pawns on d5 and e6 and develop sensibly."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+          "line": [
+            "g8f6",
+            "e2e3",
+            "e7e6",
+            "g1f3",
+            "c7c5"
+          ],
+          "hint": "Develop the knight, then play e6. A pawn move at c5 challenges d4.",
+          "success": "The c5 pawn strikes at d4, and White's centre is under pressure.",
+          "text": "White plays the London with Bf4. Play ...Nf6, ...e6 and then hit the centre with ...c5.",
+          "orientation": "black"
+        },
+        {
+          "type": "demo",
+          "fen": "rnbqkb1r/pp3ppp/4pn2/2pp4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 5",
+          "moves": [
+            "c2c3",
+            "b8c6",
+            "b1d2",
+            "f8d6"
+          ],
+          "arrows": [
+            [
+              "d6",
+              "f4"
+            ],
+            [
+              "b8",
+              "c6"
+            ]
+          ],
+          "highlights": [
+            "c5"
+          ],
+          "text": "White supports d4 with c3. You keep developing, and your bishop eyes the f4 bishop, so White must trade or retreat."
+        },
+        {
+          "type": "move",
+          "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq - 1 2",
+          "line": [
+            "g8f6",
+            "c2c4",
+            "e7e6",
+            "b1c3",
+            "f8e7"
+          ],
+          "hint": "The same setup works: knight to f6, then pawn to e6.",
+          "success": "You reached the same Queen's Gambit Declined by a different order of moves.",
+          "text": "1.d4 d5 2.Nf3 is another way. Play ...Nf6 and, after c4, go back to your Queen's Gambit setup.",
+          "orientation": "black"
+        },
+        {
+          "type": "quiz",
+          "question": "What is the big advantage of having a repertoire?",
+          "options": [
+            "You know what to play and understand the ideas",
+            "You never lose",
+            "You can avoid thinking",
+            "You can skip development"
+          ],
+          "answer": 0,
+          "explain": "A repertoire gives you familiar ideas in the opening, so you spend your thinking time on the middlegame."
+        }
+      ]
+    }
+  ]
+}

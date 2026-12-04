@@ -2,6 +2,12 @@ package app.zug.chess.core.data.puzzles
 
 /** Friendly names for Lichess puzzle theme keys. Unknown keys fall back to a split camelCase title. */
 object ThemeNames {
+    /** Themes that say nothing about the tactic (length, rating band, advantage); not shown as chips or ranked. */
+    val NEUTRAL: Set<String> = setOf(
+        "long", "short", "veryLong", "oneMove", "master", "masterVsMaster", "superGM",
+        "advantage", "crushing", "equality",
+    )
+
     private val names = mapOf(
         "advantage" to "Advantage",
         "advancedPawn" to "Advanced pawn",
