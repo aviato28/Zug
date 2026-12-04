@@ -14,7 +14,7 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - [x] F1 Android project skeleton: Gradle KTS, version catalog, Hilt, Compose, nav with 4 tabs, package layout (S)
 - [x] F2 Design system: theme tokens, typography, components (Card, Button, Chip, ProgressRing, BottomSheet) (S)
 - [x] F3 `ci.yml`: build, unit tests, lint on push/PR (H)
-- [x] F4 `release.yml`: signed APK on tag, GitHub Release with changelog, versionCode from tag (S)
+- [x] F4 `release.yml`: signed APK + GitHub Release when `version.txt` changes on main (S)
 - [x] F5 In-app updater: release check, bottom sheet, download, PackageInstaller install (S)
 - [x] F6 Room DB + DataStore setup with initial entities (spec §2.11) (H)
 - [x] F9 App icon, splash and wordmark from `branding/` into resources (H)

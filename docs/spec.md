@@ -159,11 +159,11 @@ Bot "thinks" 0.5–2 s, randomised, so it feels human.
 
 ### 2.10 CI/CD (GitHub Actions)
 - `ci.yml` (push and PR): build debug, unit tests, lint
-- `release.yml` (tag `v*`):
+- `release.yml` (on push to main that changes `version.txt`; notes from `docs/release-notes/<ver>.md`; the workflow creates the tag + release):
   - build puzzles DB (cached) and fetch Stockfish
   - assemble a signed release APK
   - create a GitHub Release with the APK and changelog
-- `versionCode` derived from tag (`major*10000 + minor*100 + patch`)
+- `versionCode` derived from version (`major*10000 + minor*100 + patch`)
 - Secrets: `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`
 
 ### 2.11 Data model (Room, initial)
