@@ -1,0 +1,259 @@
+{
+  "id": "basic-mates",
+  "stage": 0,
+  "title": "Basic mates",
+  "summary": "Finish the game with queen, rook or two rooks.",
+  "drillThemes": [
+    "mate",
+    "queenEndgame",
+    "rookEndgame"
+  ],
+  "lessons": [
+    {
+      "id": "basic-mates-queen",
+      "title": "King and queen mate",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A queen and king can always checkmate a lone king. The recipe: use the queen to shrink the box, bring your king close, then deliver the final check where your king guards the queen."
+        },
+        {
+          "type": "demo",
+          "fen": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
+          "moves": [
+            "g1g8"
+          ],
+          "arrows": [
+            [
+              "g8",
+              "a8"
+            ],
+            [
+              "b6",
+              "a7"
+            ],
+            [
+              "b6",
+              "b7"
+            ]
+          ],
+          "highlights": [
+            "a8"
+          ],
+          "text": "Here is the finish. The queen checks on the edge, and your king on b6 covers a7 and b7, so the black king has nowhere to go."
+        },
+        {
+          "type": "move",
+          "fen": "k7/8/2K5/2Q5/8/8/8/8 w - - 0 1",
+          "line": [
+            "c6b6",
+            "a8b8",
+            "c5f8"
+          ],
+          "hint": "Step your king forward to b6, next to the black king's escape squares.",
+          "success": "Mate! The king did half the work, and the queen only had to give the last check.",
+          "text": "Mate in two. Black's king on a8 is nearly trapped. First make a quiet move that keeps it boxed in, without giving it a free square."
+        },
+        {
+          "type": "move",
+          "fen": "8/6Q1/k7/8/3K4/8/8/8 w - - 0 1",
+          "line": [
+            "d4c5",
+            "a6a5",
+            "g7a1"
+          ],
+          "hint": "Walk the king diagonally toward the black king: c5.",
+          "success": "Mate. Remember the pattern: queen takes away squares, king steps closer, queen finishes.",
+          "text": "Mate in two again. The queen already cuts off the black king on the 7th rank. Bring your king closer."
+        },
+        {
+          "type": "move",
+          "fen": "3k4/8/8/5K2/8/8/8/2Q5 w - - 0 1",
+          "line": [
+            "f5e6",
+            "d8e8",
+            "c1c8"
+          ],
+          "hint": "Go to e6, directly in front of the black king.",
+          "success": "Mate again. Your king in front of the enemy king, then the queen checks from behind.",
+          "text": "Black's king is on the back rank. Your king needs to get opposite it first. Which king move?"
+        },
+        {
+          "type": "quiz",
+          "question": "What is the biggest danger when mating with king and queen?",
+          "options": [
+            "Giving stalemate",
+            "Losing the queen to the king",
+            "Running out of pawns",
+            "Castling"
+          ],
+          "answer": 0,
+          "explain": "Always count the enemy king's squares before the final move. If it has none and isn't in check, it's a draw."
+        }
+      ]
+    },
+    {
+      "id": "basic-mates-rook",
+      "title": "King and rook mate",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "King and rook also win, but it takes longer. The rook cuts off a whole rank or file, your king walks up opposite the enemy king, and the rook checks on the edge."
+        },
+        {
+          "type": "demo",
+          "fen": "k7/8/2K5/2R5/8/8/8/8 w - - 0 1",
+          "moves": [
+            "c6c7"
+          ],
+          "arrows": [
+            [
+              "c7",
+              "b8"
+            ],
+            [
+              "c5",
+              "a5"
+            ]
+          ],
+          "highlights": [
+            "a8"
+          ],
+          "text": "Your king takes the opposition: the squares around the black king are guarded. Black can only step along the edge, and then the rook checks."
+        },
+        {
+          "type": "move",
+          "fen": "k7/8/2K5/2R5/8/8/8/8 w - - 0 1",
+          "line": [
+            "c6c7",
+            "a8a7",
+            "c5a5"
+          ],
+          "hint": "Move the king to c7, so b8 and b7 are covered.",
+          "success": "Checkmate. The king guards the escape squares and the rook checks along the edge.",
+          "text": "Mate in two. Step your king up so it covers the black king's escape squares."
+        },
+        {
+          "type": "move",
+          "fen": "3k4/8/8/5K2/8/8/8/2R5 w - - 0 1",
+          "line": [
+            "f5e6",
+            "d8e8",
+            "c1c8"
+          ],
+          "hint": "Play the king to e6, facing the king on d8.",
+          "success": "Mate on the back rank. King in front, rook on the side.",
+          "text": "The rook already covers the c-file. Bring the king to face the black king."
+        },
+        {
+          "type": "move",
+          "fen": "8/R7/8/8/7K/8/8/6k1 w - - 0 1",
+          "line": [
+            "h4g3",
+            "g1f1",
+            "a7e7",
+            "f1g1",
+            "e7e1"
+          ],
+          "hint": "Bring the king closer: g3.",
+          "success": "Mate in three. Your king guarded the escape squares while the rook cut the board in half.",
+          "text": "Black's king is on the first rank, and your rook already holds the 7th. Walk your king toward it, one step at a time."
+        },
+        {
+          "type": "quiz",
+          "question": "When mating with a rook, which piece should come close to the enemy king?",
+          "options": [
+            "Your king",
+            "Your rook",
+            "Neither",
+            "Both at once"
+          ],
+          "answer": 0,
+          "explain": "A rook is safest far away along an edge. Your king does the close work."
+        }
+      ]
+    },
+    {
+      "id": "basic-mates-two-rooks",
+      "title": "Two rooks: the ladder",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Two rooks can mate without any help from the king. Use them like a ladder: one rook checks and cuts off a rank, the other rook jumps in front to cut off the next one."
+        },
+        {
+          "type": "demo",
+          "fen": "8/K7/8/8/8/R1R5/8/3k4 w - - 0 1",
+          "moves": [
+            "a3a2",
+            "d1e1",
+            "c3c1"
+          ],
+          "arrows": [
+            [
+              "a2",
+              "h2"
+            ],
+            [
+              "c1",
+              "e1"
+            ]
+          ],
+          "highlights": [
+            "e1"
+          ],
+          "text": "Watch the ladder: Ra2 takes the 2nd rank. The king has only the first rank, and the other rook gives mate on it."
+        },
+        {
+          "type": "move",
+          "fen": "8/K7/8/8/8/R1R5/8/3k4 w - - 0 1",
+          "line": [
+            "a3a2",
+            "d1e1",
+            "c3c1"
+          ],
+          "hint": "Use the rook on a3 to take the whole 2nd rank.",
+          "success": "Mate. Rooks side by side along adjacent ranks leave no gaps.",
+          "text": "Find the first rung of the ladder. Cut the black king off from the second rank with a rook move."
+        },
+        {
+          "type": "move",
+          "fen": "5R2/8/R7/K7/8/8/8/6k1 w - - 0 1",
+          "line": [
+            "a6g6",
+            "g1h2",
+            "f8h8"
+          ],
+          "hint": "Swing the a6 rook to g6 with check.",
+          "success": "Mate. The other rook on f8 holds the file, and the g6 rook holds the rank.",
+          "text": "Same idea. The black king is on the first rank. Check with a rook on the 6th rank, far from the king."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/R7/8/8/8/8/8/1R2K3 w - - 0 1",
+          "line": [
+            "b1b8"
+          ],
+          "hint": "Check on the 8th rank with the rook from b1.",
+          "success": "Back-rank mate. The rook on a7 stopped the king from running to the 7th rank.",
+          "text": "Mate in one. One rook cuts the 7th rank. What does the other one do?"
+        },
+        {
+          "type": "quiz",
+          "question": "Why use the two rooks on different ranks?",
+          "options": [
+            "Each rook blocks one rank, so the king runs out of room",
+            "So they protect each other from the king",
+            "Rooks don't work on the same file",
+            "It looks nicer"
+          ],
+          "answer": 0,
+          "explain": "Each rook keeps the king off a whole row, and the ladder walks him to the edge."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "id": "mate-vs-stalemate",
+  "stage": 0,
+  "title": "Mate vs stalemate",
+  "summary": "Win the won game; don't throw it away.",
+  "drillThemes": [],
+  "lessons": [
+    {
+      "id": "mate-vs-stalemate-what",
+      "title": "Mate, stalemate or just check?",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "demo",
+          "fen": "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1",
+          "moves": [
+            "a1a8"
+          ],
+          "arrows": [
+            [
+              "a8",
+              "g8"
+            ]
+          ],
+          "highlights": [
+            "g8"
+          ],
+          "text": "Checkmate: the king is attacked and cannot escape by moving, capturing or blocking. The game is over and you win."
+        },
+        {
+          "type": "demo",
+          "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "f7",
+              "g7"
+            ],
+            [
+              "f7",
+              "g8"
+            ],
+            [
+              "g6",
+              "h7"
+            ]
+          ],
+          "highlights": [
+            "h8"
+          ],
+          "text": "Stalemate: it's Black's turn, the king is NOT in check, but no legal move exists. This is a draw, not a win."
+        },
+        {
+          "type": "quiz",
+          "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+          "question": "Black to move. What is this?",
+          "options": [
+            "Checkmate",
+            "Stalemate",
+            "Just check",
+            "Nothing special"
+          ],
+          "answer": 1,
+          "explain": "The king isn't attacked, yet g8, g7 and h7 are all covered. No legal moves and no check means stalemate."
+        },
+        {
+          "type": "quiz",
+          "fen": "R5k1/5ppp/8/8/8/8/8/4K3 b - - 0 1",
+          "question": "White just moved. What is this?",
+          "options": [
+            "Checkmate",
+            "Stalemate",
+            "Just check, Black can escape",
+            "Nothing special"
+          ],
+          "answer": 0,
+          "explain": "The rook gives check along the 8th rank, and the black pawns box in their own king. Nothing can capture, block or run."
+        },
+        {
+          "type": "quiz",
+          "fen": "R3k3/8/8/8/8/8/8/4K3 b - - 0 1",
+          "question": "Black to move. What is this?",
+          "options": [
+            "Checkmate",
+            "Stalemate",
+            "Check, but Black can escape",
+            "A draw"
+          ],
+          "answer": 2,
+          "explain": "The rook gives check, but the king can step to d7, e7 or f7. Check is not mate while an escape square exists."
+        },
+        {
+          "type": "move",
+          "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+          "line": [
+            "g1g7"
+          ],
+          "hint": "Look for a queen move next to the king that your own king protects.",
+          "success": "Checkmate. The queen on g7 is protected by your king, so it can't be captured.",
+          "text": "Warm-up: give checkmate in one. Your king on f6 helps."
+        },
+        {
+          "type": "move",
+          "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+          "line": [
+            "f1f8"
+          ],
+          "hint": "The queen needs to check on the 8th rank. Look at f8.",
+          "success": "Checkmate: the king on g6 covers g7 and h7, and the queen covers g8.",
+          "text": "Your move: deliver checkmate. Careful, one tempting queen move would be stalemate!"
+        }
+      ]
+    },
+    {
+      "id": "mate-vs-stalemate-avoid",
+      "title": "Don't stalemate by accident",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "When you are far ahead, the most common slip is stalemate. Before every move against a lone king, ask: does the enemy king still have a legal move?"
+        },
+        {
+          "type": "demo",
+          "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+          "moves": [
+            "f1f7"
+          ],
+          "arrows": [
+            [
+              "f7",
+              "g7"
+            ],
+            [
+              "f7",
+              "g8"
+            ],
+            [
+              "f7",
+              "h7"
+            ]
+          ],
+          "highlights": [
+            "h8"
+          ],
+          "text": "Here Qf7 looks strong, but the king on h8 has no moves and isn't in check. It's stalemate. Half a point instead of a full one!"
+        },
+        {
+          "type": "move",
+          "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+          "line": [
+            "f1f8"
+          ],
+          "hint": "A check on the 8th rank, not a quiet move.",
+          "success": "Checkmate. Checking is the safest way to avoid stalemate: a king in check can't be stalemated.",
+          "text": "So give check instead. Find the move that checks AND leaves no escape."
+        },
+        {
+          "type": "move",
+          "fen": "k7/8/1K6/8/8/8/8/6Q1 w - - 0 1",
+          "line": [
+            "g1g8"
+          ],
+          "hint": "Use the 8th rank again: all the way to g8.",
+          "success": "Mate! The queen covers the 8th rank and the king on b6 guards a7 and b7.",
+          "text": "Another near-end position. Black's king on a8 is cornered. Which queen move mates, rather than stalemates?"
+        },
+        {
+          "type": "demo",
+          "fen": "k7/8/1K6/8/8/8/2Q5/8 w - - 0 1",
+          "moves": [
+            "c2c7"
+          ],
+          "arrows": [
+            [
+              "c7",
+              "b8"
+            ],
+            [
+              "c7",
+              "b7"
+            ]
+          ],
+          "highlights": [
+            "a8"
+          ],
+          "text": "Qc7 looks natural, but it is stalemate: the a8 king has no moves and isn't in check. Qc8 would have been mate. Tiny differences matter."
+        },
+        {
+          "type": "quiz",
+          "question": "What's the simplest habit to avoid stalemate when ahead?",
+          "options": [
+            "Check the enemy king's legal moves before you play",
+            "Always move the queen next to the king",
+            "Sacrifice your queen",
+            "Play faster"
+          ],
+          "answer": 0,
+          "explain": "Count the king's escape squares. If there's none and you're not giving check, think again."
+        }
+      ]
+    },
+    {
+      "id": "mate-vs-stalemate-rescue",
+      "title": "Stalemate can save you",
+      "minutes": 4,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Stalemate isn't only an accident. If you're losing, it's a lifeline: a draw is much better than a loss. Look for it when your king has few squares and you can take away your opponent's last move."
+        },
+        {
+          "type": "demo",
+          "fen": "8/8/8/2Q5/3b4/7k/8/7K b - - 0 1",
+          "moves": [],
+          "arrows": [
+            [
+              "d4",
+              "g1"
+            ],
+            [
+              "h3",
+              "g2"
+            ],
+            [
+              "h3",
+              "h2"
+            ]
+          ],
+          "highlights": [
+            "h1"
+          ],
+          "text": "Black is a whole queen down and about to lose. But the white king on h1 has only g1, g2 and h2, and the black king already covers two of them."
+        },
+        {
+          "type": "move",
+          "fen": "8/8/8/2Q5/3b4/7k/8/7K b - - 0 1",
+          "line": [
+            "d4c5"
+          ],
+          "hint": "Your bishop can capture the queen on c5, and from there it eyes g1.",
+          "success": "Bishop takes queen, and now White's king has no moves and is not in check: stalemate. Draw!",
+          "text": "Black to move. Take the queen and see what White is left with."
+        },
+        {
+          "type": "move",
+          "fen": "8/5Q2/6b1/8/8/8/8/K1k5 b - - 0 1",
+          "line": [
+            "g6f7"
+          ],
+          "hint": "The bishop on g6 can take the queen on f7.",
+          "success": "Stalemate again: a2 is covered by the bishop, b1 and b2 by the king. A saved half-point.",
+          "text": "Another rescue. Black is a queen down again. White's king on a1 is almost boxed in already. Find the capture."
+        },
+        {
+          "type": "quiz",
+          "question": "You are losing badly. Which question helps most?",
+          "options": [
+            "Can I leave the enemy with no legal move?",
+            "Can I trade my king?",
+            "Can I resign faster?",
+            "Can I castle?"
+          ],
+          "answer": 0,
+          "explain": "If the enemy has no legal moves and isn't in check, it's a draw. Always look for that when you're losing."
+        }
+      ]
+    }
+  ]
+}
