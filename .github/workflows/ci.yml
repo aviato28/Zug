@@ -40,6 +40,24 @@ jobs:
           set -o pipefail
           tools/fetch_stockfish.sh 2>&1 | tee sf.log || { echo "::error title=Stockfish fetch failed::$(tail -n 30 sf.log | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
 
+      - name: Puzzle cache key (month)
+        id: puzzles-month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore puzzle database cache
+        id: puzzles-cache
+        uses: actions/cache@v4
+        with:
+          path: app/src/main/assets/puzzles.db
+          key: puzzles-sample-2000-${{ steps.puzzles-month.outputs.month }}
+
+      - name: Build puzzle database
+        if: steps.puzzles-cache.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          command -v zstd >/dev/null || sudo apt-get install -y zstd
+          python3 tools/build_puzzles.py --sample 2000 2>&1 | tee puzzles.log || { echo "::error title=Puzzle DB build failed::$(tail -n 30 puzzles.log | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build, unit test, lint
