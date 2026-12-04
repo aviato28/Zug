@@ -21,6 +21,10 @@ class MeSettingsViewModel @Inject constructor(private val repository: SettingsRe
         viewModelScope.launch { repository.setTrainingWheels(enabled) }
     }
 
+    fun setThinkFirst(enabled: Boolean) {
+        viewModelScope.launch { repository.setThinkFirst(enabled) }
+    }
+
     fun setMoveConfirmation(enabled: Boolean) {
         viewModelScope.launch { repository.setMoveConfirmation(enabled) }
     }

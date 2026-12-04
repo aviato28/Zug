@@ -127,4 +127,86 @@
     <string name="history_analysed">Analysed</string>
     <string name="history_share_pgn">Share PGN</string>
     <string name="history_delete">Delete</string>
+
+    <!-- Train -->
+    <string name="train_puzzle_rating">Puzzle rating</string>
+    <string name="train_review_title">Review</string>
+    <string name="train_review_due">%1$d due</string>
+    <string name="train_review_nothing">Nothing due</string>
+    <string name="train_review_nothing_detail">Come back later. Your mistakes and failed puzzles return here.</string>
+    <string name="train_review_detail">Puzzles from your mistakes, at the right moment to remember them</string>
+    <string name="train_start">Start</string>
+    <string name="train_play">Play</string>
+    <string name="train_puzzles_title">Puzzles</string>
+    <string name="train_puzzles_detail">Rated puzzles at your level</string>
+    <string name="train_themes_title">Themes</string>
+    <string name="train_themes_detail">Practise forks, pins, mates and more</string>
+    <string name="train_sprint_title">Sprint</string>
+    <string name="train_sprint_detail">3 minutes, as many as you can</string>
+    <string name="train_sprint_best">Best %1$d</string>
+    <string name="train_pack_missing">Puzzle pack not installed</string>
+    <string name="train_pack_missing_detail">This build has no puzzle database. Install a release build to train puzzles.</string>
+    <string name="today_review_line">Review</string>
+    <string name="today_drill_line">Drill</string>
+    <string name="today_drill_detail">Themed puzzles</string>
+    <string name="today_open_train">Open Train</string>
+    <!-- Puzzle -->
+    <string name="puzzle_find_best">Find the best move</string>
+    <string name="puzzle_white_to_move">White to move</string>
+    <string name="puzzle_black_to_move">Black to move</string>
+    <string name="puzzle_close">Close</string>
+    <string name="puzzle_hint">Hint</string>
+    <string name="puzzle_solution">Solution</string>
+    <string name="puzzle_skip">Skip</string>
+    <string name="puzzle_next">Next</string>
+    <string name="puzzle_correct">Correct</string>
+    <string name="puzzle_solved_help">Solved with help</string>
+    <string name="puzzle_failed">Failed</string>
+    <string name="puzzle_try_again">Not quite — try again</string>
+    <string name="puzzle_flash_correct">✓</string>
+    <string name="puzzle_good_eye">Good eye</string>
+    <string name="puzzle_delta_plus">+%1$d</string>
+    <string name="puzzle_delta_minus">−%1$d</string>
+    <string name="puzzle_rating_change">%1$d → %2$d</string>
+    <string name="puzzle_from_game">From your game vs Bot L%1$d</string>
+    <string name="puzzle_from_game_unknown">From your game</string>
+    <string name="puzzle_review_progress">%1$d of %2$d</string>
+    <string name="puzzle_empty_title">No puzzles found</string>
+    <string name="puzzle_empty_detail">Nothing matches right now.</string>
+    <string name="puzzle_review_done_title">Review complete</string>
+    <string name="puzzle_review_done_detail">Nice work. Everything due has been reviewed.</string>
+    <string name="puzzle_done">Done</string>
+    <string name="puzzle_think_first">Think first</string>
+    <string name="puzzle_quiz_title">Before you move: what does %1$s threaten?</string>
+    <string name="puzzle_opponent_white">White</string>
+    <string name="puzzle_opponent_black">Black</string>
+    <string name="puzzle_quiz_answer">The threat was: %1$s</string>
+    <string name="puzzle_sprint_title">Sprint</string>
+    <string name="puzzle_sprint_solved">%1$d solved</string>
+    <string name="puzzle_sprint_over">Time</string>
+    <string name="puzzle_sprint_over_fails">Three misses</string>
+    <string name="puzzle_sprint_summary_solved">Solved</string>
+    <string name="puzzle_sprint_summary_highest">Highest rating solved</string>
+    <string name="puzzle_sprint_summary_best">Personal best</string>
+    <string name="puzzle_sprint_new_best">New personal best</string>
+    <string name="puzzle_sprint_again">Go again</string>
+    <string name="puzzle_clock">%1$d:%2$02d</string>
+    <!-- Theme browser -->
+    <string name="themes_title">Themes</string>
+    <string name="themes_empty">No themes found</string>
+    <string name="themes_group_tactics">Tactics</string>
+    <string name="themes_group_mates">Mates</string>
+    <string name="themes_group_endgames">Endgames</string>
+    <string name="themes_group_phases">Phases</string>
+    <string name="themes_group_other">Other</string>
+    <!-- Review queue -->
+    <string name="queue_title">Review queue</string>
+    <string name="queue_item_puzzle">Puzzle</string>
+    <string name="queue_item_personal">Your mistake</string>
+    <string name="queue_item_other">Review item</string>
+    <string name="queue_item_detail">Every %1$d d · %2$d lapses</string>
+    <string name="queue_item_new">New</string>
+    <!-- Me -->
+    <string name="me_think_first">Think-first prompts</string>
+    <string name="me_think_first_detail">Sometimes ask what the opponent threatens before a puzzle</string>
 </resources>
