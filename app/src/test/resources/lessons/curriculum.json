@@ -1,0 +1,5 @@
+{
+  "stages": [
+    { "stage": 9, "title": "Fixture", "units": ["fixture-mates", "ghost-unit"] }
+  ]
+}
