@@ -67,6 +67,8 @@ android {
     }
 
     packaging {
+        // Extract native libs to disk so libstockfish.so is executable from nativeLibraryDir.
+        jniLibs { useLegacyPackaging = true }
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
 }
