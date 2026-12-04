@@ -209,4 +209,51 @@
     <!-- Me -->
     <string name="me_think_first">Think-first prompts</string>
     <string name="me_think_first_detail">Sometimes ask what the opponent threatens before a puzzle</string>
+    <!-- Learn -->
+    <string name="learn_title">Learn</string>
+    <string name="learn_empty_title">Lessons are on the way</string>
+    <string name="learn_empty_detail">The curriculum has no lessons yet. Check back after the next update.</string>
+    <string name="learn_stage_title">%1$d · %2$s</string>
+    <string name="learn_stage_summary">%1$d units · %2$d of %3$d lessons</string>
+    <string name="learn_stage_locked">%1$d units · unlocks after Stage %2$d</string>
+    <string name="learn_stage_done_desc">Stage complete</string>
+    <string name="learn_unit_progress">%1$d of %2$d lessons</string>
+    <string name="learn_continue">Continue</string>
+    <string name="learn_finish_first">Finish %1$s first</string>
+    <string name="learn_lesson_minutes">%1$d min</string>
+    <string name="learn_state_done">Done</string>
+    <string name="learn_state_locked">Locked</string>
+    <string name="learn_state_current">In progress</string>
+    <!-- Lesson player -->
+    <string name="lesson_close">Close lesson</string>
+    <string name="lesson_step_counter">%1$d/%2$d</string>
+    <string name="lesson_kind_text">Lesson</string>
+    <string name="lesson_kind_demo">Demo</string>
+    <string name="lesson_kind_move">Your move</string>
+    <string name="lesson_kind_quiz">Quiz</string>
+    <string name="lesson_unit_kind">%1$s · %2$s</string>
+    <string name="lesson_next">Next</string>
+    <string name="lesson_continue">Continue</string>
+    <string name="lesson_replay">Replay</string>
+    <string name="lesson_your_move">Your move</string>
+    <string name="lesson_white_to_move">White to move</string>
+    <string name="lesson_black_to_move">Black to move</string>
+    <string name="lesson_attempts">Attempts</string>
+    <string name="lesson_not_quite">Not quite</string>
+    <string name="lesson_try_again">Try again. No penalty.</string>
+    <string name="lesson_hint_title">Hint</string>
+    <string name="lesson_hint_default">Look at which piece can make a threat here.</string>
+    <string name="lesson_solution_shown">Here is the move. Watch how it works.</string>
+    <string name="lesson_correct">Correct</string>
+    <string name="lesson_correct_default">That is the move.</string>
+    <string name="lesson_quiz_correct">Correct</string>
+    <string name="lesson_quiz_wrong">Not quite</string>
+    <string name="lesson_complete">Lesson complete</string>
+    <string name="lesson_summary_clean">Solved clean</string>
+    <string name="lesson_summary_helped">Solved with help</string>
+    <string name="lesson_summary_none">No exercises in this one, just reading. Nice.</string>
+    <string name="lesson_next_lesson">Continue to next lesson</string>
+    <string name="lesson_back_to_map">Back to map</string>
+    <string name="lesson_not_found">Lesson not found</string>
+    <string name="lesson_not_found_detail">This lesson is not available in this version.</string>
 </resources>
