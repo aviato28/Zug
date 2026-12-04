@@ -41,6 +41,8 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
         val sprintBest = intPreferencesKey("sprint_best")
         val cleanGameStreak = intPreferencesKey("clean_game_streak")
         val wheelsOffNoticePending = booleanPreferencesKey("wheels_off_notice_pending")
+        val onboardingDone = booleanPreferencesKey("onboarding_done")
+        val dailyGoalMinutes = intPreferencesKey("daily_goal_minutes")
     }
 
     private val defaults = Settings()
@@ -64,6 +66,12 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
 
     /** True until the one-time "training wheels off" notice has been shown. */
     val wheelsOffNoticePending: Flow<Boolean> = dataStore.data.map { it[Keys.wheelsOffNoticePending] ?: false }
+
+    /** False until the first-launch onboarding has been completed (or skipped through to the end). */
+    val onboardingDone: Flow<Boolean> = dataStore.data.map { it[Keys.onboardingDone] ?: false }
+
+    /** Daily goal: [GOAL_FULL_MINUTES] (the default session) or [GOAL_QUICK_MINUTES] (Quick 10). */
+    val dailyGoalMinutes: Flow<Int> = dataStore.data.map { it[Keys.dailyGoalMinutes] ?: GOAL_FULL_MINUTES }
 
     val settings: Flow<Settings> = dataStore.data.map { p ->
         Settings(
@@ -123,9 +131,18 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
         return turnedOff
     }
 
+    suspend fun setOnboardingDone(done: Boolean) { dataStore.edit { it[Keys.onboardingDone] = done } }
+
+    /** Anything other than [GOAL_QUICK_MINUTES] is stored as [GOAL_FULL_MINUTES]. */
+    suspend fun setDailyGoalMinutes(minutes: Int) {
+        dataStore.edit { it[Keys.dailyGoalMinutes] = if (minutes == GOAL_QUICK_MINUTES) GOAL_QUICK_MINUTES else GOAL_FULL_MINUTES }
+    }
+
     suspend fun clearWheelsOffNotice() { dataStore.edit { it[Keys.wheelsOffNoticePending] = false } }
 
     companion object {
         const val DEFAULT_USER_NAME = "Naman"
+        const val GOAL_FULL_MINUTES = 30
+        const val GOAL_QUICK_MINUTES = 10
     }
 }

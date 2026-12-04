@@ -70,6 +70,9 @@ data class LessonUiState(
     val cleanSteps: Int = 0,
     val helpedSteps: Int = 0,
     val nextLessonId: String? = null,
+    /** Indices of scored (move / quiz) steps, and of those that needed help; read by the onboarding check-in. */
+    val scoredIndices: Set<Int> = emptySet(),
+    val helpedIndices: Set<Int> = emptySet(),
 )
 
 @HiltViewModel
@@ -89,6 +92,10 @@ class LessonViewModel @Inject constructor(
     private var lineIndex = 0
     private var awaitingUser = false
     private var job: Job? = null
+    private var loadJob: Job? = null
+
+    /** True for lessons given to [startCustom] (not in the curriculum): progress is not saved. */
+    private var custom = false
 
     /** Steps that count towards the summary (move and quiz steps), and the ones that needed help. */
     private val scored = HashSet<Int>()
@@ -100,8 +107,10 @@ class LessonViewModel @Inject constructor(
 
     fun startLesson(lessonId: String) {
         job?.cancel()
+        loadJob?.cancel()
+        custom = false
         _state.value = LessonUiState()
-        viewModelScope.launch {
+        loadJob = viewModelScope.launch {
             val loaded = withContext(Dispatchers.IO) {
                 repo.lesson(lessonId)?.let { it to repo.unitOf(lessonId).title }
             }
@@ -122,6 +131,23 @@ class LessonViewModel @Inject constructor(
             }
             enterStep(0)
         }
+    }
+
+    /** Plays [lesson] that is not part of the curriculum (the onboarding check-in); nothing is saved as progress. */
+    fun startCustom(lesson: Lesson, unitName: String) {
+        job?.cancel()
+        loadJob?.cancel()
+        custom = true
+        this.lesson = lesson
+        scored.clear()
+        helped.clear()
+        _state.value = LessonUiState(
+            phase = LessonPhase.Playing,
+            lessonTitle = lesson.title,
+            unitName = unitName,
+            stepCount = lesson.steps.size,
+        )
+        if (lesson.steps.isEmpty()) complete(lesson) else enterStep(0)
     }
 
     fun legalMoves(from: Square): List<Move> = game?.legalMoves(from).orEmpty()
@@ -335,8 +361,11 @@ class LessonViewModel @Inject constructor(
                 stepIndex = l.steps.size,
                 cleanSteps = total - helpedCount,
                 helpedSteps = helpedCount,
+                scoredIndices = scored.toSet(),
+                helpedIndices = helped.toSet(),
             )
         }
+        if (custom) return
         viewModelScope.launch {
             repo.markDone(l.id)
             val next = repo.nextLesson()

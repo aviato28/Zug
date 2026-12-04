@@ -62,6 +62,8 @@ fun LessonScreen(
     onFinish: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    /** False inside the daily session: no "next lesson" shortcut, the session decides what comes next. */
+    allowNextLesson: Boolean = true,
     viewModel: LessonViewModel = hiltViewModel(),
 ) {
     val ui by viewModel.state.collectAsStateWithLifecycle()
@@ -73,7 +75,7 @@ fun LessonScreen(
             LessonPhase.Loading -> Spacer(Modifier.weight(1f))
             LessonPhase.NotFound -> NotFound(onBack)
             LessonPhase.Playing -> StepContent(ui, haptics, viewModel)
-            LessonPhase.Complete -> Summary(ui, onContinue = viewModel::continueToNext, onMap = onFinish)
+            LessonPhase.Complete -> Summary(ui, allowNextLesson, onContinue = viewModel::continueToNext, onMap = onFinish)
         }
     }
 }
@@ -117,7 +119,7 @@ private fun Header(ui: LessonUiState, onBack: () -> Unit) {
 }
 
 @Composable
-private fun StepContent(ui: LessonUiState, haptics: Boolean, vm: LessonViewModel) {
+internal fun StepContent(ui: LessonUiState, haptics: Boolean, vm: LessonViewModel) {
     val dimens = ZugTheme.dimens
     val colors = ZugTheme.colors
     val step = ui.step ?: return
@@ -375,7 +377,7 @@ private fun QuizBody(ui: LessonUiState, step: QuizStep, onAnswer: (Int) -> Unit)
 }
 
 @Composable
-private fun Summary(ui: LessonUiState, onContinue: () -> Unit, onMap: () -> Unit) {
+private fun Summary(ui: LessonUiState, allowNext: Boolean, onContinue: () -> Unit, onMap: () -> Unit) {
     val dimens = ZugTheme.dimens
     val colors = ZugTheme.colors
     Column(
@@ -404,11 +406,14 @@ private fun Summary(ui: LessonUiState, onContinue: () -> Unit, onMap: () -> Unit
                 }
             }
         }
-        if (ui.nextLessonId != null) {
+        if (allowNext && ui.nextLessonId != null) {
             ZugButton(text = stringResource(R.string.lesson_next_lesson), onClick = onContinue)
             ZugButton(text = stringResource(R.string.lesson_back_to_map), onClick = onMap, style = ZugButtonStyle.Ghost)
         } else {
-            ZugButton(text = stringResource(R.string.lesson_back_to_map), onClick = onMap)
+            ZugButton(
+                text = stringResource(if (allowNext) R.string.lesson_back_to_map else R.string.lesson_continue),
+                onClick = onMap,
+            )
         }
     }
 }
