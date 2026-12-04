@@ -30,6 +30,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.math.roundToInt
 import kotlin.random.Random
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -315,7 +316,18 @@ class PuzzleViewModel internal constructor(
             sprint = mode == PuzzleMode.Sprint,
             random = random,
         )
-        val question = if (prompt) ThreatQuiz.generate(s.fen, random) else null
+        // A failing quiz must never keep the puzzle from starting.
+        val question = if (prompt) {
+            try {
+                ThreatQuiz.generate(s.fen, random)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+        } else {
+            null
+        }
         if (question != null) {
             update { copy(phase = PuzzlePhase.Quiz, quiz = QuizUi(question)) }
         } else {
@@ -440,7 +452,7 @@ class PuzzleViewModel internal constructor(
 
     private fun onSolved(outcome: PuzzleOutcome) {
         playbackJob = viewModelScope.launch {
-            val result = record(outcome)
+            val result = recordSafely(outcome)
             if (mode == PuzzleMode.Sprint) {
                 sprint = sprint.onSolved(puzzle?.rating ?: 0)
                 loadNext()
@@ -453,7 +465,7 @@ class PuzzleViewModel internal constructor(
     private fun onFailed(remaining: List<Move>, advance: Boolean = false) {
         update { copy(phase = PuzzlePhase.Replying) }
         playbackJob = viewModelScope.launch {
-            val result = record(PuzzleOutcome.Failed)
+            val result = recordSafely(PuzzleOutcome.Failed)
             if (mode == PuzzleMode.Sprint) {
                 sprint = sprint.onFailed()
                 update { copy(sprint = sprintUi()) }
@@ -481,6 +493,16 @@ class PuzzleViewModel internal constructor(
 
     private fun revealedThemes(): List<String> =
         puzzle?.themes.orEmpty().filter { it !in NEUTRAL_THEMES }.take(MAX_THEME_CHIPS).map(ThemeNames::nameOf)
+
+    /** [record] that cannot take the playback job (and with it the puzzle's final state) down on a storage error. */
+    private suspend fun recordSafely(outcome: PuzzleOutcome): PuzzleResultUi =
+        try {
+            record(outcome)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            PuzzleResultUi(outcome, null, null)
+        }
 
     /** Stores the attempt and updates rating / review queue. Runs once per puzzle. */
     private suspend fun record(outcome: PuzzleOutcome): PuzzleResultUi {
