@@ -15,6 +15,7 @@ import app.zug.chess.core.chess.MoveResult
 import app.zug.chess.core.chess.Side
 import app.zug.chess.core.chess.Square
 import app.zug.chess.core.data.games.GameRepository
+import app.zug.chess.core.data.ratings.RatingRepository
 import app.zug.chess.core.data.settings.Settings
 import app.zug.chess.core.data.settings.SettingsRepository
 import app.zug.chess.core.data.settings.TrainingWheelsStreak
@@ -107,6 +108,7 @@ class PlayViewModel internal constructor(
     private val saved: SavedStateHandle,
     private val now: () -> Long,
     private val random: Random,
+    private val ratings: RatingRepository? = null,
 ) : ViewModel() {
 
     @Inject
@@ -115,7 +117,8 @@ class PlayViewModel internal constructor(
         games: GameRepository,
         engine: PlayEngine,
         saved: SavedStateHandle,
-    ) : this(settings, games, engine, saved, { System.nanoTime() / 1_000_000 }, Random.Default)
+        ratings: RatingRepository,
+    ) : this(settings, games, engine, saved, { System.nanoTime() / 1_000_000 }, Random.Default, ratings)
 
     private val level = BotLevel.fromLevel(saved.get<Int>(PlayArgs.LEVEL) ?: 3)
     private val timeControl = saved.get<String>(PlayArgs.TIME_CONTROL)
@@ -434,6 +437,14 @@ class PlayViewModel internal constructor(
             savedGameId = id
             saved[KEY_GAME_ID] = id
             publish()
+        }
+        if (rated && startFen == null) {
+            val score = when (end.winner) {
+                null -> 0.5
+                playerSide -> 1.0
+                else -> 0.0
+            }
+            viewModelScope.launch { ratings?.recordGame(level.rating, score) }
         }
         if (TrainingWheelsStreak.isEligible(level.level, rated, startFen != null)) {
             val hung = hungPiece
