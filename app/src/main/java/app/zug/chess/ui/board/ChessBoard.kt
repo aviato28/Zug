@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -113,11 +114,9 @@ fun ChessBoard(
         // Not keyed on `state`: the gesture handler below is installed once and
         // must keep writing to the same state holders. Reset them when the position changes.
         var selected by remember { mutableStateOf<Square?>(null) }
-        var dragState by remember { mutableStateOf<DragState?>(null) }
-        var pending by remember { mutableStateOf<PendingPromotion?>(null) }
+                var pending by remember { mutableStateOf<PendingPromotion?>(null) }
         LaunchedEffect(state) {
             selected = null
-            dragState = null
             pending = null
         }
         val moves = remember(state, selected) { selected?.let(legalMoves).orEmpty() }
@@ -126,73 +125,37 @@ fun ChessBoard(
         val sprites = remember { SpriteTracker(state) }.update(state)
         HapticsEffect(state, hapticsEnabled)
 
-        fun canPick(square: Square): Boolean {
-            val piece = state.pieceAt(square) ?: return false
-            return piece.side == state.sideToMove && interaction.allows(piece.side)
-        }
-
-        fun attemptMove(from: Square, to: Square) {
-            val candidates = legalMoves(from).filter { it.to == to }
-            when {
-                candidates.isEmpty() -> Unit
-                candidates.any { it.promotion != null } -> pending = PendingPromotion(from, to)
-                else -> {
-                    selected = null
-                    onMove(candidates.first())
-                }
-            }
-        }
-
-        fun onTap(square: Square) {
-            val current = selected
-            if (current != null && square in targets) {
-                attemptMove(current, square)
-            } else if (canPick(square)) {
-                selected = if (square == current) null else square
-            } else {
-                selected = null
-            }
-        }
-
-        val onTapState by rememberUpdatedState(::onTap)
-        val canPickState by rememberUpdatedState(::canPick)
-        val geometryState by rememberUpdatedState(geometry)
-        val pendingState by rememberUpdatedState(pending)
-        val targetsState by rememberUpdatedState(targets)
-        val attemptMoveState by rememberUpdatedState(::attemptMove)
+        // Read the latest values from inside the gesture handler. The handler itself is restarted
+        // whenever the position, the allowed side or the geometry changes, so it never acts on a
+        // stale position (that was the "board ignores taps after the opponent moves" bug).
+        val currentOnMove by rememberUpdatedState(onMove)
+        val currentLegalMoves by rememberUpdatedState(legalMoves)
 
         Box(
             modifier = Modifier
                 .size(side)
                 .clipToBounds()
-                .pointerInput(Unit) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        if (pendingState != null) return@awaitEachGesture
-                        val g = geometryState
-                        val startSquare = g.squareAt(down.position) ?: return@awaitEachGesture
-                        if (canPickState(startSquare)) {
-                            val slop = awaitTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
-                            if (slop == null) {
-                                // Released (or cancelled) before moving: a tap.
-                                onTapState(startSquare)
-                                return@awaitEachGesture
+                .pointerInput(state, interaction, geometry) {
+                    // Tap a piece to select it (legal-move dots appear), tap a dot to move.
+                    detectTapGestures { pos ->
+                        if (pending != null) return@detectTapGestures
+                        val square = geometry.squareAt(pos) ?: return@detectTapGestures
+                        val current = selected
+                        if (current != null) {
+                            val candidates = currentLegalMoves(current).filter { it.to == square }
+                            if (candidates.isNotEmpty()) {
+                                if (candidates.any { it.promotion != null }) {
+                                    pending = PendingPromotion(current, square)
+                                } else {
+                                    selected = null
+                                    currentOnMove(candidates.first())
+                                }
+                                return@detectTapGestures
                             }
-                            selected = startSquare
-                            dragState = DragState(startSquare, slop.position)
-                            drag(slop.id) { change ->
-                                change.consume()
-                                dragState = DragState(startSquare, change.position)
-                            }
-                            val drop = dragState?.position?.let(g::squareAt)
-                            dragState = null
-                            if (drop != null && drop != startSquare && drop in targetsState) {
-                                attemptMoveState(startSquare, drop)
-                            }
-                        } else {
-                            val up = waitForUpOrCancellation()
-                            if (up != null) onTapState(startSquare)
                         }
+                        val piece = state.pieceAt(square)
+                        val pickable = piece != null && piece.side == state.sideToMove && interaction.allows(piece.side)
+                        selected = if (pickable && square != current) square else null
                     }
                 },
         ) {
@@ -201,7 +164,7 @@ fun ChessBoard(
                 geometry = geometry,
                 colors = colors,
                 selected = selected,
-                dragTarget = dragState?.position?.let(geometry::squareAt)?.takeIf { it in targets },
+                dragTarget = null,
                 highlights = highlights,
                 showCoordinates = showCoordinates,
             )
@@ -213,7 +176,7 @@ fun ChessBoard(
                         sprite = sprite,
                         geometry = geometry,
                         squareDp = squareDp,
-                        dragPosition = dragState?.takeIf { it.origin == sprite.square }?.position,
+                        dragPosition = null,
                     )
                 }
             }
