@@ -21,6 +21,9 @@ interface PlayEngine {
 
     /** Best move at full strength for the hint arrow, or null. */
     suspend fun hint(fen: String): Move?
+
+    /** Kills and forgets the engine process after a hang or failure; the next call starts a fresh one. */
+    suspend fun reset() = Unit
 }
 
 class EnginePlayEngine @Inject constructor(
@@ -35,6 +38,8 @@ class EnginePlayEngine @Inject constructor(
     override suspend fun hint(fen: String): Move? = withContext(Dispatchers.Default) {
         engine.analyseMovetime(fen, HINT_MOVETIME_MS).firstOrNull()?.bestMoveUci?.let(Move::fromUci)
     }
+
+    override suspend fun reset() = withContext(Dispatchers.IO) { engine.shutdown() }
 
     private companion object {
         const val HINT_MOVETIME_MS = 600L
