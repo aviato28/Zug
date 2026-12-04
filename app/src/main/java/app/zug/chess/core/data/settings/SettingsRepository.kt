@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -35,6 +36,8 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
         val trainingWheels = booleanPreferencesKey("training_wheels")
         val dailyReminder = booleanPreferencesKey("daily_reminder")
         val coachEnabled = booleanPreferencesKey("coach_enabled")
+        val cleanGameStreak = intPreferencesKey("clean_game_streak")
+        val wheelsOffNoticePending = booleanPreferencesKey("wheels_off_notice_pending")
     }
 
     private val defaults = Settings()
@@ -46,6 +49,12 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
     val trainingWheels: Flow<Boolean> = dataStore.data.map { it[Keys.trainingWheels] ?: defaults.trainingWheels }
     val dailyReminder: Flow<Boolean> = dataStore.data.map { it[Keys.dailyReminder] ?: defaults.dailyReminder }
     val coachEnabled: Flow<Boolean> = dataStore.data.map { it[Keys.coachEnabled] ?: defaults.coachEnabled }
+
+    /** Consecutive eligible games without a hung piece (see [TrainingWheelsStreak]). */
+    val cleanGameStreak: Flow<Int> = dataStore.data.map { it[Keys.cleanGameStreak] ?: 0 }
+
+    /** True until the one-time "training wheels off" notice has been shown. */
+    val wheelsOffNoticePending: Flow<Boolean> = dataStore.data.map { it[Keys.wheelsOffNoticePending] ?: false }
 
     val settings: Flow<Settings> = dataStore.data.map { p ->
         Settings(
@@ -71,6 +80,27 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
     suspend fun setTrainingWheels(enabled: Boolean) { dataStore.edit { it[Keys.trainingWheels] = enabled } }
     suspend fun setDailyReminder(enabled: Boolean) { dataStore.edit { it[Keys.dailyReminder] = enabled } }
     suspend fun setCoachEnabled(enabled: Boolean) { dataStore.edit { it[Keys.coachEnabled] = enabled } }
+
+    /**
+     * Counts one finished eligible game. Does nothing while the training wheels are already off. Returns true when
+     * this game switched them off (and queued the one-time notice).
+     */
+    suspend fun recordCompletedGame(hungPiece: Boolean): Boolean {
+        var turnedOff = false
+        dataStore.edit { p ->
+            if (!(p[Keys.trainingWheels] ?: defaults.trainingWheels)) return@edit
+            val update = TrainingWheelsStreak.next(p[Keys.cleanGameStreak] ?: 0, hungPiece)
+            p[Keys.cleanGameStreak] = update.streak
+            if (update.turnOff) {
+                p[Keys.trainingWheels] = false
+                p[Keys.wheelsOffNoticePending] = true
+                turnedOff = true
+            }
+        }
+        return turnedOff
+    }
+
+    suspend fun clearWheelsOffNotice() { dataStore.edit { it[Keys.wheelsOffNoticePending] = false } }
 
     companion object {
         const val DEFAULT_USER_NAME = "Naman"

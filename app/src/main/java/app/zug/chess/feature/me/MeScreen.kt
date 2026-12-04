@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.zug.chess.ui.components.ZugSwitchRow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.zug.chess.BuildConfig
@@ -29,7 +33,9 @@ fun MeScreen(
     updateState: UpdateUiState,
     onCheckForUpdates: () -> Unit,
     modifier: Modifier = Modifier,
+    settingsViewModel: MeSettingsViewModel = hiltViewModel(),
 ) {
+    val settings by settingsViewModel.settings.collectAsStateWithLifecycle()
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -43,6 +49,21 @@ fun MeScreen(
             color = ZugTheme.colors.text,
         )
         UpdateRow(state = updateState, onClick = onCheckForUpdates)
+        ZugCard(modifier = Modifier.fillMaxWidth()) {
+            ZugSwitchRow(
+                title = stringResource(R.string.me_training_wheels),
+                detail = stringResource(R.string.me_training_wheels_detail),
+                checked = settings.trainingWheels,
+                onCheckedChange = settingsViewModel::setTrainingWheels,
+            )
+            ZugSwitchRow(
+                title = stringResource(R.string.me_move_confirmation),
+                detail = stringResource(R.string.me_move_confirmation_detail),
+                checked = settings.moveConfirmation,
+                onCheckedChange = settingsViewModel::setMoveConfirmation,
+                modifier = Modifier.padding(top = ZugTheme.dimens.space8),
+            )
+        }
         if (BuildConfig.DEBUG) {
             ZugButton(
                 text = stringResource(R.string.design_system_title),

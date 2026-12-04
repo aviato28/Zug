@@ -33,6 +33,13 @@ jobs:
           set -o pipefail
           sdkmanager "platforms;android-37.2" "build-tools;37.0.0" 2>&1 | tee sdk.log || { echo "::error title=sdkmanager failed::$(tail -n 30 sdk.log | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
 
+      - name: Fetch Stockfish (arm64)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          tools/fetch_stockfish.sh 2>&1 | tee sf.log || { echo "::error title=Stockfish fetch failed::$(tail -n 30 sf.log | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Build, unit test, lint

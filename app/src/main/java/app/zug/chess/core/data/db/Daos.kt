@@ -64,6 +64,9 @@ interface GameDao {
     @Query("SELECT * FROM game ORDER BY playedAt DESC")
     fun observeAll(): Flow<List<Game>>
 
+    @Query("UPDATE game SET analysed = 1 WHERE id = :id")
+    suspend fun markAnalysed(id: Long)
+
     @Query("DELETE FROM game WHERE id = :id")
     suspend fun delete(id: Long)
 }

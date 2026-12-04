@@ -1,4 +1,4 @@
-package app.zug.chess.feature.play
+package app.zug.chess.feature.play.analysis
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,17 +32,16 @@ import app.zug.chess.core.chess.GameEnd
 import app.zug.chess.core.chess.GameResult
 import app.zug.chess.core.chess.Side
 import app.zug.chess.ui.board.ChessBoard
-import app.zug.chess.ui.components.ScreenHeader
 import app.zug.chess.ui.components.ZugBottomSheet
 import app.zug.chess.ui.components.ZugButton
 import app.zug.chess.ui.components.ZugButtonStyle
 import app.zug.chess.ui.theme.ZugTheme
 
 @Composable
-fun PlayScreen(
-    onOpenMe: () -> Unit,
+fun AnalysisScreen(
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: PlayViewModel = hiltViewModel(),
+    viewModel: AnalysisViewModel = hiltViewModel(),
 ) {
     val ui by viewModel.state.collectAsStateWithLifecycle()
     val haptics by viewModel.haptics.collectAsStateWithLifecycle()
@@ -54,7 +54,7 @@ fun PlayScreen(
                     PlayBoard(ui, viewModel, haptics)
                 }
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                    Header(onOpenMe)
+                    Header(onBack)
                     Spacer(Modifier.weight(1f))
                     MoveStrip(ui.sanMoves)
                     Controls(ui, viewModel)
@@ -62,7 +62,7 @@ fun PlayScreen(
             }
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
-                Header(onOpenMe)
+                Header(onBack)
                 PlayBoard(ui, viewModel, haptics, Modifier.fillMaxWidth())
                 Spacer(Modifier.height(ZugTheme.dimens.space12))
                 MoveStrip(ui.sanMoves)
@@ -78,14 +78,20 @@ fun PlayScreen(
 }
 
 @Composable
-private fun Header(onOpenMe: () -> Unit) {
-    ScreenHeader(onAvatarClick = onOpenMe) {
-        Text(text = stringResource(R.string.tab_play), style = ZugTheme.typography.headline, color = ZugTheme.colors.text)
+private fun Header(onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = ZugTheme.dimens.space8),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        TextButton(onClick = onBack) {
+            Text(text = stringResource(R.string.back), style = ZugTheme.typography.label, color = ZugTheme.colors.text)
+        }
+        Text(text = stringResource(R.string.play_analysis_title), style = ZugTheme.typography.title, color = ZugTheme.colors.text)
     }
 }
 
 @Composable
-private fun PlayBoard(ui: PlayUiState, viewModel: PlayViewModel, haptics: Boolean, modifier: Modifier = Modifier) {
+private fun PlayBoard(ui: AnalysisUiState, viewModel: AnalysisViewModel, haptics: Boolean, modifier: Modifier = Modifier) {
     ChessBoard(
         state = ui.board,
         onMove = viewModel::onMove,
@@ -98,7 +104,11 @@ private fun PlayBoard(ui: PlayUiState, viewModel: PlayViewModel, haptics: Boolea
 
 /** SAN moves in mono, numbered, scrolling to the latest ply. */
 @Composable
-private fun MoveStrip(sanMoves: List<String>, modifier: Modifier = Modifier) {
+internal fun MoveStrip(
+    sanMoves: List<String>,
+    modifier: Modifier = Modifier,
+    emptyText: String = stringResource(R.string.play_no_moves),
+) {
     val listState = rememberLazyListState()
     LaunchedEffect(sanMoves.size) {
         if (sanMoves.isNotEmpty()) listState.animateScrollToItem(sanMoves.lastIndex)
@@ -106,7 +116,7 @@ private fun MoveStrip(sanMoves: List<String>, modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxWidth().height(ZugTheme.dimens.chipHeight + ZugTheme.dimens.space16)) {
         if (sanMoves.isEmpty()) {
             Text(
-                text = stringResource(R.string.play_no_moves),
+                text = emptyText,
                 style = ZugTheme.typography.caption,
                 color = ZugTheme.colors.muted,
                 modifier = Modifier.padding(horizontal = ZugTheme.dimens.screenPadding).align(Alignment.CenterStart),
@@ -141,7 +151,7 @@ private fun MoveStrip(sanMoves: List<String>, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Controls(ui: PlayUiState, viewModel: PlayViewModel) {
+private fun Controls(ui: AnalysisUiState, viewModel: AnalysisViewModel) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
