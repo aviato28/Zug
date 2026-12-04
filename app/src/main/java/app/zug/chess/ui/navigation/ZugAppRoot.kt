@@ -22,6 +22,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.zug.chess.feature.learn.LearnScreen
+import app.zug.chess.feature.learn.lesson.LessonScreen
 import app.zug.chess.feature.me.DesignSystemScreen
 import app.zug.chess.feature.me.MeScreen
 import app.zug.chess.feature.play.GameScreen
@@ -75,7 +76,19 @@ fun ZugAppRoot(navController: NavHostController = rememberNavController()) {
             composable(ZugTab.Today.route) {
                 TodayScreen(onOpenMe = openMe, onOpenTrain = { navController.navigateToTab(ZugTab.Train) })
             }
-            composable(ZugTab.Learn.route) { LearnScreen(onOpenMe = openMe) }
+            composable(ZugTab.Learn.route) {
+                LearnScreen(onOpenMe = openMe, onOpenLesson = { id -> navController.navigate(ZugRoutes.lesson(id)) })
+            }
+            composable(
+                route = ZugRoutes.LESSON,
+                arguments = listOf(navArgument(ZugRoutes.LESSON_ARG) { type = NavType.StringType }),
+            ) { entry ->
+                LessonScreen(
+                    lessonId = entry.arguments?.getString(ZugRoutes.LESSON_ARG).orEmpty(),
+                    onFinish = { navController.popBackStack() },
+                    onBack = { navController.popBackStack() },
+                )
+            }
             composable(ZugTab.Train.route) {
                 TrainScreen(
                     onOpenMe = openMe,
