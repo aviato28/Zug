@@ -7,14 +7,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
+import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.zug.chess.feature.learn.LearnScreen
 import app.zug.chess.feature.me.DesignSystemScreen
 import app.zug.chess.feature.me.MeScreen
-import app.zug.chess.feature.play.PlayScreen
+import app.zug.chess.feature.play.GameScreen
+import app.zug.chess.feature.play.PlayArgs
+import app.zug.chess.feature.play.PlayLandingScreen
+import app.zug.chess.feature.play.analysis.AnalysisScreen
+import app.zug.chess.feature.play.history.GameHistoryScreen
 import app.zug.chess.feature.today.TodayScreen
 import app.zug.chess.feature.train.TrainScreen
 import app.zug.chess.ui.theme.ZugTheme
@@ -42,7 +48,46 @@ fun ZugAppRoot(navController: NavHostController = rememberNavController()) {
             composable(ZugTab.Today.route) { TodayScreen(onOpenMe = openMe) }
             composable(ZugTab.Learn.route) { LearnScreen(onOpenMe = openMe) }
             composable(ZugTab.Train.route) { TrainScreen(onOpenMe = openMe) }
-            composable(ZugTab.Play.route) { PlayScreen(onOpenMe = openMe) }
+            composable(ZugTab.Play.route) {
+                PlayLandingScreen(
+                    onOpenMe = openMe,
+                    onStart = { cfg ->
+                        navController.navigate(ZugRoutes.game(cfg.level, cfg.color.name, cfg.timeControl.name, cfg.rated))
+                    },
+                    onOpenHistory = { navController.navigate(ZugRoutes.PLAY_HISTORY) },
+                    onOpenAnalysis = { navController.navigate(ZugRoutes.PLAY_ANALYSIS) },
+                )
+            }
+            composable(
+                route = ZugRoutes.GAME,
+                arguments = listOf(
+                    navArgument(PlayArgs.LEVEL) { type = NavType.IntType },
+                    navArgument(PlayArgs.COLOR) { type = NavType.StringType },
+                    navArgument(PlayArgs.TIME_CONTROL) { type = NavType.StringType },
+                    navArgument(PlayArgs.RATED) { type = NavType.BoolType },
+                ),
+            ) {
+                GameScreen(
+                    onBack = { navController.popBackStack() },
+                    onReview = { id -> navController.navigate(ZugRoutes.review(id)) },
+                )
+            }
+            composable(ZugRoutes.PLAY_HISTORY) {
+                GameHistoryScreen(
+                    onOpenGame = { id -> navController.navigate(ZugRoutes.review(id)) },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(ZugRoutes.PLAY_ANALYSIS) { AnalysisScreen(onBack = { navController.popBackStack() }) }
+            composable(
+                route = ZugRoutes.REVIEW,
+                arguments = listOf(navArgument(ZugRoutes.REVIEW_ARG) { type = NavType.LongType }),
+            ) { entry ->
+                ReviewRoutePlaceholder(
+                    gameId = entry.arguments?.getLong(ZugRoutes.REVIEW_ARG) ?: 0L,
+                    onBack = { navController.popBackStack() },
+                )
+            }
             composable(ZugRoutes.ME) {
                 MeScreen(
                     onBack = { navController.popBackStack() },
