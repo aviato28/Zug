@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zug</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_learn">Learn</string>
+    <string name="tab_train">Train</string>
+    <string name="tab_play">Play</string>
+    <string name="me_title">Settings</string>
+    <string name="me_open">Open settings</string>
+    <string name="wordmark_description">zug</string>
+    <string name="back">Back</string>
+    <string name="design_system_title">Design system</string>
+</resources>
