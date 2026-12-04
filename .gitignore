@@ -29,3 +29,6 @@ Thumbs.db
 # Generated content (built in CI, see spec 2.6)
 app/src/main/assets/puzzles.db
 .claude/worktrees/
+
+# Stockfish binary (fetched in CI by tools/fetch_stockfish.sh)
+app/src/main/jniLibs/

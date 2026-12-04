@@ -39,6 +39,11 @@ jobs:
       - name: Install SDK platform and build-tools
         run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
+      - name: Fetch Stockfish (arm64)
+        run: tools/fetch_stockfish.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Compute version
