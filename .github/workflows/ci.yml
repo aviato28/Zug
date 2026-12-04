@@ -39,8 +39,6 @@ jobs:
         run: |
           set -o pipefail
           tools/fetch_stockfish.sh 2>&1 | tee sf.log || { echo "::error title=Stockfish fetch failed::$(tail -n 30 sf.log | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
-        env:
-          GH_TOKEN: ${{ github.token }}
 
       - uses: gradle/actions/setup-gradle@v4
 
