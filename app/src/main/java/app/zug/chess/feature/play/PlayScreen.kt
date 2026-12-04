@@ -44,13 +44,14 @@ fun PlayScreen(
     viewModel: PlayViewModel = hiltViewModel(),
 ) {
     val ui by viewModel.state.collectAsStateWithLifecycle()
+    val haptics by viewModel.haptics.collectAsStateWithLifecycle()
 
     BoxWithConstraints(modifier = modifier.fillMaxSize().statusBarsPadding()) {
         val wide = maxWidth > maxHeight
         if (wide) {
             Row(modifier = Modifier.fillMaxSize()) {
                 Box(modifier = Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-                    PlayBoard(ui, viewModel)
+                    PlayBoard(ui, viewModel, haptics)
                 }
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
                     Header(onOpenMe)
@@ -62,7 +63,7 @@ fun PlayScreen(
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
                 Header(onOpenMe)
-                PlayBoard(ui, viewModel, Modifier.fillMaxWidth())
+                PlayBoard(ui, viewModel, haptics, Modifier.fillMaxWidth())
                 Spacer(Modifier.height(ZugTheme.dimens.space12))
                 MoveStrip(ui.sanMoves)
                 Controls(ui, viewModel)
@@ -84,13 +85,14 @@ private fun Header(onOpenMe: () -> Unit) {
 }
 
 @Composable
-private fun PlayBoard(ui: PlayUiState, viewModel: PlayViewModel, modifier: Modifier = Modifier) {
+private fun PlayBoard(ui: PlayUiState, viewModel: PlayViewModel, haptics: Boolean, modifier: Modifier = Modifier) {
     ChessBoard(
         state = ui.board,
         onMove = viewModel::onMove,
         legalMoves = viewModel::legalMoves,
         modifier = modifier,
         orientation = ui.orientation,
+        hapticsEnabled = haptics,
     )
 }
 

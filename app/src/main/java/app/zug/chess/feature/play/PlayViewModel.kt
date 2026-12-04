@@ -2,6 +2,7 @@ package app.zug.chess.feature.play
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import app.zug.chess.core.chess.BoardState
 import app.zug.chess.core.chess.ChessGame
 import app.zug.chess.core.chess.GameResult
@@ -9,11 +10,14 @@ import app.zug.chess.core.chess.Move
 import app.zug.chess.core.chess.MoveResult
 import app.zug.chess.core.chess.Side
 import app.zug.chess.core.chess.Square
+import app.zug.chess.core.data.settings.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
 @Immutable
@@ -29,7 +33,9 @@ data class PlayUiState(
 
 /** v0.1.0 demo: two players on one device. Rules live in [ChessGame]; this only adapts it for the UI. */
 @HiltViewModel
-class PlayViewModel @Inject constructor() : ViewModel() {
+class PlayViewModel @Inject constructor(settings: SettingsRepository) : ViewModel() {
+    val haptics: StateFlow<Boolean> = settings.haptics.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
     private var game = ChessGame()
     private val _state = MutableStateFlow(snapshot(showResult = false, orientation = Side.White))
     val state: StateFlow<PlayUiState> = _state.asStateFlow()
