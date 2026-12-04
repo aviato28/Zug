@@ -1,5 +1,6 @@
 package app.zug.chess.update
 
+import javax.inject.Named
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -23,5 +24,6 @@ object UpdateModule {
 
     @Provides
     @Singleton
+    @Named("update")
     fun updateDataStore(@ApplicationContext context: Context): DataStore<Preferences> = context.updateDataStore
 }

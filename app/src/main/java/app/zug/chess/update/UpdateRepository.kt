@@ -1,5 +1,6 @@
 package app.zug.chess.update
 
+import javax.inject.Named
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -25,7 +26,7 @@ sealed interface CheckResult {
 @Singleton
 class UpdateRepository @Inject constructor(
     private val client: OkHttpClient,
-    private val store: DataStore<Preferences>,
+    @Named("update") private val store: DataStore<Preferences>,
 ) {
     private val lastCheckKey = longPreferencesKey("update_last_check_ms")
 
