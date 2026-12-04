@@ -1,5 +1,6 @@
 package app.zug.chess.core.data.puzzles
 
+import app.zug.chess.core.data.db.PuzzleAttempt
 import app.zug.chess.core.data.db.PuzzleAttemptDao
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -21,6 +22,11 @@ class PuzzleRepository @Inject constructor(
     suspend fun byId(id: String): Puzzle? = source.byId(id)?.let(Puzzle::from)
 
     suspend fun count(): Int = source.count()
+
+    /** Stores one finished attempt ([solved] = solved without help); recent attempts are skipped by [next]. */
+    suspend fun recordAttempt(puzzleId: String, solved: Boolean, timeMs: Long, at: Long) {
+        attempts.insert(PuzzleAttempt(puzzleId = puzzleId, solved = solved, timeMs = timeMs, at = at))
+    }
 
     /** All themes with friendly names and puzzle counts, most common first. */
     suspend fun themes(): List<ThemeCount> =

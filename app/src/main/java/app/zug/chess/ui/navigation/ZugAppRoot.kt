@@ -34,6 +34,11 @@ import app.zug.chess.feature.play.analysis.AnalysisScreen
 import app.zug.chess.feature.play.history.GameHistoryScreen
 import app.zug.chess.feature.today.TodayScreen
 import app.zug.chess.feature.train.TrainScreen
+import app.zug.chess.feature.train.puzzle.PuzzleArgs
+import app.zug.chess.feature.train.puzzle.PuzzleMode
+import app.zug.chess.feature.train.puzzle.PuzzleScreen
+import app.zug.chess.feature.train.queue.ReviewQueueScreen
+import app.zug.chess.feature.train.themes.ThemeBrowserScreen
 import app.zug.chess.ui.theme.ZugTheme
 import app.zug.chess.update.CheckState
 import app.zug.chess.update.UpdateSheetHost
@@ -67,9 +72,41 @@ fun ZugAppRoot(navController: NavHostController = rememberNavController()) {
             startDestination = ZugTab.Today.route,
             modifier = Modifier.weight(1f),
         ) {
-            composable(ZugTab.Today.route) { TodayScreen(onOpenMe = openMe) }
+            composable(ZugTab.Today.route) {
+                TodayScreen(onOpenMe = openMe, onOpenTrain = { navController.navigateToTab(ZugTab.Train) })
+            }
             composable(ZugTab.Learn.route) { LearnScreen(onOpenMe = openMe) }
-            composable(ZugTab.Train.route) { TrainScreen(onOpenMe = openMe) }
+            composable(ZugTab.Train.route) {
+                TrainScreen(
+                    onOpenMe = openMe,
+                    onOpenPuzzle = { mode -> navController.navigate(ZugRoutes.puzzle(mode.key)) },
+                    onOpenThemes = { navController.navigate(ZugRoutes.THEMES) },
+                    onOpenReviewQueue = { navController.navigate(ZugRoutes.REVIEW_QUEUE) },
+                )
+            }
+            composable(ZugRoutes.THEMES) {
+                ThemeBrowserScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenTheme = { key -> navController.navigate(ZugRoutes.puzzle(PuzzleMode.Theme.key, key)) },
+                )
+            }
+            composable(ZugRoutes.REVIEW_QUEUE) {
+                ReviewQueueScreen(
+                    onBack = { navController.popBackStack() },
+                    onStart = { navController.navigate(ZugRoutes.puzzle(PuzzleMode.Review.key)) },
+                )
+            }
+            composable(
+                route = ZugRoutes.PUZZLE,
+                arguments = listOf(
+                    navArgument(PuzzleArgs.MODE) { type = NavType.StringType },
+                    navArgument(PuzzleArgs.THEME) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    },
+                ),
+            ) { PuzzleScreen(onBack = { navController.popBackStack() }) }
             composable(ZugTab.Play.route) {
                 PlayLandingScreen(
                     onOpenMe = openMe,

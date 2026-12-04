@@ -24,6 +24,15 @@ object ZugRoutes {
     /** Game vs bot; args are filled by [game]. */
     const val GAME = "play/game/{level}/{color}/{tc}/{rated}?fen={fen}"
 
+    const val THEMES = "train/themes"
+    const val REVIEW_QUEUE = "train/queue"
+
+    /** Puzzle screen: `mode` is rated, theme, review or sprint; `theme` is only used by theme mode. */
+    const val PUZZLE = "train/puzzle/{mode}?theme={theme}"
+
+    fun puzzle(mode: String, theme: String? = null): String =
+        if (theme == null) "train/puzzle/$mode" else "train/puzzle/$mode?theme=${Uri.encode(theme)}"
+
     fun review(gameId: Long) = "review/$gameId"
 
     fun game(level: Int, color: String, timeControl: String, rated: Boolean, fen: String? = null): String {

@@ -78,6 +78,9 @@ class ReviewRepository internal constructor(
             .also { dao.upsert(it) }
     }
 
+    /** The user's own mistake behind a `personal:` item, or null if it no longer exists. */
+    suspend fun personalPuzzle(id: Long): PersonalPuzzle? = personalPuzzles.get(id)
+
     /** Reschedules [itemId] by [grade]; returns the updated item, or null for an unknown id. */
     suspend fun grade(itemId: String, grade: Sm2.Grade, now: Long = clock()): ReviewItem? {
         val item = dao.get(itemId) ?: return null

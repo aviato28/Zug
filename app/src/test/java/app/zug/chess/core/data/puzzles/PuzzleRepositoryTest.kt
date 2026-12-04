@@ -101,7 +101,7 @@ class PuzzleRepositoryTest {
     @Test
     fun byIdParsesAndCountsAndThemes() = runTest {
         val r = repo()
-        assertEquals("f2g3", r.byId("a")!!.setupMove.uci)
+        assertEquals("f2g3", r.byId("a")!!.setupMove!!.uci)
         assertNull(r.byId("zzz"))
         assertEquals(4, r.count())
         val fork = r.themes().first { it.key == "fork" }

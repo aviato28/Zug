@@ -23,7 +23,7 @@ class PuzzleTest {
     @Test
     fun parsesSetupMoveAndSolution() {
         val p = Puzzle.from(PUZZLE_00008)!!
-        assertEquals("f2g3", p.setupMove.uci)
+        assertEquals("f2g3", p.setupMove!!.uci)
         assertEquals(listOf("e6e7", "b2b1", "b3c1", "b1c1", "h6c1"), p.solution.map { it.uci })
         assertEquals(listOf("e6e7", "b3c1", "h6c1"), p.userMoves.map { it.uci })
         assertEquals(listOf("crushing", "hangingPiece", "long", "middlegame"), p.themes)

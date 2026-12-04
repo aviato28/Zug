@@ -35,7 +35,8 @@ data class PuzzleRow(
 data class Puzzle(
     val id: String,
     val fen: String,
-    val setupMove: Move,
+    /** The opponent's opening move; null for personal puzzles, where the user is to move in [fen] straight away. */
+    val setupMove: Move?,
     val solution: List<Move>,
     val rating: Int,
     val rd: Int,
@@ -44,9 +45,12 @@ data class Puzzle(
     val themes: List<String>,
     val opening: String?,
 ) {
-    /** The side the user plays: the side that does NOT move first in [fen]. */
+    /** The side the user plays: the side that does NOT move first in [fen] (or the side to move without a setup move). */
     val userSide: Side
-        get() = if (fen.trim().split(' ').getOrNull(1) == "b") Side.White else Side.Black
+        get() {
+            val blackToMove = fen.trim().split(' ').getOrNull(1) == "b"
+            return if (blackToMove == (setupMove == null)) Side.Black else Side.White
+        }
 
     /** The user's moves, in order (solution indices 0, 2, 4...). */
     val userMoves: List<Move> get() = solution.filterIndexed { i, _ -> i % 2 == 0 }
@@ -56,11 +60,22 @@ data class Puzzle(
     /** A fresh game positioned after the setup move, ready for the user. Null if the data is corrupt. */
     fun startGame(): ChessGame? {
         val game = ChessGame.fromFen(fen) ?: return null
-        val result = game.move(setupMove.from, setupMove.to, setupMove.promotion)
+        val setup = setupMove ?: return game
+        val result = game.move(setup.from, setup.to, setup.promotion)
         return if (result is app.zug.chess.core.chess.MoveResult.Played) game else null
     }
 
     companion object {
+        /**
+         * A puzzle from one of the user's own games: [fen] is the position before their mistake (user to move)
+         * and [solutionUci] the engine line, space separated, starting and ending with a user move.
+         */
+        fun personal(id: String, fen: String, solutionUci: String): Puzzle? {
+            val moves = solutionUci.trim().split(' ').filter { it.isNotEmpty() }.map { Move.fromUci(it) ?: return null }
+            if (moves.isEmpty()) return null
+            return Puzzle(id, fen, null, moves, rating = 0, rd = 0, popularity = 0, plays = 0, themes = emptyList(), opening = null)
+        }
+
         /** Parses a stored row; null when the moves are malformed or there is no solution. */
         fun from(row: PuzzleRow): Puzzle? {
             val moves = row.moves.trim().split(' ').filter { it.isNotEmpty() }.map { Move.fromUci(it) ?: return null }
