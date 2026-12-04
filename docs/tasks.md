@@ -76,3 +76,4 @@ The updater ships every milestone build to the phone as soon as it's ready, so f
 ## Ideas
 - Add cburnett pieces credit (CC BY-SA 3.0, Colin M.L. Burnett) to ATTRIBUTION.md when pieces are added (F7)
 - (done) Review: support games starting from a FEN header (needed for 'Retry from here' games) (P5 follow-up)
+- Review: move numbering is off for games where Black moves first (FEN starts)
