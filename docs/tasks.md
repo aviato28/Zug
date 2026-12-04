@@ -33,13 +33,13 @@ Each task should be completable in one agent session. Read `CLAUDE.md` + `docs/s
 - **Milestone M2: v0.2.0, play the engine and review games**
 
 ## Phase 3 — Train
-- [ ] T1 `tools/build_puzzles.py` + CI caching → `puzzles.db` asset (S)
-- [ ] T2 Puzzle screen: solve flow, wrong-move feedback, hint, solution playback (S)
-- [ ] T3 Glicko-2 puzzle rating + puzzle selection by rating/theme (S)
-- [ ] T4 Spaced-repetition engine (SM-2) + Review queue screen (S)
-- [ ] T5 Themed puzzle browser (H)
-- [ ] T6 Think-first (CCT) prompts with fading frequency (S)
-- [ ] T7 Puzzle sprint (3-min timed) (H)
+- [x] T1 `tools/build_puzzles.py` + CI caching → `puzzles.db` asset (S)
+- [x] T2 Puzzle screen: solve flow, wrong-move feedback, hint, solution playback (S)
+- [x] T3 Glicko-2 puzzle rating + puzzle selection by rating/theme (S)
+- [x] T4 Spaced-repetition engine (SM-2) + Review queue screen (S)
+- [x] T5 Themed puzzle browser (H)
+- [x] T6 Think-first (CCT) prompts with fading frequency (S)
+- [x] T7 Puzzle sprint (3-min timed) (H)
 - **Milestone M3: v0.3.0, puzzles + review queue**
 
 ## Phase 4 — Learn

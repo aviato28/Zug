@@ -20,6 +20,7 @@ data class Settings(
     val trainingWheels: Boolean = true,
     val dailyReminder: Boolean = false,
     val coachEnabled: Boolean = false,
+    val thinkFirst: Boolean = true,
 )
 
 /**
@@ -36,6 +37,8 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
         val trainingWheels = booleanPreferencesKey("training_wheels")
         val dailyReminder = booleanPreferencesKey("daily_reminder")
         val coachEnabled = booleanPreferencesKey("coach_enabled")
+        val thinkFirst = booleanPreferencesKey("think_first")
+        val sprintBest = intPreferencesKey("sprint_best")
         val cleanGameStreak = intPreferencesKey("clean_game_streak")
         val wheelsOffNoticePending = booleanPreferencesKey("wheels_off_notice_pending")
     }
@@ -49,6 +52,12 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
     val trainingWheels: Flow<Boolean> = dataStore.data.map { it[Keys.trainingWheels] ?: defaults.trainingWheels }
     val dailyReminder: Flow<Boolean> = dataStore.data.map { it[Keys.dailyReminder] ?: defaults.dailyReminder }
     val coachEnabled: Flow<Boolean> = dataStore.data.map { it[Keys.coachEnabled] ?: defaults.coachEnabled }
+
+    /** Think-first prompts before puzzles (default on). */
+    val thinkFirst: Flow<Boolean> = dataStore.data.map { it[Keys.thinkFirst] ?: defaults.thinkFirst }
+
+    /** Personal best of the 3-minute puzzle sprint: puzzles solved (0 until a first sprint). */
+    val sprintBest: Flow<Int> = dataStore.data.map { it[Keys.sprintBest] ?: 0 }
 
     /** Consecutive eligible games without a hung piece (see [TrainingWheelsStreak]). */
     val cleanGameStreak: Flow<Int> = dataStore.data.map { it[Keys.cleanGameStreak] ?: 0 }
@@ -65,6 +74,7 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
             trainingWheels = p[Keys.trainingWheels] ?: defaults.trainingWheels,
             dailyReminder = p[Keys.dailyReminder] ?: defaults.dailyReminder,
             coachEnabled = p[Keys.coachEnabled] ?: defaults.coachEnabled,
+            thinkFirst = p[Keys.thinkFirst] ?: defaults.thinkFirst,
         )
     }
 
@@ -80,6 +90,19 @@ class SettingsRepository @Inject constructor(private val dataStore: DataStore<Pr
     suspend fun setTrainingWheels(enabled: Boolean) { dataStore.edit { it[Keys.trainingWheels] = enabled } }
     suspend fun setDailyReminder(enabled: Boolean) { dataStore.edit { it[Keys.dailyReminder] = enabled } }
     suspend fun setCoachEnabled(enabled: Boolean) { dataStore.edit { it[Keys.coachEnabled] = enabled } }
+    suspend fun setThinkFirst(enabled: Boolean) { dataStore.edit { it[Keys.thinkFirst] = enabled } }
+
+    /** Stores [solved] as the sprint personal best if it beats the old one; returns true when it did. */
+    suspend fun recordSprintScore(solved: Int): Boolean {
+        var improved = false
+        dataStore.edit { p ->
+            if (solved > (p[Keys.sprintBest] ?: 0)) {
+                p[Keys.sprintBest] = solved
+                improved = true
+            }
+        }
+        return improved
+    }
 
     /**
      * Counts one finished eligible game. Does nothing while the training wheels are already off. Returns true when

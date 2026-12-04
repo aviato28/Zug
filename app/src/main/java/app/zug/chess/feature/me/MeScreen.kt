@@ -63,6 +63,13 @@ fun MeScreen(
                 onCheckedChange = settingsViewModel::setMoveConfirmation,
                 modifier = Modifier.padding(top = ZugTheme.dimens.space8),
             )
+            ZugSwitchRow(
+                title = stringResource(R.string.me_think_first),
+                detail = stringResource(R.string.me_think_first_detail),
+                checked = settings.thinkFirst,
+                onCheckedChange = settingsViewModel::setThinkFirst,
+                modifier = Modifier.padding(top = ZugTheme.dimens.space8),
+            )
         }
         if (BuildConfig.DEBUG) {
             ZugButton(
