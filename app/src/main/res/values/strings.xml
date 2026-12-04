@@ -23,4 +23,17 @@
     <string name="update_status_checking">checking…</string>
     <string name="update_status_available">v%1$s available</string>
     <string name="update_status_failed">couldn\'t check</string>
+    <string name="play_undo">Undo</string>
+    <string name="play_flip">Flip</string>
+    <string name="play_new_game">New game</string>
+    <string name="play_no_moves">White to move. Tap a piece or drag it.</string>
+    <string name="result_checkmate">Checkmate</string>
+    <string name="result_stalemate">Stalemate</string>
+    <string name="result_draw">Draw</string>
+    <string name="result_white_wins">White wins</string>
+    <string name="result_black_wins">Black wins</string>
+    <string name="result_stalemate_detail">No legal moves, but no check</string>
+    <string name="result_repetition">Threefold repetition</string>
+    <string name="result_fifty_moves">50-move rule</string>
+    <string name="result_insufficient">Insufficient material</string>
 </resources>

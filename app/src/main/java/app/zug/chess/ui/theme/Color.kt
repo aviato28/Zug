@@ -30,6 +30,18 @@ data class ZugColors(
     val highlightOutline: Color,
     /** Outline width as a fraction of the board width. */
     val highlightOutlineFraction: Float,
+    /** Selected-square fill on light / dark squares (stronger than the last-move highlight). */
+    val selectedOnLight: Color,
+    val selectedOnDark: Color,
+    val selectedOutline: Color,
+    val selectedOutlineFraction: Float,
+    /** Legal-move dot and capture ring. */
+    val moveHint: Color,
+    /** King square tint when in check (blunder colour at low alpha). */
+    val checkFill: Color,
+    /** Board arrows: default lime, plus the dark underlay that keeps them readable on any square. */
+    val arrow: Color,
+    val arrowUnderlay: Color,
 )
 
 private val Lime = Color(0xFFC6F432)
@@ -53,6 +65,14 @@ val DarkZugColors = ZugColors(
     highlightOnDark = Lime.copy(alpha = 0.72f),
     highlightOutline = Lime.copy(alpha = 0.95f),
     highlightOutlineFraction = 0.005f,
+    selectedOnLight = Lime.copy(alpha = 0.82f),
+    selectedOnDark = Lime.copy(alpha = 0.92f),
+    selectedOutline = Color(0xFFD9FA6B),
+    selectedOutlineFraction = 0.008f,
+    moveHint = Color(0xFF0E0E10).copy(alpha = 0.42f),
+    checkFill = Color(0xFFFF5C5C).copy(alpha = 0.40f),
+    arrow = Lime.copy(alpha = 0.95f),
+    arrowUnderlay = Color(0xFF0E0E10).copy(alpha = 0.35f),
 )
 
 val LocalZugColors = staticCompositionLocalOf { DarkZugColors }
