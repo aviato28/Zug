@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource-side copies of the design tokens (spec 3), used by themes and vector drawables.
+     Compose code must use ZugTheme.colors instead. -->
+<resources>
+    <color name="zug_background">#0E0E10</color>
+    <color name="zug_accent">#C6F432</color>
+    <color name="zug_icon_square">#2B2B33</color>
+</resources>

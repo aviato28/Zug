@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From branding/wordmark.svg (viewBox -10 -10 274 155). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="137dp"
+    android:height="77.5dp"
+    android:viewportWidth="274"
+    android:viewportHeight="155">
+    <group
+        android:translateX="10"
+        android:translateY="10">
+        <path
+            android:fillColor="@color/zug_accent"
+            android:pathData="M0,0H70V18L24,60H70V78H0V60L46,18H0Z" />
+        <group android:translateX="84">
+            <path
+                android:fillColor="@color/zug_accent"
+                android:pathData="M0,0H18V39A21,21 0 0 0 60,39V0H78V39A39,39 0 0 1 0,39Z" />
+        </group>
+        <group android:translateX="176">
+            <path
+                android:fillColor="@color/zug_accent"
+                android:pathData="M39,0A39,39 0 1 1 39,78A39,39 0 1 1 39,0ZM39,18A21,21 0 1 0 39,60A21,21 0 1 0 39,18ZM60,0H78V96H60ZM78,40V96A39,39 0 0 1 0,96H18A21,21 0 0 0 60,96V40Z" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512" role="img" aria-label="Zug app icon">
+  <title>Zug icon</title>
+  <rect width="108" height="108" rx="24" fill="#0E0E10"/>
+  <!-- 2x2 corner of a board, centred; only the lit square is lime. Fits the 66 dp safe circle. -->
+  <rect x="54" y="31" width="23" height="23" fill="#2B2B33"/>
+  <rect x="31" y="54" width="23" height="23" fill="#2B2B33"/>
+  <rect x="54" y="54" width="23" height="23" rx="2.5" fill="#C6F432"/>
+</svg>
