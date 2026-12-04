@@ -1,0 +1,208 @@
+{
+  "id": "removing-defender",
+  "stage": 2,
+  "title": "Removing the defender",
+  "summary": "Take away the guard, then take the target.",
+  "drillThemes": [
+    "capturingDefender"
+  ],
+  "lessons": [
+    {
+      "id": "removing-defender-idea",
+      "title": "Take away the guard",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Every protected piece depends on its guards. If you capture or chase a guard away, the piece it protected is left alone. This is called removing the defender."
+        },
+        {
+          "type": "demo",
+          "fen": "2k5/1p5p/4r3/2p5/3b4/2R2P2/1P2PB2/5K2 w - - 0 1",
+          "moves": [
+            "f2d4"
+          ],
+          "arrows": [
+            [
+              "c3",
+              "c8"
+            ],
+            [
+              "f2",
+              "d4"
+            ]
+          ],
+          "highlights": [
+            "c5",
+            "d4"
+          ],
+          "text": "The black bishop on d4 is guarded by the pawn on c5. But that pawn is pinned to the king by the rook on c3, so it cannot capture. It is not a real defender."
+        },
+        {
+          "type": "move",
+          "fen": "2k5/1p5p/4r3/2p5/3b4/2R2P2/1P2PB2/5K2 w - - 0 1",
+          "line": [
+            "f2d4"
+          ],
+          "hint": "Capture the bishop with your own bishop.",
+          "success": "The c5 pawn cannot recapture, because that would expose its king to the rook. A bishop wins.",
+          "text": "Your turn. Win a piece for free. Which defender is not really able to defend?"
+        },
+        {
+          "type": "quiz",
+          "question": "What does 'removing the defender' mean?",
+          "options": [
+            "Capturing or driving away a piece that protects something",
+            "Moving your own defenders forward",
+            "Trading queens",
+            "Giving up a pawn"
+          ],
+          "answer": 0,
+          "explain": "You go after the guard, not the target. Once the guard is gone, the target falls.",
+          "fen": "2k5/1p5p/4r3/2p5/3b4/2R2P2/1P2PB2/5K2 w - - 0 1"
+        },
+        {
+          "type": "move",
+          "fen": "5k2/1p2pb2/2r2p2/3B4/2P5/4R3/1P5P/2K5 b - - 0 1",
+          "line": [
+            "f7d5"
+          ],
+          "hint": "The white pawn on c4 is pinned. Take the bishop on d5.",
+          "success": "Again the pinned pawn could not recapture, so you won a clean piece.",
+          "text": "Same idea, but this time you play Black. Spot the pinned defender."
+        }
+      ]
+    },
+    {
+      "id": "removing-defender-capture",
+      "title": "Capture the guard",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "The most direct way to remove a defender is to capture it. Look at what the guard is protecting, because often a second piece falls right afterwards."
+        },
+        {
+          "type": "demo",
+          "fen": "7k/3p4/1p3r2/3p4/3b2P1/6PP/1B3NP1/5K1R w - - 0 1",
+          "moves": [
+            "b2d4"
+          ],
+          "arrows": [
+            [
+              "b2",
+              "d4"
+            ],
+            [
+              "d4",
+              "f6"
+            ]
+          ],
+          "highlights": [
+            "d4",
+            "f6",
+            "h8"
+          ],
+          "text": "Black's bishop on d4 protects the rook on f6. When the white bishop captures it, the rook is attacked, and it is pinned against the king on h8 too."
+        },
+        {
+          "type": "move",
+          "fen": "7k/3p4/1p3r2/3p4/3b2P1/6PP/1B3NP1/5K1R w - - 0 1",
+          "line": [
+            "b2d4"
+          ],
+          "hint": "The bishop on b2 can capture on d4.",
+          "success": "The rook has lost its guard and is pinned, so Black cannot save it.",
+          "text": "Which piece guards the black rook on f6? Take it."
+        },
+        {
+          "type": "move",
+          "fen": "7k/p1p1r3/8/2n3pp/3b3P/6P1/NB2P1P1/R6K w - - 0 1",
+          "line": [
+            "b2d4",
+            "h8g8",
+            "d4c5"
+          ],
+          "hint": "Capture on d4 with the bishop. It gives check.",
+          "success": "The knight lost its only protector and fell right away.",
+          "text": "Black's knight on c5 is protected by the bishop on d4. Capture the bishop with check, and then see what's left."
+        },
+        {
+          "type": "quiz",
+          "question": "A knight is defended by one bishop. You can capture that bishop with a pawn. What happens to the knight?",
+          "options": [
+            "It is left undefended",
+            "It becomes immune",
+            "It captures back",
+            "Nothing changes"
+          ],
+          "answer": 0,
+          "explain": "The bishop was the knight's only guard. After you take it, the knight can be captured for free."
+        }
+      ]
+    },
+    {
+      "id": "removing-defender-counting",
+      "title": "Count the guards",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "Before you grab a protected piece, count. How many pieces attack it, and how many defend it? Sometimes you win even when the target is protected, because of the trade of values."
+        },
+        {
+          "type": "demo",
+          "fen": "6k1/pp1q1ppp/5n2/6B1/8/8/PPP2PPP/3R2K1 w - - 0 1",
+          "moves": [
+            "d1d7",
+            "f6d7"
+          ],
+          "arrows": [
+            [
+              "d1",
+              "d7"
+            ]
+          ],
+          "highlights": [
+            "d7",
+            "f6"
+          ],
+          "text": "The white rook attacks the black queen, and a knight protects her. If the rook takes, the knight recaptures. But a rook is worth far less than a queen, so White comes out ahead."
+        },
+        {
+          "type": "move",
+          "fen": "6k1/pp1q1ppp/5n2/6B1/8/8/PPP2PPP/3R2K1 w - - 0 1",
+          "line": [
+            "d1d7",
+            "f6d7"
+          ],
+          "hint": "A rook is worth less than a queen.",
+          "success": "You gave up a rook for a queen, a gain of four points.",
+          "text": "Even though the queen is protected, you can still win material. Find the move."
+        },
+        {
+          "type": "move",
+          "fen": "5k1r/1b3np1/6pp/3B2p1/3P4/1P3R2/3P4/7K b - - 0 1",
+          "line": [
+            "b7d5"
+          ],
+          "hint": "Capture the white bishop on d5 with your bishop.",
+          "success": "The rook lost its guard and is pinned. Great job.",
+          "text": "Black to move. Remove the guard of the white rook on f3."
+        },
+        {
+          "type": "move",
+          "fen": "r6k/nb2p1p1/6p1/3B3p/2N3PP/8/P1P1R3/7K b - - 0 1",
+          "line": [
+            "b7d5",
+            "h1g1",
+            "d5c4"
+          ],
+          "hint": "Capture the white bishop on d5 with check.",
+          "success": "Check first, then the piece that was left hanging.",
+          "text": "One more from Black's side. Capture the guard with check, then take the piece it protected."
+        }
+      ]
+    }
+  ]
+}

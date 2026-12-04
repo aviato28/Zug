@@ -1,0 +1,210 @@
+{
+  "id": "double-check",
+  "stage": 2,
+  "title": "Double check",
+  "summary": "Two checks, one answer: the king moves.",
+  "drillThemes": [
+    "doubleCheck"
+  ],
+  "lessons": [
+    {
+      "id": "double-check-basics",
+      "title": "Two checks at once",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A double check is when one move gives check with two different pieces at the same time. You cannot block both checks, and you cannot capture both pieces. The king has to move."
+        },
+        {
+          "type": "demo",
+          "fen": "r4rk1/pp4pp/2q5/3N4/2B5/8/PPP2PPP/R4RK1 w - - 0 1",
+          "moves": [
+            "d5e7"
+          ],
+          "arrows": [
+            [
+              "c4",
+              "g8"
+            ],
+            [
+              "d5",
+              "e7"
+            ],
+            [
+              "e7",
+              "g8"
+            ]
+          ],
+          "highlights": [
+            "g8",
+            "e7"
+          ],
+          "text": "Look at the bishop on c4. The black f-pawn is gone, so the bishop eyes g8, but the knight on d5 is in its way. When the knight jumps to e7, the knight gives check and the bishop gives check as well."
+        },
+        {
+          "type": "move",
+          "fen": "r4rk1/pp4pp/2q5/3N4/2B5/8/PPP2PPP/R4RK1 w - - 0 1",
+          "line": [
+            "d5e7",
+            "g8h8",
+            "e7c6",
+            "b7c6"
+          ],
+          "hint": "The knight goes to e7. After the king moves, look at what the knight attacks.",
+          "success": "The king had to run, so the knight took the queen. Black only got the knight back.",
+          "text": "Play the double check. Then see what the knight can win while the king is busy."
+        },
+        {
+          "type": "quiz",
+          "question": "After a double check, what are Black's options?",
+          "options": [
+            "Block the check",
+            "Capture the checking piece",
+            "Move the king",
+            "Any of the above"
+          ],
+          "answer": 2,
+          "explain": "With two checks you cannot deal with both by blocking or capturing. Only a king move works.",
+          "fen": "r4rk1/pp2N1pp/2q5/8/2B5/8/PPP2PPP/R4RK1 b - - 1 1"
+        },
+        {
+          "type": "move",
+          "fen": "r4rk1/ppp2ppp/8/2b5/3n4/2Q5/PP4PP/R4RK1 b - - 0 1",
+          "line": [
+            "d4e2",
+            "g1h1",
+            "e2c3",
+            "b2c3"
+          ],
+          "hint": "The knight must step to e2, with the bishop behind it.",
+          "success": "Another queen won. The double check forced the king to move first.",
+          "text": "Now the roles reverse. You are Black, and a bishop is aiming at the white king. Find the double check."
+        }
+      ]
+    },
+    {
+      "id": "double-check-miniature",
+      "title": "A famous miniature",
+      "minutes": 6,
+      "steps": [
+        {
+          "type": "text",
+          "text": "This is a real game from 1910, played by Réti against Tartakower. Black has just captured a knight on e4. White to move has a stunning idea."
+        },
+        {
+          "type": "demo",
+          "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+          "moves": [
+            "d3d8",
+            "e8d8",
+            "d2g5"
+          ],
+          "arrows": [
+            [
+              "d3",
+              "d8"
+            ],
+            [
+              "d2",
+              "g5"
+            ],
+            [
+              "d1",
+              "d8"
+            ]
+          ],
+          "highlights": [
+            "d8",
+            "g5"
+          ],
+          "text": "The queen sacrifices herself on d8. The king must take, and the bishop jumps to g5. The bishop and the rook on d1 give a double check, and the king has no good square."
+        },
+        {
+          "type": "move",
+          "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+          "line": [
+            "d3d8",
+            "e8d8",
+            "d2g5",
+            "d8c7",
+            "g5d8"
+          ],
+          "hint": "Put the queen on d8 with check. The king must take it.",
+          "success": "Checkmate! A queen sacrifice and a double check, all in five moves.",
+          "text": "Try it yourself. You can give up the queen, because mate follows. Start with the queen move that gets the king to d8."
+        },
+        {
+          "type": "move",
+          "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
+          "line": [
+            "d2g5",
+            "d8c7",
+            "g5d8"
+          ],
+          "hint": "The bishop goes to g5. It attacks d8, and the rook is already on the open d-file.",
+          "success": "The bishop gave double check, the king stepped to c7, and Bd8 is mate.",
+          "text": "The king took the queen. Now give the double check."
+        },
+        {
+          "type": "move",
+          "fen": "rnb1kb1r/pp3ppp/2p5/4q1B1/4n3/8/PPP2PPP/2KR1BNR w - - 2 11",
+          "line": [
+            "d1d8"
+          ],
+          "hint": "The rook is on the open d-file. Go to d8.",
+          "success": "Checkmate again! The rook is protected by the bishop and the king has no squares.",
+          "text": "Black could also try Ke8 instead of Kc7. Can you find the mate here?"
+        }
+      ]
+    },
+    {
+      "id": "double-check-defence",
+      "title": "Spot the double check",
+      "minutes": 5,
+      "steps": [
+        {
+          "type": "text",
+          "text": "A double check is strongest when your pieces are lined up behind each other. Look for a piece that is blocking your own line, and ask where it can jump with check."
+        },
+        {
+          "type": "quiz",
+          "question": "Which of these is always true in a double check?",
+          "options": [
+            "The king must move",
+            "You win the queen",
+            "The opponent can capture one checker",
+            "It always gives checkmate"
+          ],
+          "answer": 0,
+          "explain": "Only the king can answer a double check. Whether it wins something depends on the position."
+        },
+        {
+          "type": "move",
+          "fen": "r4rk1/pp4pp/2q5/3N4/2B5/8/PPP2PPP/R4RK1 w - - 0 1",
+          "line": [
+            "d5e7",
+            "g8h8",
+            "e7c6",
+            "b7c6"
+          ],
+          "hint": "Knight to e7 uncovers the bishop.",
+          "success": "Yes! You spotted the double check on your own.",
+          "text": "Back to the knight and bishop battery. Can you do it again without a hint? Win the queen."
+        },
+        {
+          "type": "move",
+          "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 10",
+          "line": [
+            "d2g5",
+            "d8e8",
+            "d1d8"
+          ],
+          "hint": "The bishop move does the work.",
+          "success": "The bishop move leaves the king with no safe squares, so mate comes next.",
+          "text": "Last one. The same position, but you see that Ke8 would walk into a rook mate. Find the first move."
+        }
+      ]
+    }
+  ]
+}
