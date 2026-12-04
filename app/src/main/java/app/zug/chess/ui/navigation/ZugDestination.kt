@@ -15,4 +15,16 @@ enum class ZugTab(val route: String, @StringRes val label: Int, @DrawableRes val
 object ZugRoutes {
     const val ME = "me"
     const val DESIGN_SYSTEM = "me/design-system"
+    const val PLAY_HISTORY = "play/history"
+    const val PLAY_ANALYSIS = "play/analysis"
+    const val REVIEW_ARG = "gameId"
+    const val REVIEW = "review/{$REVIEW_ARG}"
+
+    /** Game vs bot; args are filled by [game]. */
+    const val GAME = "play/game/{level}/{color}/{tc}/{rated}"
+
+    fun review(gameId: Long) = "review/$gameId"
+
+    fun game(level: Int, color: String, timeControl: String, rated: Boolean) =
+        "play/game/$level/$color/$timeControl/$rated"
 }

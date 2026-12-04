@@ -1,4 +1,4 @@
-package app.zug.chess.feature.play
+package app.zug.chess.feature.play.analysis
 
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
 @Immutable
-data class PlayUiState(
+data class AnalysisUiState(
     val board: BoardState,
     val sanMoves: List<String>,
     val orientation: Side,
@@ -33,12 +33,12 @@ data class PlayUiState(
 
 /** v0.1.0 demo: two players on one device. Rules live in [ChessGame]; this only adapts it for the UI. */
 @HiltViewModel
-class PlayViewModel @Inject constructor(settings: SettingsRepository) : ViewModel() {
+class AnalysisViewModel @Inject constructor(settings: SettingsRepository) : ViewModel() {
     val haptics: StateFlow<Boolean> = settings.haptics.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
     private var game = ChessGame()
     private val _state = MutableStateFlow(snapshot(showResult = false, orientation = Side.White))
-    val state: StateFlow<PlayUiState> = _state.asStateFlow()
+    val state: StateFlow<AnalysisUiState> = _state.asStateFlow()
 
     fun legalMoves(from: Square): List<Move> = game.legalMoves(from)
 
@@ -64,7 +64,7 @@ class PlayViewModel @Inject constructor(settings: SettingsRepository) : ViewMode
         _state.update { it.copy(showResult = false) }
     }
 
-    private fun snapshot(showResult: Boolean, orientation: Side) = PlayUiState(
+    private fun snapshot(showResult: Boolean, orientation: Side) = AnalysisUiState(
         board = game.state,
         sanMoves = game.sanHistory,
         orientation = orientation,
