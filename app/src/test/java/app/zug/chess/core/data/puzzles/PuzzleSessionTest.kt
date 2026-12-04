@@ -191,4 +191,47 @@ class PuzzleSessionTest {
         assertTrue(s.submit(mv("a7a8n"), 0) is PuzzleMoveResult.Wrong)
         assertTrue(s.submit(mv("a7a8q"), 1) is PuzzleMoveResult.Correct)
     }
+
+    /** White's pawn on e7 promotes on e8: Queen and Rook both give mate, Knight does not. Solution lists the queen. */
+    private val promoMate = PUZZLE_00008.copy(
+        id = "pm",
+        fen = "7k/p3P1pp/8/8/8/8/8/R5K1 b - - 0 1",
+        moves = "a7a6 e7e8q",
+        themes = "mate mateIn1 promotion oneMove",
+    )
+
+    @Test
+    fun mateInOneAcceptsAnyMatingPromotion() {
+        val queen = session(promoMate).submit(mv("e7e8q"), 0)
+        assertTrue(queen is PuzzleMoveResult.Correct)
+        val rook = session(promoMate).submit(mv("e7e8r"), 0)
+        assertTrue("rook mate must be accepted in a mate puzzle: $rook", rook is PuzzleMoveResult.Correct)
+        val knight = session(promoMate).submit(mv("e7e8n"), 0)
+        assertTrue(knight is PuzzleMoveResult.Wrong)
+    }
+
+    @Test
+    fun solutionPromotionIsMatchedByThePieceChosen() {
+        val row = PUZZLE_00008.copy(
+            id = "bp",
+            fen = "4k3/8/8/8/8/8/p7/K7 w - - 0 1", // white setup move, then black promotes
+            moves = "a1b2 a2a1q",
+            themes = "promotion short",
+        )
+        val s = session(row)
+        assertEquals(Side.Black, s.userSide)
+        assertTrue(s.isPromotion(Square.fromName("a2")!!, Square.fromName("a1")!!))
+        assertTrue(s.submit(mv("a2a1r"), 0) is PuzzleMoveResult.Wrong)
+        assertEquals(0, s.solutionIndex)
+        val ok = s.submit(mv("a2a1q"), 1) as PuzzleMoveResult.Correct
+        assertTrue(ok.solved)
+    }
+
+    @Test
+    fun wrongMoveNeverLeavesTheSessionUnableToAcceptTheRightOne() {
+        val s = session()
+        repeat(2) { assertTrue(s.submit(mv("h6h7"), 0) is PuzzleMoveResult.Wrong) }
+        assertFalse(s.isFinished)
+        assertTrue(s.submit(mv("e6e7"), 1) is PuzzleMoveResult.Correct)
+    }
 }

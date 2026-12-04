@@ -23,7 +23,10 @@ import app.zug.chess.core.engine.BotLevel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.random.Random
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -109,6 +112,8 @@ class PlayViewModel internal constructor(
     private val now: () -> Long,
     private val random: Random,
     private val ratings: RatingRepository? = null,
+    private val botTimeoutMs: Long = BOT_TIMEOUT_MS,
+    private val hintTimeoutMs: Long = HINT_TIMEOUT_MS,
 ) : ViewModel() {
 
     @Inject
@@ -149,6 +154,9 @@ class PlayViewModel internal constructor(
     private var showResult = false
     private var savedGameId: Long? = null
     private var botJob: Job? = null
+
+    /** Bumped whenever the running bot job is abandoned, so a late `finally` cannot touch a newer search's state. */
+    private var botGeneration = 0
     private var hintJob: Job? = null
     private var tickerJob: Job? = null
 
@@ -180,6 +188,7 @@ class PlayViewModel internal constructor(
         if (over != null || thinking || pending != null || game.sideToMove != playerSide) return
         val played = game.move(move.from, move.to, move.promotion) as? MoveResult.Played ?: return
         hint = null
+        hintJob?.cancel() // a slow hint search must never hold the engine while the bot needs it
         val s = currentSettings.value
         val wheels = s.trainingWheels && !rated && level.level <= TRAINING_WHEELS_MAX_LEVEL
         val worst = if (played.result == null) HangingPieceDetector.worstHanging(game.state, playerSide) else null
@@ -226,8 +235,8 @@ class PlayViewModel internal constructor(
         hintJob?.cancel()
         val fen = game.fen
         hintJob = viewModelScope.launch {
-            val best = engine.hint(fen)
-            if (best != null && game.fen == fen && over == null) {
+            val best = guarded(hintTimeoutMs) { engine.hint(fen) }
+            if (best != null && best in game.legalMoves() && game.fen == fen && over == null) {
                 hint = best
                 publish()
             }
@@ -259,7 +268,7 @@ class PlayViewModel internal constructor(
 
     /** Same settings, colours swapped. */
     fun rematch() {
-        botJob?.cancel()
+        cancelBot()
         hintJob?.cancel()
         startGame(playerSide.opposite)
     }
@@ -272,7 +281,7 @@ class PlayViewModel internal constructor(
         val flagged = clock.flagged(now())
         if (flagged != null) {
             discardTentativeMove()
-            botJob?.cancel()
+            cancelBot()
             finish(GameOver(winner = flagged.opposite, reason = EndReason.Timeout))
         } else {
             publish()
@@ -296,6 +305,8 @@ class PlayViewModel internal constructor(
 
     private fun startGame(side: Side) {
         // A game set up from a FEN is always played from the side to move.
+        cancelBot()
+        hintJob?.cancel()
         game = newGame()
         playerSide = if (startFen != null) game.sideToMove else side
         hungPiece = false
@@ -368,25 +379,67 @@ class PlayViewModel internal constructor(
         if (game.sideToMove != playerSide) requestBotMove()
     }
 
+    private fun cancelBot() {
+        botJob?.cancel()
+        botGeneration++
+    }
+
     private fun requestBotMove() {
+        cancelBot()
         thinking = true
         publish()
         val fen = game.fen
         val last = game.lastMove
-        botJob?.cancel()
+        val generation = botGeneration
         botJob = viewModelScope.launch {
-            val chosen = if (engine.isAvailable) engine.botMove(fen, level, last) else null
-            val played = chosen?.let { game.move(it.from, it.to, it.promotion) } as? MoveResult.Played
-                ?: playRandomFallback()
-            if (over != null) return@launch
-            thinking = false
-            if (played == null) {
-                publish()
-                return@launch
+            try {
+                val chosen = if (engine.isAvailable) guarded(botTimeoutMs) { engine.botMove(fen, level, last) } else null
+                if (over != null || generation != botGeneration) return@launch
+                // Never trust the engine: only a legal move in the current position is played.
+                val played = chosen?.takeIf { it in game.legalMoves() }
+                    ?.let { game.move(it.from, it.to, it.promotion) as? MoveResult.Played }
+                    ?: playRandomFallback()
+                if (played != null) {
+                    clock.onMoveMade(playerSide.opposite, now())
+                    persistMoves()
+                }
+                thinking = false
+                if (played == null) publish() else afterMove()
+            } finally {
+                // Whatever happened (exception, cancellation, early return) the bot is no longer thinking,
+                // unless a newer search has taken over.
+                if (generation == botGeneration && thinking) {
+                    thinking = false
+                    publish()
+                }
             }
-            clock.onMoveMade(playerSide.opposite, now())
-            persistMoves()
-            afterMove()
+        }
+    }
+
+    /**
+     * Runs an engine call with a hard [timeoutMs]. On timeout or any failure other than cancellation the engine
+     * process is restarted and null is returned, so callers fall back instead of waiting forever.
+     */
+    private suspend fun <T : Any> guarded(timeoutMs: Long, block: suspend () -> T?): T? =
+        try {
+            withTimeout(timeoutMs) { block() }
+        } catch (_: TimeoutCancellationException) {
+            engine.resetQuietly()
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            engine.resetQuietly()
+            null
+        }
+
+    private suspend fun PlayEngine.resetQuietly() {
+        try {
+            reset()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // the next call will find out whether the engine is usable
         }
     }
 
@@ -415,11 +468,12 @@ class PlayViewModel internal constructor(
 
     private fun finish(end: GameOver) {
         if (over != null) return
-        botJob?.cancel()
+        cancelBot()
         hintJob?.cancel()
         tickerJob?.cancel()
         clock.stop(now())
         thinking = false
+        confirmResign = false
         hint = null
         over = end
         showResult = true
@@ -525,6 +579,8 @@ class PlayViewModel internal constructor(
     private companion object {
         const val TRAINING_WHEELS_MAX_LEVEL = 5
         const val TICK_MS = 200L
+        const val BOT_TIMEOUT_MS = 8_000L
+        const val HINT_TIMEOUT_MS = 5_000L
         const val KEY_SIDE = "player_side"
         const val KEY_MOVES = "moves"
         const val KEY_WHITE_MS = "white_ms"

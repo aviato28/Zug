@@ -229,7 +229,7 @@ private fun PlayerRow(
             }
             // Fixed height so the board does not jump when the first capture happens.
             Row(
-                modifier = Modifier.height(dimens.space16),
+                modifier = Modifier.height(dimens.space20),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 CapturedPieces(captured, capturedSide)
@@ -247,13 +247,23 @@ private fun PlayerRow(
     }
 }
 
-/** Captured pieces, grouped by type (queens first), drawn small and slightly overlapped. */
+/**
+ * Captured pieces, grouped by type (queens first), drawn small and slightly overlapped on a pill in the
+ * board's light-square colour: black pieces vanish on the dark screen background, white ones read on it.
+ */
 @Composable
 private fun CapturedPieces(captured: List<PieceType>, side: Side) {
+    if (captured.isEmpty()) return
     val size = ZugTheme.dimens.space16
     val overlap = -ZugTheme.dimens.space4 - ZugTheme.dimens.space4 / 2
     val grouped = captured.groupBy { it }.toList().sortedByDescending { it.first.points }
-    Row(horizontalArrangement = Arrangement.spacedBy(ZugTheme.dimens.space4)) {
+    Row(
+        modifier = Modifier
+            .background(ZugTheme.colors.boardLight, ZugTheme.shapes.chip)
+            .padding(horizontal = ZugTheme.dimens.space8, vertical = ZugTheme.dimens.space2),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(ZugTheme.dimens.space4),
+    ) {
         for ((type, list) in grouped) {
             Row(horizontalArrangement = Arrangement.spacedBy(overlap)) {
                 repeat(list.size) {
