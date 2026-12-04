@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From branding/icon-monochrome.svg, scaled 1.10x like the foreground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:fillAlpha="0.35"
+        android:pathData="M54,28.7h25.3v25.3h-25.3z" />
+    <path
+        android:fillColor="#000000"
+        android:fillAlpha="0.35"
+        android:pathData="M28.7,54h25.3v25.3h-25.3z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M56.75,54H76.55A2.75,2.75 0 0 1 79.3,56.75V76.55A2.75,2.75 0 0 1 76.55,79.3H56.75A2.75,2.75 0 0 1 54,76.55V56.75A2.75,2.75 0 0 1 56.75,54z" />
+</vector>
