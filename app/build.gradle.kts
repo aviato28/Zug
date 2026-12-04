@@ -44,6 +44,8 @@ android {
 
     buildTypes {
         release {
+            // TODO: enable R8 (isMinifyEnabled = true) once keep rules for Hilt, Room and
+            // kotlinx.serialization are added and verified on a signed release build.
             isMinifyEnabled = false
             signingConfig = signingConfigs.findByName("release")
         }

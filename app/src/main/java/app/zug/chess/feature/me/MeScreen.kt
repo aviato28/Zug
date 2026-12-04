@@ -2,6 +2,9 @@ package app.zug.chess.feature.me
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -12,6 +15,9 @@ import androidx.compose.ui.res.stringResource
 import app.zug.chess.BuildConfig
 import app.zug.chess.R
 import app.zug.chess.ui.components.ZugButton
+import app.zug.chess.ui.components.ZugCard
+import app.zug.chess.update.CheckState
+import app.zug.chess.update.UpdateUiState
 import app.zug.chess.ui.components.ZugButtonStyle
 import app.zug.chess.ui.theme.ZugTheme
 
@@ -20,6 +26,8 @@ import app.zug.chess.ui.theme.ZugTheme
 fun MeScreen(
     onBack: () -> Unit,
     onOpenDesignSystem: () -> Unit,
+    updateState: UpdateUiState,
+    onCheckForUpdates: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -34,6 +42,7 @@ fun MeScreen(
             style = ZugTheme.typography.headline,
             color = ZugTheme.colors.text,
         )
+        UpdateRow(state = updateState, onClick = onCheckForUpdates)
         if (BuildConfig.DEBUG) {
             ZugButton(
                 text = stringResource(R.string.design_system_title),
@@ -42,5 +51,31 @@ fun MeScreen(
             )
         }
         ZugButton(text = stringResource(R.string.back), onClick = onBack, style = ZugButtonStyle.Ghost)
+    }
+}
+
+/** Settings row: "Check for updates" with the current update status on the right. */
+@Composable
+private fun UpdateRow(state: UpdateUiState, onClick: () -> Unit) {
+    val status = when (state.check) {
+        CheckState.Checking -> stringResource(R.string.update_status_checking)
+        CheckState.Available -> stringResource(R.string.update_status_available, state.update?.version.toString())
+        CheckState.Failed -> stringResource(R.string.update_status_failed)
+        CheckState.Idle, CheckState.UpToDate ->
+            stringResource(R.string.update_status_up_to_date, BuildConfig.VERSION_NAME)
+    }
+    ZugCard(modifier = Modifier.fillMaxWidth(), onClick = onClick) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.update_check_title),
+                style = ZugTheme.typography.label,
+                color = ZugTheme.colors.text,
+            )
+            Text(text = status, style = ZugTheme.typography.monoCaption, color = ZugTheme.colors.muted)
+        }
     }
 }

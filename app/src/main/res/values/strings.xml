@@ -10,4 +10,17 @@
     <string name="wordmark_description">zug</string>
     <string name="back">Back</string>
     <string name="design_system_title">Design system</string>
+    <string name="update_available_title">Update available · v%1$s</string>
+    <string name="update_no_changelog">No changelog provided.</string>
+    <string name="update_downloading">Downloading…</string>
+    <string name="update_download_failed">Download failed. Check your connection and retry.</string>
+    <string name="update_allow_unknown_sources">Allow Zug to install apps, then come back to continue.</string>
+    <string name="update_install">Install</string>
+    <string name="update_retry">Retry download</string>
+    <string name="update_later">Later</string>
+    <string name="update_check_title">Check for updates</string>
+    <string name="update_status_up_to_date">v%1$s · up to date</string>
+    <string name="update_status_checking">checking…</string>
+    <string name="update_status_available">v%1$s available</string>
+    <string name="update_status_failed">couldn\'t check</string>
 </resources>
