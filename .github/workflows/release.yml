@@ -18,11 +18,11 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -59,10 +59,11 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: >
-          ./gradlew assembleRelease --stacktrace
-          -PzugVersionName=${{ steps.version.outputs.name }}
-          -PzugVersionCode=${{ steps.version.outputs.code }}
+        run: |
+          set -o pipefail
+          ./gradlew assembleRelease \
+            -PzugVersionName=${{ steps.version.outputs.name }} \
+            -PzugVersionCode=${{ steps.version.outputs.code }} 2>&1 | tee build.log
 
       - name: Verify APK signature and rename
         id: apk
@@ -87,3 +88,10 @@ jobs:
             gh release create "$TAG" "${{ steps.apk.outputs.file }}" \
               --title "Zug ${{ steps.version.outputs.name }}" --generate-notes
           fi
+
+      - name: Report failure
+        if: failure()
+        run: |
+          [ -f build.log ] || exit 0
+          grep -E "^e: |error:|What went wrong|FAILED|Exception" build.log | head -n 40 > err.log || true
+          echo "::error title=Release build failed::$( (cat err.log; echo ---; tail -n 25 build.log) | sed ':a;N;$!ba;s/\n/%0A/g')"
