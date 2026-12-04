@@ -53,6 +53,8 @@ import kotlin.math.roundToInt
 fun PuzzleScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Called when a session limit is reached or the user taps Done on an end state; defaults to [onBack]. */
+    onDone: () -> Unit = onBack,
     viewModel: PuzzleViewModel = hiltViewModel(),
 ) {
     val ui by viewModel.state.collectAsStateWithLifecycle()
@@ -63,28 +65,32 @@ fun PuzzleScreen(
         Header(ui, onBack)
         when (ui.phase) {
             PuzzlePhase.Loading -> Spacer(Modifier.weight(1f))
+            PuzzlePhase.LimitReached -> {
+                LaunchedEffect(Unit) { onDone() }
+                Spacer(Modifier.weight(1f))
+            }
             PuzzlePhase.Unavailable -> EmptyState(
                 title = stringResource(R.string.train_pack_missing),
                 detail = stringResource(R.string.train_pack_missing_detail),
-                onDone = onBack,
+                onDone = onDone,
             )
             PuzzlePhase.Empty -> if (ui.mode == PuzzleMode.Review) {
                 EmptyState(
                     title = stringResource(R.string.train_review_nothing),
                     detail = stringResource(R.string.train_review_nothing_detail),
-                    onDone = onBack,
+                    onDone = onDone,
                 )
             } else {
                 EmptyState(
                     title = stringResource(R.string.puzzle_empty_title),
                     detail = stringResource(R.string.puzzle_empty_detail),
-                    onDone = onBack,
+                    onDone = onDone,
                 )
             }
             PuzzlePhase.ReviewDone -> EmptyState(
                 title = stringResource(R.string.puzzle_review_done_title),
                 detail = stringResource(R.string.puzzle_review_done_detail),
-                onDone = onBack,
+                onDone = onDone,
             )
             PuzzlePhase.SprintOver -> SprintSummary(ui, onAgain = viewModel::restartSprint, onDone = onBack)
             else -> {
@@ -170,6 +176,8 @@ private fun Header(ui: PuzzleUiState, onBack: () -> Unit) {
                 )
                 val progress = if (ui.mode == PuzzleMode.Review && ui.reviewTotal > 0) {
                     "  ·  " + stringResource(R.string.puzzle_review_progress, ui.reviewPosition, ui.reviewTotal)
+                } else if (ui.limit > 0) {
+                    "  ·  " + stringResource(R.string.puzzle_review_progress, ui.position.coerceAtMost(ui.limit), ui.limit)
                 } else {
                     ""
                 }

@@ -4,6 +4,7 @@ import app.zug.chess.core.data.db.PuzzleAttempt
 import app.zug.chess.core.data.db.PuzzleAttemptDao
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Puzzle access over the prepackaged Lichess database. Puzzles follow Lichess semantics: see [Puzzle]
@@ -27,6 +28,21 @@ class PuzzleRepository @Inject constructor(
     suspend fun recordAttempt(puzzleId: String, solved: Boolean, timeMs: Long, at: Long) {
         attempts.insert(PuzzleAttempt(puzzleId = puzzleId, solved = solved, timeMs = timeMs, at = at))
     }
+
+    /** Attempts since [since] (newest first, at most [limit]) with the Lichess themes of each puzzle (empty if unknown). */
+    suspend fun attemptsSince(since: Long, limit: Int = RECAP_ATTEMPTS): List<AttemptWithThemes> {
+        val themesById = HashMap<String, List<String>>()
+        return attempts.since(since, limit).map { a ->
+            val themes = themesById.getOrPut(a.puzzleId) { source.byId(a.puzzleId)?.let(Puzzle::from)?.themes.orEmpty() }
+            AttemptWithThemes(a.at, a.solved, themes)
+        }
+    }
+
+    /** Number of attempts since [since]; emits again whenever an attempt is recorded. */
+    fun observeAttemptCountSince(since: Long): Flow<Int> = attempts.observeCountSince(since)
+
+    /** Puzzles solved cleanly since [since]. */
+    fun observeSolvedSince(since: Long): Flow<Int> = attempts.observeSolvedSince(since)
 
     /** All themes with friendly names and puzzle counts, most common first. */
     suspend fun themes(): List<ThemeCount> =
@@ -55,6 +71,10 @@ class PuzzleRepository @Inject constructor(
     companion object {
         const val BASE_RANGE = 100
         const val RECENT_ATTEMPTS = 300
+        const val RECAP_ATTEMPTS = 600
         internal val WIDENING = listOf(BASE_RANGE, 200, 400, 800, 3000)
     }
 }
+
+/** One recorded puzzle attempt with its puzzle's themes. */
+data class AttemptWithThemes(val at: Long, val solved: Boolean, val themes: List<String>)

@@ -63,6 +63,8 @@ private class FakeAttempts : PuzzleAttemptDao {
     override suspend fun forPuzzle(puzzleId: String) = rows.filter { it.puzzleId == puzzleId }
     override suspend fun recentPuzzleIds(limit: Int) = rows.map { it.puzzleId }.reversed().distinct().take(limit)
     override fun observeSolvedSince(since: Long): Flow<Int> = emptyFlow()
+    override suspend fun since(since: Long, limit: Int) = emptyList<PuzzleAttempt>()
+    override fun observeCountSince(since: Long): Flow<Int> = emptyFlow()
 }
 
 private class FakeRatings : RatingStateDao {

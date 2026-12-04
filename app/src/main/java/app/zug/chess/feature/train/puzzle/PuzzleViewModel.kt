@@ -44,6 +44,12 @@ import kotlinx.coroutines.launch
 object PuzzleArgs {
     const val MODE = "mode"
     const val THEME = "theme"
+
+    /** Session drills: stop after this many puzzles and report done (0 = no limit). */
+    const val LIMIT = "limit"
+
+    /** Session drills: comma-separated theme keys to rotate through (overrides [THEME]). */
+    const val THEMES = "themes"
 }
 
 enum class PuzzleMode(val key: String) {
@@ -69,6 +75,9 @@ enum class PuzzlePhase {
 
     /** No puzzle pack installed. */
     Unavailable,
+
+    /** The session limit was reached; the screen calls its onDone. */
+    LimitReached,
 
     /** Nothing to show: no puzzles for the theme, or nothing due. */
     Empty,
@@ -137,6 +146,9 @@ data class PuzzleUiState(
     val reviewPosition: Int = 0,
     val reviewTotal: Int = 0,
     val sprint: SprintUi? = null,
+    /** Session limit (0 = none) and the 1-based number of the current puzzle in it. */
+    val limit: Int = 0,
+    val position: Int = 0,
 ) {
     val boardInteractive: Boolean get() = phase == PuzzlePhase.Solving
     val canAct: Boolean get() = phase == PuzzlePhase.Solving
@@ -173,6 +185,14 @@ class PuzzleViewModel internal constructor(
 
     private val mode = PuzzleMode.fromKey(saved.get<String>(PuzzleArgs.MODE))
     private val theme: String? = saved.get<String>(PuzzleArgs.THEME)?.takeIf { it.isNotBlank() }
+    private val limit: Int = (saved.get<Int>(PuzzleArgs.LIMIT) ?: 0).coerceAtLeast(0)
+    private val themeRotation: List<String> =
+        saved.get<String>(PuzzleArgs.THEMES).orEmpty().split(',').map { it.trim() }.filter { it.isNotEmpty() }
+
+    /** Puzzles finished (recorded) in this screen; drives the limit and the theme rotation. */
+    private var finishedCount = 0
+
+    private fun currentTheme(): String? = themeRotation.takeIf { it.isNotEmpty() }?.let { it[finishedCount % it.size] } ?: theme
 
     val haptics: StateFlow<Boolean> = settings.haptics.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
@@ -208,7 +228,7 @@ class PuzzleViewModel internal constructor(
         }
         viewModelScope.launch {
             if (mode == PuzzleMode.Review) {
-                queue = reviews.dueItems(limit = REVIEW_BATCH)
+                queue = reviews.dueItems(limit = if (limit > 0) minOf(limit, REVIEW_BATCH) else REVIEW_BATCH)
                 update { copy(reviewTotal = queue.size) }
             }
             loadNext()
@@ -251,7 +271,7 @@ class PuzzleViewModel internal constructor(
         }
         val p = when (mode) {
             PuzzleMode.Sprint -> puzzles.next(sprint.targetRating, null, seen)
-            PuzzleMode.Theme -> puzzles.next(ratings.current(RatingKind.PUZZLE).rating.roundToInt(), theme)
+            PuzzleMode.Theme -> puzzles.next(ratings.current(RatingKind.PUZZLE).rating.roundToInt(), currentTheme())
             else -> puzzles.next(ratings.current(RatingKind.PUZZLE).rating.roundToInt())
         }
         if (p == null) {
@@ -290,7 +310,7 @@ class PuzzleViewModel internal constructor(
                 board = game.state,
                 orientation = p.userSide,
                 userSide = p.userSide,
-                themes = if (mode == PuzzleMode.Theme) listOfNotNull(theme).map(ThemeNames::nameOf) else emptyList(),
+                themes = if (mode == PuzzleMode.Theme) listOfNotNull(currentTheme()).map(ThemeNames::nameOf) else emptyList(),
                 notice = null,
                 hintSquare = null,
                 hintArrow = null,
@@ -300,6 +320,8 @@ class PuzzleViewModel internal constructor(
                 isPersonal = item?.type == ReviewType.PERSONAL_PUZZLE,
                 reviewPosition = if (mode == PuzzleMode.Review) queueIndex + 1 else 0,
                 sprint = if (mode == PuzzleMode.Sprint) sprintUi() else null,
+                limit = limit,
+                position = finishedCount + 1,
             )
         }
         if (mode == PuzzleMode.Sprint) ensureTicker()
@@ -429,6 +451,10 @@ class PuzzleViewModel internal constructor(
     }
 
     private fun advance() {
+        if (limit > 0 && finishedCount >= limit) {
+            update { copy(phase = PuzzlePhase.LimitReached, notice = null) }
+            return
+        }
         if (mode == PuzzleMode.Review) queueIndex++
         loadNext()
     }
@@ -480,7 +506,7 @@ class PuzzleViewModel internal constructor(
     }
 
     private fun revealedThemes(): List<String> =
-        puzzle?.themes.orEmpty().filter { it !in NEUTRAL_THEMES }.take(MAX_THEME_CHIPS).map(ThemeNames::nameOf)
+        puzzle?.themes.orEmpty().filter { it !in ThemeNames.NEUTRAL }.take(MAX_THEME_CHIPS).map(ThemeNames::nameOf)
 
     /** Stores the attempt and updates rating / review queue. Runs once per puzzle. */
     private suspend fun record(outcome: PuzzleOutcome): PuzzleResultUi {
@@ -488,6 +514,7 @@ class PuzzleViewModel internal constructor(
         val timeMs = session?.result()?.timeMs ?: 0L
         if (recorded) return PuzzleResultUi(outcome, null, null)
         recorded = true
+        finishedCount++
         val clean = outcome == PuzzleOutcome.SolvedClean
         puzzles.recordAttempt(p.id, clean, timeMs, clock())
         return when (mode) {
@@ -576,11 +603,5 @@ class PuzzleViewModel internal constructor(
         private const val REVIEW_BATCH = 20
         private const val MAX_CORRUPT_RETRIES = 5
         private const val MAX_THEME_CHIPS = 3
-
-        /** Themes that say nothing about the tactic, so they are not shown as chips. */
-        private val NEUTRAL_THEMES = setOf(
-            "long", "short", "veryLong", "oneMove", "master", "masterVsMaster", "superGM",
-            "advantage", "crushing", "equality",
-        )
     }
 }
